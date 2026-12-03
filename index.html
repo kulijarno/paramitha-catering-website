@@ -498,7 +498,7 @@
 
                 <!-- Executive Company Profile Grid -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch reveal-up">
-                    <div class="lg:col-span-7 emerald-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="lg:col-span-12 emerald-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
                         <div class="space-y-3">
                             <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-emeraldBrand dark:text-emeraldVivid">
                                 01 / INTRO PERUSAHAAN &amp; IDENTITAS LEGAL
@@ -523,30 +523,6 @@
                         </div>
                     </div>
 
-                    <div class="lg:col-span-5 emerald-card rounded-3xl p-6 sm:p-8 bg-mintCanvas dark:bg-darkCard flex flex-col justify-between space-y-4">
-                        <div class="space-y-2">
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldBrand/10 text-emeraldBrand dark:text-emeraldVivid font-mono text-[10.5px] font-bold">
-                                KONVERTER PDF → JPG OTOMATIS
-                            </div>
-                            <h3 class="font-heading font-extrabold text-lg sm:text-xl text-inkPrimary dark:text-darkText">
-                                Legalitas Perusahaan &amp; Katalog Menu
-                            </h3>
-                            <p class="text-xs text-inkMuted dark:text-darkMuted leading-relaxed">
-                                Dokumen legalitas lengkap tersedia untuk keperluan tender dan dapat diminta melalui WhatsApp.
-                            </p>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <button type="button" onclick="openHalalModal()"
-                                class="px-4 py-3 rounded-2xl bg-emeraldBrand hover:bg-emeraldDark text-white font-heading font-bold text-xs transition text-center">
-                                Jelajahi Katalog Menu
-                            </button>
-                            <button type="button" onclick="exportVaultJson()"
-                                class="px-4 py-3 rounded-2xl bg-pureWhite dark:bg-darkBg hover:bg-mintSoft dark:hover:bg-darkBorder border border-mintBorder dark:border-darkBorder text-inkPrimary dark:text-darkText font-heading font-bold text-xs transition text-center">
-                                Cadangkan Media (JSON)
-                            </button>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- 6 Official Compliance Certificates Horizontal Slider -->
@@ -1333,7 +1309,6 @@
                 // Official Verified Stamp Seal
                 ctx.strokeStyle = '#0B6E4F';
                 ctx.lineWidth = 3;
-                ctx.beginPath(); ctx.arc(655, 472, 48, 0, Math.PI * 2); ctx.stroke();
                 ctx.fillStyle = '#0B6E4F';
                 ctx.font = 'bold 13px monospace';
                 ctx.textAlign = 'center';
