@@ -130,10 +130,22 @@
         }
 
 
-        .klien-map { display: inline-block; margin-top: 10px; font-size: 12.5px; font-weight: 700; color: #047857; text-decoration: none; padding: 6px 0; }
+        .klien-card .klien-inner { align-items: stretch; }
+        .klien-card .klien-logo { align-self: flex-start; }
+        .klien-body { display: flex; flex-direction: column; align-items: flex-start; }
+        .klien-body .klien-chips, .klien-body .klien-desc { align-self: stretch; }
+        .klien-map { margin-top: auto !important; padding-top: 10px !important; display: inline-block;  font-size: 12.5px; font-weight: 700; color: #047857; text-decoration: none; padding: 6px 0; }
         .klien-map:hover { text-decoration: underline; }
         html.dark .klien-map { color: #34D399; }
         /* Mobile-only polish (desktop untouched) */
+        @media (max-width: 639px) {
+            .hero-badge { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; width: fit-content; max-width: 100%; border-radius: 18px; padding: 9px 16px; }
+            .hero-badge .hb-dot { flex: none; }
+            .hero-badge .hb-text { display: flex; flex-direction: column; gap: 2px; line-height: 1.35; letter-spacing: .02em; }
+            .hero-badge .hb-sep { display: none; }
+            .hero-badge .hb-a, .hero-badge .hb-b { display: block; }
+            .hero-badge .hb-b { color: #B48A3E; }
+        }
         @media (max-width: 767px) {
             .cta-shine::after { animation: none !important; display: none; }
             #chefBtn img, html.dark #chefBtn img { filter: none; }
@@ -419,11 +431,9 @@
 
                     <!-- Left Column (7 Cols): Value Proposition, Dual CTAs & 4 Animated KPI Blocks -->
                     <div class="lg:col-span-7 space-y-6">
-                        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-pureWhite dark:bg-darkCard border border-mintBorder dark:border-darkBorder shadow-xs">
-                            <span class="w-2 h-2 rounded-full bg-emeraldVivid animate-pulse"></span>
-                            <span class="font-mono text-[11px] font-bold text-emeraldBrand dark:text-emeraldVivid">
-                                MITRA KATERING PABRIK &amp; KORPORAT · POLANHARJO, KLATEN
-                            </span>
+                        <div class="hero-badge inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-pureWhite dark:bg-darkCard border border-mintBorder dark:border-darkBorder shadow-xs">
+                            <span class="hb-dot w-2 h-2 rounded-full bg-emeraldVivid animate-pulse"></span>
+                            <span class="hb-text font-mono text-[11px] font-bold text-emeraldBrand dark:text-emeraldVivid"><span class="hb-a">MITRA KATERING PABRIK &amp; KORPORAT</span><span class="hb-sep"> · </span><span class="hb-b">POLANHARJO, KLATEN</span></span>
                         </div>
 
                         <h1 id="heroHeading" class="text-[19px] sm:text-[22px] lg:text-[25px] leading-[1.6] tracking-[-0.005em] text-inkPrimary dark:text-darkText border-l-4 border-emeraldBrand dark:border-emeraldVivid pl-4 sm:pl-5 max-w-2xl" style="font-family:'Inter',system-ui,sans-serif;font-weight:500">
