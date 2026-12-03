@@ -137,7 +137,9 @@
         @media (max-width: 767px) {
             .cta-shine::after { animation: none !important; display: none; }
             #chefBtn img, html.dark #chefBtn img { filter: none; }
-            #chefBtn { will-change: transform; }
+            #chefMascot #chefBtn { will-change: transform; width: 60px; position: relative; }
+            #chefMascot #chefBtn::after { content: ""; position: absolute; inset: -6px; }
+            #chefMascot { right: 4px; bottom: 4px; }
             .h-slider-track { overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
             body .text-\[10px\] { font-size: 11px; }
             body .text-\[10\.5px\] { font-size: 11.5px; }
