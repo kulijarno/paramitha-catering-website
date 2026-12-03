@@ -310,10 +310,14 @@
         .dok-lb-btn:hover { background: rgba(217,183,102,.25); }
         @media (prefers-reduced-motion: reduce) { .dok-tile img, .dok-tile::after, .dok-zoom { transition: none !important; } }
 
+        .klien-card { min-height: 190px; justify-content: flex-start; }
+        .klien-logo { width: 68px; height: 68px; border-radius: 18px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex: none; background: linear-gradient(145deg, #ECFDF5, #D1FAE5); border: 1px solid #BFE3D0; color: #047857; font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-weight: 800; font-size: 22px; letter-spacing: .02em; }
+        .klien-logo img { width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 6px; }
+        html.dark .klien-logo { background: linear-gradient(145deg, #0b3a2c, #064e3b); border-color: #14573f; color: #6EE7B7; }
         /* ===== Maskot Chef ===== */
-        #chefMascot { position: fixed; left: 8px; bottom: 8px; z-index: 55; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; pointer-events: none; }
+        #chefMascot { position: fixed; right: 8px; bottom: 8px; z-index: 55; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
         #chefMascot > * { pointer-events: auto; }
-        #chefBubble { position: relative; max-width: min(250px, calc(100vw - 24px)); padding: 10px 12px; border-radius: 16px 16px 16px 4px; font-size: 13px; line-height: 1.45; font-weight: 600; background: #fff; color: #0f2a20; border: 1px solid #BFE3D0; box-shadow: 0 14px 30px -14px rgba(0,0,0,.35); opacity: 0; transform: translateY(8px) scale(.96); transform-origin: left bottom; visibility: hidden; transition: opacity .25s ease, transform .25s ease, visibility .25s; }
+        #chefBubble { position: relative; max-width: min(250px, calc(100vw - 24px)); padding: 10px 12px; border-radius: 16px 16px 4px 16px; font-size: 13px; line-height: 1.45; font-weight: 600; background: #fff; color: #0f2a20; border: 1px solid #BFE3D0; box-shadow: 0 14px 30px -14px rgba(0,0,0,.35); opacity: 0; transform: translateY(8px) scale(.96); transform-origin: right bottom; visibility: hidden; transition: opacity .25s ease, transform .25s ease, visibility .25s; }
         #chefBubble.open { opacity: 1; transform: none; visibility: visible; }
         html.dark #chefBubble { background: #1b2433; color: #ECFDF5; border-color: #2c3446; }
         #chefBubble a { display: inline-block; margin-top: 6px; padding: 5px 10px; border-radius: 10px; background: #059669; color: #fff; font-size: 12px; font-weight: 700; text-decoration: none; }
@@ -328,7 +332,7 @@
         @keyframes chefSway { 0%,100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
         @keyframes chefWave { 0%,100% { transform: rotate(0); } 15% { transform: rotate(-6deg) translateY(-6px); } 30% { transform: rotate(5deg) translateY(-2px); } 45% { transform: rotate(-5deg) translateY(-6px); } 60% { transform: rotate(4deg) translateY(-2px); } 80% { transform: rotate(-2deg); } }
         @keyframes chefTalk { 0%,100% { transform: scale(1,1) rotate(0); } 50% { transform: scale(1.025,.985) rotate(-1deg); } }
-        @media (min-width: 768px) { #chefMascot { left: 20px; bottom: 16px; } #chefBtn { width: 112px; } #chefBubble { font-size: 14px; } }
+        @media (min-width: 768px) { #chefMascot { right: 20px; bottom: 16px; } #chefBtn { width: 112px; } #chefBubble { font-size: 14px; } }
         @media (prefers-reduced-motion: reduce) { #chefBtn, #chefBtn img { animation: none !important; } #chefBubble { transition: none; } }
     </style>
 </head>
@@ -378,6 +382,7 @@
                     <a href="#galeri-tim" data-nav="galeri-tim" class="px-2.5 py-1.5 rounded-lg hover:bg-mintSoft dark:hover:bg-darkCard hover:text-emeraldBrand dark:hover:text-emeraldVivid transition whitespace-nowrap">Tim</a>
                     <a href="#galeri-dapur" data-nav="galeri-dapur" class="px-2.5 py-1.5 rounded-lg hover:bg-mintSoft dark:hover:bg-darkCard hover:text-emeraldBrand dark:hover:text-emeraldVivid transition whitespace-nowrap">Dapur</a>
                     <a href="#dokumentasi" data-nav="dokumentasi" class="px-2.5 py-1.5 rounded-lg hover:bg-mintSoft dark:hover:bg-darkCard hover:text-emeraldBrand dark:hover:text-emeraldVivid transition whitespace-nowrap">Dokumentasi</a>
+                    <a href="#klien" data-nav="klien" class="px-2.5 py-1.5 rounded-lg hover:bg-mintSoft dark:hover:bg-darkCard hover:text-emeraldBrand dark:hover:text-emeraldVivid transition whitespace-nowrap">Klien</a>
                     <a href="#infrastruktur" data-nav="infrastruktur" class="px-2.5 py-1.5 rounded-lg hover:bg-mintSoft dark:hover:bg-darkCard hover:text-emeraldBrand dark:hover:text-emeraldVivid transition whitespace-nowrap">Infrastruktur</a>
                     <a href="#testimoni" data-nav="testimoni" class="px-2.5 py-1.5 rounded-lg hover:bg-mintSoft dark:hover:bg-darkCard hover:text-emeraldBrand dark:hover:text-emeraldVivid transition whitespace-nowrap">Testimoni</a>
                     <a href="#struktur" data-nav="struktur" class="px-2.5 py-1.5 rounded-lg hover:bg-mintSoft dark:hover:bg-darkCard hover:text-emeraldBrand dark:hover:text-emeraldVivid transition whitespace-nowrap">Struktur</a>
@@ -797,7 +802,7 @@
                     <div>
                         <div class="font-mono text-[11px] font-bold text-champagneGold">DOKUMENTASI LAPANGAN</div>
                         <h2 id="dokTitle" class="font-heading font-extrabold text-2xl sm:text-4xl mt-2 text-inkPrimary dark:text-darkText">Dokumentasi Pelayanan &amp; Klien</h2>
-                        <p class="text-xs sm:text-sm mt-2 text-inkMuted dark:text-darkMuted">Pelayanan di PT KIAS, 4 Desember 2026</p>
+                        
                     </div>
                     <span class="font-mono text-[11px] font-bold px-3 py-1.5 rounded-full self-start md:self-auto text-emeraldBrand dark:text-emeraldVivid border border-mintBorder dark:border-darkBorder bg-mintSoft dark:bg-darkCard">KLIK FOTO UNTUK MEMPERBESAR</span>
                 </div>
@@ -824,21 +829,17 @@
                         <span class="dok-zoom" aria-hidden="true">&#x2922;</span>
                     </button>
                 </div>
+            </div>
+        </section>
 
-                <div class="space-y-4">
-                    <div class="font-mono text-[11px] font-bold text-champagneGold reveal-up">KLIEN YANG KAMI LAYANI</div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="emerald-card emerald-hover rounded-2xl p-5 reveal-up" style="transition-delay:0ms">
-                            <div class="font-mono text-[10.5px] font-bold text-champagneGold">KLIEN</div>
-                            <div class="font-heading font-extrabold text-lg text-inkPrimary dark:text-darkText mt-2 leading-snug">PT Macroprima Panganutama (Cimory Group)</div>
-                        </div>
-                        <div class="emerald-card emerald-hover rounded-2xl p-5 reveal-up" style="transition-delay:100ms">
-                            <div class="font-mono text-[10.5px] font-bold text-champagneGold">KLIEN</div>
-                            <div class="font-heading font-extrabold text-lg text-inkPrimary dark:text-darkText mt-2 leading-snug">PT KIAS (Karanganyar Indo Auto Systems)</div>
-                            <div class="text-sm mt-1 text-inkMuted dark:text-darkMuted">Kartasura</div>
-                        </div>
-                    </div>
+        <!-- ==================== SECTION: KLIEN YANG KAMI LAYANI (#klien) ==================== -->
+        <section id="klien" class="cv-auto py-8 sm:py-10 bg-mintCanvas dark:bg-darkCard/40 border-y border-mintBorder dark:border-darkBorder" aria-labelledby="klienTitle">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+                <div class="reveal-up">
+                    <div class="font-mono text-[11px] font-bold text-champagneGold">KLIEN</div>
+                    <h2 id="klienTitle" class="font-heading font-extrabold text-2xl sm:text-3xl mt-1 text-inkPrimary dark:text-darkText">Klien yang Kami Layani</h2>
                 </div>
+                <div id="klienGrid" class="grid grid-cols-2 lg:grid-cols-4 sm:grid-cols-3 gap-3 sm:gap-4"></div>
             </div>
         </section>
 
@@ -1363,6 +1364,28 @@
                 box.classList.toggle('paused', document.hidden);
                 if (document.hidden && open) close();
             });
+        })();
+
+
+        // ===== Daftar Klien (tambah klien baru cukup menambah satu baris di array ini) =====
+        // Format: { name: 'Nama persis', loc: 'Lokasi (opsional)', logo: 'data/URL gambar logo (opsional)' }
+        const KLIEN = [
+            { name: 'PT Macroprima Panganutama (Cimory Group)', loc: '' },
+            { name: 'PT KIAS (Karanganyar Indo Auto Systems)', loc: 'Kartasura' }
+        ];
+        (function renderKlien() {
+            const g = document.getElementById('klienGrid'); if (!g) return;
+            const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            const mono = (n) => {
+                const w = n.replace(/\(.*?\)/g, '').replace(/^PT\.?\s+/i, '').trim().split(/\s+/).filter(Boolean);
+                return (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || '?').slice(0, 2)).toUpperCase();
+            };
+            g.innerHTML = KLIEN.map((k, i) => `
+                <article class="klien-card emerald-card emerald-hover rounded-2xl p-4 sm:p-5 flex flex-col items-center text-center reveal-up" style="transition-delay:${Math.min(i, 8) * 70}ms">
+                    <div class="klien-logo">${k.logo ? `<img src="${esc(k.logo)}" alt="Logo ${esc(k.name)}" loading="lazy">` : `<span aria-hidden="true">${esc(mono(k.name))}</span>`}</div>
+                    <h3 class="font-heading font-bold text-sm sm:text-base leading-snug text-inkPrimary dark:text-darkText mt-3">${esc(k.name)}</h3>
+                    ${k.loc ? `<p class="text-xs sm:text-sm text-inkMuted dark:text-darkMuted mt-1">${esc(k.loc)}</p>` : ''}
+                </article>`).join('');
         })();
 
         // Fast GPU Scroll Reveal
