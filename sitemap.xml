@@ -1,67 +1,185 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://paramithaklaten.company/</loc>
+    <image:image><image:loc>https://paramithaklaten.company/images/maskot-chef-katering-paramitha.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/logo-cv-paramitha-wijaya-sejahtera.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/petugas-dapur-bermasker-deretan-piring-nasi-lauk.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/deretan-piring-nasi-lauk-meja-pelayanan-pt-kias.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/petugas-dapur-menutup-piring-nasi-lauk-plastik.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/piring-nasi-lauk-kerupuk-buah-potong-meja-pelayanan.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/petugas-katering-melayani-karyawan-konter-makan-siang.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/karyawan-antre-nasi-lauk-konter-pelayanan.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/ruang-makan-bersih-konter-pelayanan-makanan.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/karyawan-ambil-nasi-lauk-konter-stainless.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/ruang-makan-karyawan-pt-kias-meja-panjang.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/karyawan-pt-kias-makan-siang-ruang-makan.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/karyawan-pt-kias-makan-siang-spanduk-katering.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/petugas-nampan-karyawan-pt-kias-ruang-makan.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/logo-klien-cimory-group-pt-macroprima-panganutama.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/sertifikat-standar-nib-kbli-56210.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/surat-rekomendasi-slhs-dinkes-klaten-12-agustus-2024.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/sertifikat-halal-bpjph-cv-paramitha-wijaya-sejahtera.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/hasil-uji-laboratorium-air-minum-dinkes-klaten.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/area-masak-dapur-exhaust-hood-industri.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/rak-peralatan-bahan-dapur.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/meja-packing-stainless-steel.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/chiller-freezer-penyimpanan-bahan-dapur.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/area-cuci-peralatan-drop-off-dapur.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/kamar-mandi-karyawan-wastafel-cuci-tangan.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-ayam-balado.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-ayam-bakar.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-ayam-cowo-cowo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-ayam-filet.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-ayam-geprek.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-ayam-keap.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-ayam-goreng.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-ayam-gongso.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-ayam-kremes.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-ayam-pop.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-ayam-srundeng.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-ayam-woku.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-ayam-teriyaki.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-ayam-tepung.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-ayam-pop-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-opor-ayam.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-krengsengan-ayam.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-lele-mangut.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-lele-goreng-kremes.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-lele-goreng-ketumbar.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-lele-goreng-crispy.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-lele-bapar.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-lele-gongso.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-bandeng-presto.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-bestik.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-cumi-asam-manis.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-cumi-goreng-tepung.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-empal-daging.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-orak-arik-telur-wortel.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-opor-telur.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-kieng-kam.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-galanting-goreng.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-rawon.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-asem-asem.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-cap-cay.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-cah-kangkung.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-brongkos.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-paklay.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-pecel.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-oseng-tempe-lombok-ijo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-oseng-soon.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-oseng-sawi-putih.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-oseng-kikil.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-lalapan.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-karedok.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-kare.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-garang-asem.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-gudeg.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-gado-gado.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-sambal-tomat.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-sambal-terasi.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-sambel-kecap.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-sambel-goreng-kentang.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-sambel-goreng-krecek.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-sambal-jos.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-sambel-goreng-kentang-ati.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-sambal-bawang.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-nasi-liwet.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-nasi-goreng-spesial.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-mie-goreng-spesial.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-lontong-sayur.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-dawet.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-es-kopi-susu.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-es-buah.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-es-kopyor.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-acar.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-kering-teri-kacang.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-kerupuk.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-kering-tempe.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-kentang-goreng.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-kering-tahu.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-karak-goreng.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-rambak.jpg</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/menu-peyek-kacang.jpg</image:loc></image:image>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://paramithaklaten.company/katering-klaten</loc>
+    <image:image><image:loc>https://paramithaklaten.company/images/logo-cv-paramitha-wijaya-sejahtera.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://paramithaklaten.company/katering-solo</loc>
+    <image:image><image:loc>https://paramithaklaten.company/images/logo-cv-paramitha-wijaya-sejahtera.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://paramithaklaten.company/katering-sukoharjo</loc>
+    <image:image><image:loc>https://paramithaklaten.company/images/logo-cv-paramitha-wijaya-sejahtera.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://paramithaklaten.company/katering-karanganyar</loc>
+    <image:image><image:loc>https://paramithaklaten.company/images/logo-cv-paramitha-wijaya-sejahtera.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://paramithaklaten.company/katering-boyolali</loc>
+    <image:image><image:loc>https://paramithaklaten.company/images/logo-cv-paramitha-wijaya-sejahtera.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://paramithaklaten.company/katering-sragen</loc>
+    <image:image><image:loc>https://paramithaklaten.company/images/logo-cv-paramitha-wijaya-sejahtera.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://paramithaklaten.company/katering-wonogiri</loc>
+    <image:image><image:loc>https://paramithaklaten.company/images/logo-cv-paramitha-wijaya-sejahtera.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://paramithaklaten.company/layanan</loc>
+    <image:image><image:loc>https://paramithaklaten.company/images/logo-cv-paramitha-wijaya-sejahtera.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://paramithaklaten.company/panduan-pesan-katering-soloraya</loc>
+    <image:image><image:loc>https://paramithaklaten.company/images/logo-cv-paramitha-wijaya-sejahtera.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://paramithaklaten.company/nasi-box</loc>
+    <image:image><image:loc>https://paramithaklaten.company/images/logo-cv-paramitha-wijaya-sejahtera.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://paramithaklaten.company/katering-pabrik</loc>
+    <image:image><image:loc>https://paramithaklaten.company/images/logo-cv-paramitha-wijaya-sejahtera.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://paramithaklaten.company/prasmanan-tumpeng</loc>
+    <image:image><image:loc>https://paramithaklaten.company/images/logo-cv-paramitha-wijaya-sejahtera.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://paramithaklaten.company/katering-solo-raya</loc>
+    <image:image><image:loc>https://paramithaklaten.company/images/logo-cv-paramitha-wijaya-sejahtera.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://paramithaklaten.company/katering-semarang</loc>
+    <image:image><image:loc>https://paramithaklaten.company/images/logo-cv-paramitha-wijaya-sejahtera.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://paramithaklaten.company/dokumentasi-klien</loc>
+    <image:image><image:loc>https://paramithaklaten.company/images/logo-cv-paramitha-wijaya-sejahtera.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/ruang-makan-karyawan-pt-kias-meja-panjang.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/karyawan-pt-kias-makan-siang-ruang-makan.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/karyawan-pt-kias-makan-siang-spanduk-katering.webp</image:loc></image:image>
+    <image:image><image:loc>https://paramithaklaten.company/images/petugas-nampan-karyawan-pt-kias-ruang-makan.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
   </url>
 <url><loc>https://paramithaklaten.company/harga-nasi-box</loc></url>
