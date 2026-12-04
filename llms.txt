@@ -1,32 +1,20 @@
 # CV. Paramitha Wijaya Sejahtera
 
-> Jasa boga dan katering untuk pabrik, kantor, instansi dan acara di Klaten, Boyolali dan Solo Raya. Dapur di Polanharjo, Klaten, Jawa Tengah.
+> Usaha jasa boga (katering) dengan dapur di Dk. Kliwonan RT. 002/RW. 008, Desa Sidoharjo, Kec. Polanharjo, Kabupaten Klaten, Jawa Tengah 57474. Melayani nasi box, prasmanan, tumpeng dan snack box untuk Jawa Tengah dan Yogyakarta. Pesan lewat WhatsApp +62 822-2122-5922. Harga menyesuaikan menu dan anggaran.
 
-## Informasi usaha
-- Nama: CV. Paramitha Wijaya Sejahtera
-- Alamat dapur: Dk. Kliwonan RT. 002/RW. 008, Desa Sidoharjo, Kec. Polanharjo, Kab. Klaten, Jawa Tengah 57474
-- WhatsApp / telepon: +62 822-2122-5922
-- Website: https://paramithaklaten.company/
-- Wilayah layanan: Kabupaten Klaten, Kota Surakarta (Solo), Sukoharjo, Karanganyar, Boyolali, Sragen, Wonogiri
-
-## Layanan
-- Nasi box
-- Prasmanan
-- Tumpeng
-- Snack box
-- Katering rutin untuk pabrik, perkantoran dan instansi
-
-## Harga
-- Harga menyesuaikan menu dan anggaran. Konfirmasi lewat WhatsApp.
-
-## Legalitas
-- Sertifikat Halal BPJPH nomor ID33210040793040126 (diterbitkan 28 Januari 2026). Alamat pada sertifikat tercatat di Boyolali dan tidak otomatis berlaku untuk dapur di Klaten.
-- Surat rekomendasi Dinas Kesehatan nomor 500.5.7.15/1501/2024/14 (12 Agustus 2024). Ini surat rekomendasi, bukan klaim memegang SLHS.
-
-## Halaman
+## Halaman utama
 - [Beranda](https://paramithaklaten.company/)
+- [Layanan](https://paramithaklaten.company/layanan)
+- [Katering pabrik](https://paramithaklaten.company/katering-pabrik)
+- [Nasi box](https://paramithaklaten.company/nasi-box)
+- [Prasmanan dan tumpeng](https://paramithaklaten.company/prasmanan-tumpeng)
 - [Katering Klaten](https://paramithaklaten.company/katering-klaten)
-- [Katering Solo](https://paramithaklaten.company/katering-solo)
-- [Katering Semarang](https://paramithaklaten.company/katering-semarang)
-- [Prasmanan dan Tumpeng](https://paramithaklaten.company/prasmanan-tumpeng)
-- [Dokumentasi klien](https://paramithaklaten.company/dokumentasi-klien)
+- [Tentang kami](https://paramithaklaten.company/tentang-kami)
+- [Pertanyaan umum](https://paramithaklaten.company/pertanyaan-umum)
+- [Dokumen halal dan kebersihan dapur](https://paramithaklaten.company/standar-halal-kebersihan-dapur-katering)
+- [Blog](https://paramithaklaten.company/blog/)
+- [Peta situs](https://paramithaklaten.company/peta-situs)
+
+## Catatan dokumen
+- Sertifikat Halal BPJPH ID33210040793040126 (28 Januari 2026), alamat pelaku usaha pada sertifikat di Boyolali.
+- Surat rekomendasi SLHS dari Dinas Kesehatan Kabupaten Klaten nomor 500.5.7.15/1501/2024/14 (12 Agustus 2024). Ini surat rekomendasi, bukan sertifikat SLHS.
