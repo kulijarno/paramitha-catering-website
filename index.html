@@ -663,6 +663,19 @@ html.dark .kq-chip{border-color:#96A88A}html.dark .kq-logo{border-color:#96A88A}
 .kq-dots{display:flex;gap:8px;justify-content:center;margin-top:8px}
 .kq-dots i{width:8px;height:8px;border-radius:9px;background:#84977A;transition:all .2s}
 .kq-dots i.on{width:26px;background:#2F4A2F}}
+</style><style>/* Pita berjalan: mobil box */
+.marquee-wrap{padding-top:5px!important;padding-bottom:5px!important}
+.marquee-track{gap:0!important}
+.vi{display:inline-flex;align-items:center;gap:8px;margin-right:46px}
+.van{width:128px;height:60px;flex:none;overflow:visible}
+.wh{transform-box:fill-box;transform-origin:center;animation:whs .8s linear infinite}
+@keyframes whs{to{transform:rotate(-360deg)}}
+.vb{animation:vbob .5s ease-in-out infinite alternate}
+@keyframes vbob{from{transform:translateY(0)}to{transform:translateY(-1.2px)}}
+.vt{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#2F4A2F;white-space:nowrap}
+html.dark .vt{color:#96A88A}
+@media(max-width:700px){.van{width:92px;height:43px}.vi{margin-right:32px;gap:6px}.vt{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.wh,.vb{animation:none}}
 </style></head>
 <body class="bg-pureWhite dark:bg-darkBg text-inkPrimary dark:text-darkText selection:bg-emeraldBrand selection:text-white overflow-x-hidden"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="jv-gun" viewBox="0 0 64 64"><path d="M32 3C24 14 9 26 9 42c0 13 10 19 23 19s23-6 23-19C55 26 40 14 32 3Z"/><path d="M32 20v38M32 30q-10-2-12-8M32 30q10-2 12-8M32 40q-11-2-14-8M32 40q11-2 14-8M32 50q-9-2-11-7M32 50q9-2 11-7"/><path d="M25 61v-8q7-7 14 0v8"/><circle cx="32" cy="13" r="2.4" fill="#B08D3C" stroke="none"/></symbol>
@@ -768,21 +781,168 @@ html.dark .kq-chip{border-color:#96A88A}html.dark .kq-logo{border-color:#96A88A}
 
     <div class="cg-tumpal" aria-hidden="true"></div>
     <!-- INFINITE CLIENT & COMPLIANCE MARQUEE TICKER -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="kvTint" color-interpolation-filters="sRGB"><feFlood flood-color="#2F4A2F"/><feComposite in2="SourceAlpha" operator="in"/></filter></defs></svg>
     <div class="marquee-wrap overflow-hidden bg-mintSoft/80 dark:bg-darkCard border-b border-mintBorder dark:border-darkBorder py-2.5 select-none">
-        <div class="marquee-track flex items-center gap-8 font-mono text-[11px] font-bold text-emeraldDark dark:text-emeraldVivid">
-            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emeraldBrand"></span> NASI BOX · PRASMANAN · TUMPENG · SNACK BOX</span>
-            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-champagneGold"></span> KATERING HARIAN KANTOR & PABRIK</span>
-            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emeraldBrand"></span> ACARA KELUARGA & SYUKURAN</span>
-            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-champagneGold"></span> KLATEN · BOYOLALI · SOLO · SEMARANG</span>
-            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emeraldBrand"></span> PESANAN VIA WHATSAPP 24 JAM</span>
-            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-champagneGold"></span> TERDAFTAR NIB · KBLI 56210</span>
-            <!-- Duplicated seamless loop -->
-            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emeraldBrand"></span> NASI BOX · PRASMANAN · TUMPENG · SNACK BOX</span>
-            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-champagneGold"></span> KATERING HARIAN KANTOR & PABRIK</span>
-            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emeraldBrand"></span> ACARA KELUARGA & SYUKURAN</span>
-            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-champagneGold"></span> KLATEN · BOYOLALI · SOLO · SEMARANG</span>
-            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emeraldBrand"></span> PESANAN VIA WHATSAPP 24 JAM</span>
-            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-champagneGold"></span> TERDAFTAR NIB · KBLI 56210</span>
+        <div class="marquee-track flex items-center font-mono text-[11px] font-bold">
+<span class="vi"><svg class="van" viewBox="0 0 132 62" aria-hidden="true" focusable="false"><g class="vb">
+<line x1="2" y1="57" x2="130" y2="57" stroke="#84977A" stroke-width="1" stroke-dasharray="6 5" opacity=".55"/>
+<rect x="44" y="6" width="84" height="38" rx="3" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5"/>
+<path d="M44 44V14H27Q21 14 17 22L6 34Q4 37 4 40V44Z" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M24 19H37V32H11L19 22Q20.5 19 24 19Z" fill="#E6EDDD" stroke="#3D5A38" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M37 32V44" stroke="#3D5A38" stroke-width="1"/>
+<line x1="46" y1="40" x2="126" y2="40" stroke="#B08D3C" stroke-width="1.5"/>
+<image href="images/img-02.webp" x="62" y="8.5" width="47" height="32.2" filter="url(#kvTint)" opacity=".92"/>
+<rect x="2" y="39" width="9" height="5" rx="1.8" fill="#C9D3BF" stroke="#3D5A38" stroke-width="1"/>
+<circle cx="6.5" cy="33.5" r="2" fill="#E4C97E" stroke="#3D5A38" stroke-width="1"/>
+<rect x="4" y="44" width="124" height="3" rx="1.2" fill="#84977A" stroke="#3D5A38" stroke-width=".8"/>
+<g class="wh"><circle cx="24" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="24" cy="50" r="3" fill="#3D5A38"/><path d="M24 44.5v11M18.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+<g class="wh"><circle cx="102" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="102" cy="50" r="3" fill="#3D5A38"/><path d="M102 44.5v11M96.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+</g></svg><span class="vt">NASI BOX · PRASMANAN · TUMPENG · SNACK BOX</span></span><span class="vi"><svg class="van" viewBox="0 0 132 62" aria-hidden="true" focusable="false"><g class="vb">
+<line x1="2" y1="57" x2="130" y2="57" stroke="#84977A" stroke-width="1" stroke-dasharray="6 5" opacity=".55"/>
+<rect x="44" y="6" width="84" height="38" rx="3" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5"/>
+<path d="M44 44V14H27Q21 14 17 22L6 34Q4 37 4 40V44Z" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M24 19H37V32H11L19 22Q20.5 19 24 19Z" fill="#E6EDDD" stroke="#3D5A38" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M37 32V44" stroke="#3D5A38" stroke-width="1"/>
+<line x1="46" y1="40" x2="126" y2="40" stroke="#B08D3C" stroke-width="1.5"/>
+<image href="images/img-02.webp" x="62" y="8.5" width="47" height="32.2" filter="url(#kvTint)" opacity=".92"/>
+<rect x="2" y="39" width="9" height="5" rx="1.8" fill="#C9D3BF" stroke="#3D5A38" stroke-width="1"/>
+<circle cx="6.5" cy="33.5" r="2" fill="#E4C97E" stroke="#3D5A38" stroke-width="1"/>
+<rect x="4" y="44" width="124" height="3" rx="1.2" fill="#84977A" stroke="#3D5A38" stroke-width=".8"/>
+<g class="wh"><circle cx="24" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="24" cy="50" r="3" fill="#3D5A38"/><path d="M24 44.5v11M18.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+<g class="wh"><circle cx="102" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="102" cy="50" r="3" fill="#3D5A38"/><path d="M102 44.5v11M96.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+</g></svg><span class="vt">KATERING HARIAN KANTOR &amp; PABRIK</span></span><span class="vi"><svg class="van" viewBox="0 0 132 62" aria-hidden="true" focusable="false"><g class="vb">
+<line x1="2" y1="57" x2="130" y2="57" stroke="#84977A" stroke-width="1" stroke-dasharray="6 5" opacity=".55"/>
+<rect x="44" y="6" width="84" height="38" rx="3" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5"/>
+<path d="M44 44V14H27Q21 14 17 22L6 34Q4 37 4 40V44Z" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M24 19H37V32H11L19 22Q20.5 19 24 19Z" fill="#E6EDDD" stroke="#3D5A38" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M37 32V44" stroke="#3D5A38" stroke-width="1"/>
+<line x1="46" y1="40" x2="126" y2="40" stroke="#B08D3C" stroke-width="1.5"/>
+<image href="images/img-02.webp" x="62" y="8.5" width="47" height="32.2" filter="url(#kvTint)" opacity=".92"/>
+<rect x="2" y="39" width="9" height="5" rx="1.8" fill="#C9D3BF" stroke="#3D5A38" stroke-width="1"/>
+<circle cx="6.5" cy="33.5" r="2" fill="#E4C97E" stroke="#3D5A38" stroke-width="1"/>
+<rect x="4" y="44" width="124" height="3" rx="1.2" fill="#84977A" stroke="#3D5A38" stroke-width=".8"/>
+<g class="wh"><circle cx="24" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="24" cy="50" r="3" fill="#3D5A38"/><path d="M24 44.5v11M18.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+<g class="wh"><circle cx="102" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="102" cy="50" r="3" fill="#3D5A38"/><path d="M102 44.5v11M96.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+</g></svg><span class="vt">ACARA KELUARGA &amp; SYUKURAN</span></span><span class="vi"><svg class="van" viewBox="0 0 132 62" aria-hidden="true" focusable="false"><g class="vb">
+<line x1="2" y1="57" x2="130" y2="57" stroke="#84977A" stroke-width="1" stroke-dasharray="6 5" opacity=".55"/>
+<rect x="44" y="6" width="84" height="38" rx="3" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5"/>
+<path d="M44 44V14H27Q21 14 17 22L6 34Q4 37 4 40V44Z" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M24 19H37V32H11L19 22Q20.5 19 24 19Z" fill="#E6EDDD" stroke="#3D5A38" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M37 32V44" stroke="#3D5A38" stroke-width="1"/>
+<line x1="46" y1="40" x2="126" y2="40" stroke="#B08D3C" stroke-width="1.5"/>
+<image href="images/img-02.webp" x="62" y="8.5" width="47" height="32.2" filter="url(#kvTint)" opacity=".92"/>
+<rect x="2" y="39" width="9" height="5" rx="1.8" fill="#C9D3BF" stroke="#3D5A38" stroke-width="1"/>
+<circle cx="6.5" cy="33.5" r="2" fill="#E4C97E" stroke="#3D5A38" stroke-width="1"/>
+<rect x="4" y="44" width="124" height="3" rx="1.2" fill="#84977A" stroke="#3D5A38" stroke-width=".8"/>
+<g class="wh"><circle cx="24" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="24" cy="50" r="3" fill="#3D5A38"/><path d="M24 44.5v11M18.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+<g class="wh"><circle cx="102" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="102" cy="50" r="3" fill="#3D5A38"/><path d="M102 44.5v11M96.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+</g></svg><span class="vt">KLATEN · BOYOLALI · SOLO · SEMARANG</span></span><span class="vi"><svg class="van" viewBox="0 0 132 62" aria-hidden="true" focusable="false"><g class="vb">
+<line x1="2" y1="57" x2="130" y2="57" stroke="#84977A" stroke-width="1" stroke-dasharray="6 5" opacity=".55"/>
+<rect x="44" y="6" width="84" height="38" rx="3" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5"/>
+<path d="M44 44V14H27Q21 14 17 22L6 34Q4 37 4 40V44Z" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M24 19H37V32H11L19 22Q20.5 19 24 19Z" fill="#E6EDDD" stroke="#3D5A38" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M37 32V44" stroke="#3D5A38" stroke-width="1"/>
+<line x1="46" y1="40" x2="126" y2="40" stroke="#B08D3C" stroke-width="1.5"/>
+<image href="images/img-02.webp" x="62" y="8.5" width="47" height="32.2" filter="url(#kvTint)" opacity=".92"/>
+<rect x="2" y="39" width="9" height="5" rx="1.8" fill="#C9D3BF" stroke="#3D5A38" stroke-width="1"/>
+<circle cx="6.5" cy="33.5" r="2" fill="#E4C97E" stroke="#3D5A38" stroke-width="1"/>
+<rect x="4" y="44" width="124" height="3" rx="1.2" fill="#84977A" stroke="#3D5A38" stroke-width=".8"/>
+<g class="wh"><circle cx="24" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="24" cy="50" r="3" fill="#3D5A38"/><path d="M24 44.5v11M18.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+<g class="wh"><circle cx="102" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="102" cy="50" r="3" fill="#3D5A38"/><path d="M102 44.5v11M96.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+</g></svg><span class="vt">PESANAN VIA WHATSAPP 24 JAM</span></span><span class="vi"><svg class="van" viewBox="0 0 132 62" aria-hidden="true" focusable="false"><g class="vb">
+<line x1="2" y1="57" x2="130" y2="57" stroke="#84977A" stroke-width="1" stroke-dasharray="6 5" opacity=".55"/>
+<rect x="44" y="6" width="84" height="38" rx="3" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5"/>
+<path d="M44 44V14H27Q21 14 17 22L6 34Q4 37 4 40V44Z" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M24 19H37V32H11L19 22Q20.5 19 24 19Z" fill="#E6EDDD" stroke="#3D5A38" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M37 32V44" stroke="#3D5A38" stroke-width="1"/>
+<line x1="46" y1="40" x2="126" y2="40" stroke="#B08D3C" stroke-width="1.5"/>
+<image href="images/img-02.webp" x="62" y="8.5" width="47" height="32.2" filter="url(#kvTint)" opacity=".92"/>
+<rect x="2" y="39" width="9" height="5" rx="1.8" fill="#C9D3BF" stroke="#3D5A38" stroke-width="1"/>
+<circle cx="6.5" cy="33.5" r="2" fill="#E4C97E" stroke="#3D5A38" stroke-width="1"/>
+<rect x="4" y="44" width="124" height="3" rx="1.2" fill="#84977A" stroke="#3D5A38" stroke-width=".8"/>
+<g class="wh"><circle cx="24" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="24" cy="50" r="3" fill="#3D5A38"/><path d="M24 44.5v11M18.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+<g class="wh"><circle cx="102" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="102" cy="50" r="3" fill="#3D5A38"/><path d="M102 44.5v11M96.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+</g></svg><span class="vt">TERDAFTAR NIB · KBLI 56210</span></span>
+<!-- Duplicated seamless loop -->
+<span class="vi"><svg class="van" data-dup="1" viewBox="0 0 132 62" aria-hidden="true" focusable="false"><g class="vb">
+<line x1="2" y1="57" x2="130" y2="57" stroke="#84977A" stroke-width="1" stroke-dasharray="6 5" opacity=".55"/>
+<rect x="44" y="6" width="84" height="38" rx="3" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5"/>
+<path d="M44 44V14H27Q21 14 17 22L6 34Q4 37 4 40V44Z" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M24 19H37V32H11L19 22Q20.5 19 24 19Z" fill="#E6EDDD" stroke="#3D5A38" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M37 32V44" stroke="#3D5A38" stroke-width="1"/>
+<line x1="46" y1="40" x2="126" y2="40" stroke="#B08D3C" stroke-width="1.5"/>
+<image href="images/img-02.webp" x="62" y="8.5" width="47" height="32.2" filter="url(#kvTint)" opacity=".92"/>
+<rect x="2" y="39" width="9" height="5" rx="1.8" fill="#C9D3BF" stroke="#3D5A38" stroke-width="1"/>
+<circle cx="6.5" cy="33.5" r="2" fill="#E4C97E" stroke="#3D5A38" stroke-width="1"/>
+<rect x="4" y="44" width="124" height="3" rx="1.2" fill="#84977A" stroke="#3D5A38" stroke-width=".8"/>
+<g class="wh"><circle cx="24" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="24" cy="50" r="3" fill="#3D5A38"/><path d="M24 44.5v11M18.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+<g class="wh"><circle cx="102" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="102" cy="50" r="3" fill="#3D5A38"/><path d="M102 44.5v11M96.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+</g></svg><span class="vt">NASI BOX · PRASMANAN · TUMPENG · SNACK BOX</span></span><span class="vi"><svg class="van" data-dup="1" viewBox="0 0 132 62" aria-hidden="true" focusable="false"><g class="vb">
+<line x1="2" y1="57" x2="130" y2="57" stroke="#84977A" stroke-width="1" stroke-dasharray="6 5" opacity=".55"/>
+<rect x="44" y="6" width="84" height="38" rx="3" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5"/>
+<path d="M44 44V14H27Q21 14 17 22L6 34Q4 37 4 40V44Z" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M24 19H37V32H11L19 22Q20.5 19 24 19Z" fill="#E6EDDD" stroke="#3D5A38" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M37 32V44" stroke="#3D5A38" stroke-width="1"/>
+<line x1="46" y1="40" x2="126" y2="40" stroke="#B08D3C" stroke-width="1.5"/>
+<image href="images/img-02.webp" x="62" y="8.5" width="47" height="32.2" filter="url(#kvTint)" opacity=".92"/>
+<rect x="2" y="39" width="9" height="5" rx="1.8" fill="#C9D3BF" stroke="#3D5A38" stroke-width="1"/>
+<circle cx="6.5" cy="33.5" r="2" fill="#E4C97E" stroke="#3D5A38" stroke-width="1"/>
+<rect x="4" y="44" width="124" height="3" rx="1.2" fill="#84977A" stroke="#3D5A38" stroke-width=".8"/>
+<g class="wh"><circle cx="24" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="24" cy="50" r="3" fill="#3D5A38"/><path d="M24 44.5v11M18.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+<g class="wh"><circle cx="102" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="102" cy="50" r="3" fill="#3D5A38"/><path d="M102 44.5v11M96.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+</g></svg><span class="vt">KATERING HARIAN KANTOR &amp; PABRIK</span></span><span class="vi"><svg class="van" data-dup="1" viewBox="0 0 132 62" aria-hidden="true" focusable="false"><g class="vb">
+<line x1="2" y1="57" x2="130" y2="57" stroke="#84977A" stroke-width="1" stroke-dasharray="6 5" opacity=".55"/>
+<rect x="44" y="6" width="84" height="38" rx="3" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5"/>
+<path d="M44 44V14H27Q21 14 17 22L6 34Q4 37 4 40V44Z" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M24 19H37V32H11L19 22Q20.5 19 24 19Z" fill="#E6EDDD" stroke="#3D5A38" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M37 32V44" stroke="#3D5A38" stroke-width="1"/>
+<line x1="46" y1="40" x2="126" y2="40" stroke="#B08D3C" stroke-width="1.5"/>
+<image href="images/img-02.webp" x="62" y="8.5" width="47" height="32.2" filter="url(#kvTint)" opacity=".92"/>
+<rect x="2" y="39" width="9" height="5" rx="1.8" fill="#C9D3BF" stroke="#3D5A38" stroke-width="1"/>
+<circle cx="6.5" cy="33.5" r="2" fill="#E4C97E" stroke="#3D5A38" stroke-width="1"/>
+<rect x="4" y="44" width="124" height="3" rx="1.2" fill="#84977A" stroke="#3D5A38" stroke-width=".8"/>
+<g class="wh"><circle cx="24" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="24" cy="50" r="3" fill="#3D5A38"/><path d="M24 44.5v11M18.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+<g class="wh"><circle cx="102" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="102" cy="50" r="3" fill="#3D5A38"/><path d="M102 44.5v11M96.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+</g></svg><span class="vt">ACARA KELUARGA &amp; SYUKURAN</span></span><span class="vi"><svg class="van" data-dup="1" viewBox="0 0 132 62" aria-hidden="true" focusable="false"><g class="vb">
+<line x1="2" y1="57" x2="130" y2="57" stroke="#84977A" stroke-width="1" stroke-dasharray="6 5" opacity=".55"/>
+<rect x="44" y="6" width="84" height="38" rx="3" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5"/>
+<path d="M44 44V14H27Q21 14 17 22L6 34Q4 37 4 40V44Z" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M24 19H37V32H11L19 22Q20.5 19 24 19Z" fill="#E6EDDD" stroke="#3D5A38" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M37 32V44" stroke="#3D5A38" stroke-width="1"/>
+<line x1="46" y1="40" x2="126" y2="40" stroke="#B08D3C" stroke-width="1.5"/>
+<image href="images/img-02.webp" x="62" y="8.5" width="47" height="32.2" filter="url(#kvTint)" opacity=".92"/>
+<rect x="2" y="39" width="9" height="5" rx="1.8" fill="#C9D3BF" stroke="#3D5A38" stroke-width="1"/>
+<circle cx="6.5" cy="33.5" r="2" fill="#E4C97E" stroke="#3D5A38" stroke-width="1"/>
+<rect x="4" y="44" width="124" height="3" rx="1.2" fill="#84977A" stroke="#3D5A38" stroke-width=".8"/>
+<g class="wh"><circle cx="24" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="24" cy="50" r="3" fill="#3D5A38"/><path d="M24 44.5v11M18.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+<g class="wh"><circle cx="102" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="102" cy="50" r="3" fill="#3D5A38"/><path d="M102 44.5v11M96.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+</g></svg><span class="vt">KLATEN · BOYOLALI · SOLO · SEMARANG</span></span><span class="vi"><svg class="van" data-dup="1" viewBox="0 0 132 62" aria-hidden="true" focusable="false"><g class="vb">
+<line x1="2" y1="57" x2="130" y2="57" stroke="#84977A" stroke-width="1" stroke-dasharray="6 5" opacity=".55"/>
+<rect x="44" y="6" width="84" height="38" rx="3" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5"/>
+<path d="M44 44V14H27Q21 14 17 22L6 34Q4 37 4 40V44Z" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M24 19H37V32H11L19 22Q20.5 19 24 19Z" fill="#E6EDDD" stroke="#3D5A38" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M37 32V44" stroke="#3D5A38" stroke-width="1"/>
+<line x1="46" y1="40" x2="126" y2="40" stroke="#B08D3C" stroke-width="1.5"/>
+<image href="images/img-02.webp" x="62" y="8.5" width="47" height="32.2" filter="url(#kvTint)" opacity=".92"/>
+<rect x="2" y="39" width="9" height="5" rx="1.8" fill="#C9D3BF" stroke="#3D5A38" stroke-width="1"/>
+<circle cx="6.5" cy="33.5" r="2" fill="#E4C97E" stroke="#3D5A38" stroke-width="1"/>
+<rect x="4" y="44" width="124" height="3" rx="1.2" fill="#84977A" stroke="#3D5A38" stroke-width=".8"/>
+<g class="wh"><circle cx="24" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="24" cy="50" r="3" fill="#3D5A38"/><path d="M24 44.5v11M18.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+<g class="wh"><circle cx="102" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="102" cy="50" r="3" fill="#3D5A38"/><path d="M102 44.5v11M96.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+</g></svg><span class="vt">PESANAN VIA WHATSAPP 24 JAM</span></span><span class="vi"><svg class="van" data-dup="1" viewBox="0 0 132 62" aria-hidden="true" focusable="false"><g class="vb">
+<line x1="2" y1="57" x2="130" y2="57" stroke="#84977A" stroke-width="1" stroke-dasharray="6 5" opacity=".55"/>
+<rect x="44" y="6" width="84" height="38" rx="3" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5"/>
+<path d="M44 44V14H27Q21 14 17 22L6 34Q4 37 4 40V44Z" fill="#FAF6EA" stroke="#3D5A38" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M24 19H37V32H11L19 22Q20.5 19 24 19Z" fill="#E6EDDD" stroke="#3D5A38" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M37 32V44" stroke="#3D5A38" stroke-width="1"/>
+<line x1="46" y1="40" x2="126" y2="40" stroke="#B08D3C" stroke-width="1.5"/>
+<image href="images/img-02.webp" x="62" y="8.5" width="47" height="32.2" filter="url(#kvTint)" opacity=".92"/>
+<rect x="2" y="39" width="9" height="5" rx="1.8" fill="#C9D3BF" stroke="#3D5A38" stroke-width="1"/>
+<circle cx="6.5" cy="33.5" r="2" fill="#E4C97E" stroke="#3D5A38" stroke-width="1"/>
+<rect x="4" y="44" width="124" height="3" rx="1.2" fill="#84977A" stroke="#3D5A38" stroke-width=".8"/>
+<g class="wh"><circle cx="24" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="24" cy="50" r="3" fill="#3D5A38"/><path d="M24 44.5v11M18.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+<g class="wh"><circle cx="102" cy="50" r="8.5" fill="#FAF6EA" stroke="#3D5A38" stroke-width="2"/><circle cx="102" cy="50" r="3" fill="#3D5A38"/><path d="M102 44.5v11M96.5 50h11" stroke="#3D5A38" stroke-width=".8"/></g>
+</g></svg><span class="vt">TERDAFTAR NIB · KBLI 56210</span></span>
         </div>
     </div>
 
