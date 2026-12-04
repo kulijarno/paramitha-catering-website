@@ -3082,5 +3082,45 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){io.unobserve(x.target);run(x.target);}});},{threshold:.4});els.forEach(function(el){io.observe(el);});}
 })();
 </script>
+<style id="gimmicks">
+@media (prefers-reduced-motion:no-preference){
+.jv-side.l{transform-origin:50% 100%;animation:gmSway 5s ease-in-out infinite}
+.jv-side.r{transform-origin:50% 100%;animation:gmSway 4.2s ease-in-out -1.7s infinite}
+@keyframes gmSway{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+.k1-dock .wa{animation:gmWiggle 7s ease-in-out 3s infinite}
+.k1-dock .wa:hover{animation:gmWiggle 1s ease-in-out}
+@keyframes gmWiggle{0%,86%,100%{rotate:0deg;scale:1}89%{rotate:-6deg;scale:1.07}92%{rotate:6deg;scale:1.07}95%{rotate:-4deg;scale:1.04}98%{rotate:2deg;scale:1}}
+.k1-dock .it:active,.k1-dock .wa:active{scale:.9;transition:scale .08s}
+.k1-dock .it.on svg{animation:gmPop .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes gmPop{0%{scale:.6;rotate:-12deg}100%{scale:1;rotate:0deg}}
+.k1-card img{transition:rotate .4s cubic-bezier(.3,1.8,.5,1)}
+.k1-card:hover img,.k1-card:active img{rotate:-12deg;scale:1.08}
+#chefBtn.gm-hop{translate:0 0;animation:chefBob 3.6s ease-in-out infinite,gmHop .8s cubic-bezier(.25,1.6,.5,1)}
+@keyframes gmHop{0%{translate:0 0;scale:1 1}15%{translate:0 0;scale:1.12 .86}45%{translate:0 -26px;scale:.94 1.1}75%{translate:0 0;scale:1.1 .9}100%{translate:0 0;scale:1 1}}
+.van.gm-honk{animation:gmHonk .6s cubic-bezier(.3,1.7,.5,1)}
+@keyframes gmHonk{0%{translate:0 0;rotate:0deg}25%{translate:0 -12px;rotate:-4deg}50%{translate:0 0;rotate:2deg}70%{translate:0 -5px}100%{translate:0 0;rotate:0deg}}
+}
+.gm-pop{position:fixed;z-index:90;pointer-events:none;font:800 15px/1.1 'Plus Jakarta Sans',Inter,sans-serif;color:#2F4A2F;background:#FAF6EA;border:2px solid #B08D3C;border-radius:14px;padding:6px 10px;white-space:nowrap;transform:translate(-50%,-50%);animation:gmFloat 1.1s ease-out forwards}
+html.dark .gm-pop{background:#2A3D2A;color:#F3EDDA}
+@keyframes gmFloat{0%{opacity:0;translate:0 6px;scale:.6}20%{opacity:1;scale:1.1}100%{opacity:0;translate:0 -46px;scale:1}}
+@media (prefers-reduced-motion:reduce){.gm-pop{animation:gmFade 1s ease-out forwards}@keyframes gmFade{0%,70%{opacity:1}100%{opacity:0}}}
+</style>
+<script id="gimmicks-js">(function(){
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pop(x,y,t){var e=document.createElement('div');e.className='gm-pop';e.textContent=t;e.style.left=Math.max(60,Math.min(innerWidth-60,x))+'px';e.style.top=y+'px';document.body.appendChild(e);setTimeout(function(){e.remove()},1200);}
+var honks=['TIIN TIIN! 🚚','Pesanan datang! 🍱','Permisi, lewat~ 🚚','Wangi nasi! 😋'];var hi=0;
+document.addEventListener('click',function(ev){
+ var t=ev.target&&ev.target.closest?ev.target:null;if(!t)return;
+ var van=t.closest('.van');
+ if(van){pop(ev.clientX,ev.clientY-10,honks[hi++%honks.length]);if(!rm){van.classList.remove('gm-honk');void van.offsetWidth;van.classList.add('gm-honk');setTimeout(function(){van.classList.remove('gm-honk')},700);}return;}
+ var chef=t.closest('#chefBtn');
+ if(chef&&!rm){chef.classList.remove('gm-hop');void chef.offsetWidth;chef.classList.add('gm-hop');setTimeout(function(){chef.classList.remove('gm-hop')},900);}
+},true);
+if(!rm){
+ var cb=document.getElementById('chefBtn');
+ setInterval(function(){if(!cb||document.hidden)return;var r=cb.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;cb.classList.remove('gm-hop');void cb.offsetWidth;cb.classList.add('gm-hop');setTimeout(function(){cb.classList.remove('gm-hop')},900);},15000);
+ var st;addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){if(!cb||document.hidden)return;cb.classList.remove('gm-hop');void cb.offsetWidth;cb.classList.add('gm-hop');setTimeout(function(){cb.classList.remove('gm-hop')},900);},1400);},{passive:true});
+}
+})();</script>
 </body>
 </html>
