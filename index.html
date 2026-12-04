@@ -1522,23 +1522,23 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 <!-- Panel 1: Corporate / Factory Tender -->
                 <div id="gkPanelTender" class="space-y-4">
                     <div>
-                        <label class="block font-heading font-bold text-xs mb-1">Nama Perusahaan / Instansi</label>
+                        <label for="gkCompany" class="block font-heading font-bold text-xs mb-1">Nama Perusahaan / Instansi</label>
                         <input id="gkCompany" type="text" placeholder="Nama perusahaan / instansi Anda"
                             class="w-full px-3.5 py-2.5 rounded-xl bg-mintCanvas dark:bg-darkBg border border-mintBorder dark:border-darkBorder text-xs focus:outline-none focus:border-emeraldBrand">
                     </div>
                     <div>
-                        <label class="block font-heading font-bold text-xs mb-1">Lokasi Pabrik / Pengiriman</label>
+                        <label for="gkLocation" class="block font-heading font-bold text-xs mb-1">Lokasi Pabrik / Pengiriman</label>
                         <input id="gkLocation" type="text" placeholder="Contoh: Bergas Semarang / Solo Raya / Klaten"
                             class="w-full px-3.5 py-2.5 rounded-xl bg-mintCanvas dark:bg-darkBg border border-mintBorder dark:border-darkBorder text-xs focus:outline-none focus:border-emeraldBrand">
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block font-heading font-bold text-xs mb-1">Estimasi Porsi / Hari</label>
+                            <label for="gkDailyQty" class="block font-heading font-bold text-xs mb-1">Estimasi Porsi / Hari</label>
                             <input id="gkDailyQty" type="number" min="20" value="250"
                                 class="w-full px-3.5 py-2.5 rounded-xl bg-mintCanvas dark:bg-darkBg border border-mintBorder dark:border-darkBorder font-mono text-xs focus:outline-none focus:border-emeraldBrand">
                         </div>
                         <div>
-                            <label class="block font-heading font-bold text-xs mb-1">Jadwal Shift</label>
+                            <label for="gkShift" class="block font-heading font-bold text-xs mb-1">Jadwal Shift</label>
                             <select id="gkShift" class="w-full px-3 py-2.5 rounded-xl bg-mintCanvas dark:bg-darkBg border border-mintBorder dark:border-darkBorder text-xs focus:outline-none focus:border-emeraldBrand">
                                 <option value="Shift 1 (Siang)">Shift 1 (Siang)</option>
                                 <option value="Shift 1 &amp; 2 (Siang + Malam)">Shift 1 &amp; 2</option>
@@ -1559,7 +1559,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 <!-- Panel 2: Event / Nasi Box Calculator -->
                 <div id="gkPanelEvent" class="hidden space-y-4">
                     <div>
-                        <label class="block font-heading font-bold text-xs mb-1">Pilih Jenis Paket</label>
+                        <label for="gkPackage" class="block font-heading font-bold text-xs mb-1">Pilih Jenis Paket</label>
                         <select id="gkPackage" onchange="updateEventEstimate()"
                             class="w-full px-3.5 py-2.5 rounded-xl bg-mintCanvas dark:bg-darkBg border border-mintBorder dark:border-darkBorder text-xs focus:outline-none focus:border-emeraldBrand">
                             <option value="0">Nasi Box</option>
@@ -1570,12 +1570,12 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block font-heading font-bold text-xs mb-1">Jumlah Porsi</label>
+                            <label for="gkEventQty" class="block font-heading font-bold text-xs mb-1">Jumlah Porsi</label>
                             <input id="gkEventQty" type="number" min="20" value="100" oninput="updateEventEstimate()"
                                 class="w-full px-3.5 py-2.5 rounded-xl bg-mintCanvas dark:bg-darkBg border border-mintBorder dark:border-darkBorder font-mono text-xs focus:outline-none focus:border-emeraldBrand">
                         </div>
                         <div>
-                            <label class="block font-heading font-bold text-xs mb-1">Tanggal Acara</label>
+                            <label for="gkEventDate" class="block font-heading font-bold text-xs mb-1">Tanggal Acara</label>
                             <input id="gkEventDate" type="date"
                                 class="w-full px-3 py-2.5 rounded-xl bg-mintCanvas dark:bg-darkBg border border-mintBorder dark:border-darkBorder text-xs focus:outline-none focus:border-emeraldBrand">
                         </div>
@@ -1618,7 +1618,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
             </div>
 
             <div class="p-4 sm:px-6 bg-mintCanvas dark:bg-darkBg border-b border-mintBorder dark:border-darkBorder space-y-3">
-                <input id="halalSearchInput" type="search" oninput="renderHalalCatalog()" placeholder="Cari menu (contoh: Ayam Bakar, Lele, Sambal Tomat, Es Kopi Susu)..."
+                <input id="halalSearchInput" type="search" aria-label="Cari menu katalog" oninput="renderHalalCatalog()" placeholder="Cari menu (contoh: Ayam Bakar, Lele, Sambal Tomat, Es Kopi Susu)..."
                     class="w-full px-4 py-2.5 rounded-xl bg-pureWhite dark:bg-darkCard border border-mintBorder dark:border-darkBorder text-xs sm:text-sm focus:outline-none focus:border-emeraldBrand">
                 <div class="flex flex-wrap items-center gap-1.5" id="halalCatBar">
                     <button type="button" onclick="setHalalCat('ALL')" data-hcat="ALL" class="px-3 py-1 rounded-full bg-emeraldBrand text-white font-heading font-bold text-[11px]">Semua</button>
@@ -2631,7 +2631,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 <div class="cv-list">
                     ${complianceDocs.map((x, i) => `
                     <button type="button" class="cv-item${i === cvIdx ? ' on' : ''}" onclick="cvSelect(${i})" aria-label="Pilih ${E(x.title)}">
-                        <img decoding="async" loading="lazy" src="${x.staticImg}" alt="">
+                        <img decoding="async" loading="lazy" width="58" height="74" src="${x.staticImg}" alt="">
                         <div><div class="b">${E(x.badge)}</div><div class="t">${E(x.title)}</div><div class="d">${E(x.dateShort)}</div></div>
                     </button>`).join('')}
                 </div>`;
@@ -2651,7 +2651,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                     <div class="space-y-3">
                         <div class="aspect-[4/3] rounded-2xl overflow-hidden relative bg-mintCanvas dark:bg-darkBg group cursor-pointer"
                              onclick="openLightbox('${item.slotKey}', '${escapeHTML(item.title)}', '${escapeHTML(item.badge)}', '${escapeHTML(item.desc)}')">
-                            <img decoding="async" src="${imgSrc}" loading="lazy" alt="${escapeHTML(item.title)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+                            <img decoding="async" src="${imgSrc}" loading="lazy" width="800" height="600" alt="${escapeHTML(item.title)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
                             <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-pureWhite/95 dark:bg-darkCard/95 font-mono text-[10px] font-bold text-emeraldBrand dark:text-emeraldVivid">
                                 ${escapeHTML(item.badge)}
                             </span>
@@ -2680,7 +2680,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                     <div class="space-y-3">
                         <div class="aspect-[4/3] rounded-2xl overflow-hidden relative bg-mintCanvas dark:bg-darkBg group cursor-pointer"
                              onclick="openLightbox('${item.slotKey}', '${escapeHTML(item.title)}', '${escapeHTML(item.badge)}', '${escapeHTML(item.desc)}')">
-                            <img decoding="async" src="${imgSrc}" loading="lazy" alt="${escapeHTML(item.title)}" class="w-full h-full ${item.staticImg ? 'object-contain' : 'object-cover'} transition-transform duration-300 group-hover:scale-105">
+                            <img decoding="async" src="${imgSrc}" loading="lazy" width="800" height="600" alt="${escapeHTML(item.title)}" class="w-full h-full ${item.staticImg ? 'object-contain' : 'object-cover'} transition-transform duration-300 group-hover:scale-105">
                             <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-pureWhite/95 dark:bg-darkCard/95 font-mono text-[10px] font-bold text-emeraldBrand dark:text-emeraldVivid">
                                 ${escapeHTML(item.badge)}
                             </span>
@@ -2709,7 +2709,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                     <div class="space-y-3">
                         <div class="aspect-[4/3] rounded-2xl overflow-hidden relative bg-mintCanvas dark:bg-darkBg group cursor-pointer"
                              onclick="openLightbox('${item.slotKey}', '${escapeHTML(item.title)}', '${escapeHTML(item.badge)}', '${escapeHTML(item.desc)}')">
-                            <img decoding="async" src="${imgSrc}" loading="lazy" alt="${escapeHTML(item.title)}" style="object-position:${item.objPos || 'center'}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+                            <img decoding="async" src="${imgSrc}" loading="lazy" width="800" height="600" alt="${escapeHTML(item.title)}" style="object-position:${item.objPos || 'center'}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
                             <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-pureWhite/95 dark:bg-darkCard/95 font-mono text-[10px] font-bold text-emeraldBrand dark:text-emeraldVivid">
                                 ${escapeHTML(item.badge)}
                             </span>
@@ -2738,7 +2738,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                     <div class="space-y-3.5">
                         <div class="aspect-[16/9] rounded-2xl overflow-hidden relative bg-mintCanvas dark:bg-darkBg group cursor-pointer"
                              onclick="openLightbox('${item.slotKey}', '${escapeHTML(item.title)}', '${escapeHTML(item.badge)}', '${escapeHTML(item.quote + ' — ' + item.spec)}')">
-                            <img decoding="async" src="${imgSrc}" loading="lazy" alt="${escapeHTML(item.title)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+                            <img decoding="async" src="${imgSrc}" loading="lazy" width="800" height="600" alt="${escapeHTML(item.title)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
                             <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-pureWhite/95 dark:bg-darkCard/95 font-mono text-[10px] font-bold text-emeraldBrand dark:text-emeraldVivid">
                                 ${escapeHTML(item.badge)}
                             </span>
@@ -2774,7 +2774,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 return `
                 <article class="emerald-card emerald-hover rounded-3xl p-5 flex items-start gap-4">
                     <div class="relative w-16 h-16 rounded-2xl overflow-hidden border-2 border-emeraldBrand/30 shrink-0 group">
-                        <img decoding="async" src="${imgSrc}" loading="lazy" alt="${escapeHTML(m.name)}" class="w-full h-full object-cover group-hover:scale-105 transition"></div>
+                        <img decoding="async" src="${imgSrc}" loading="lazy" width="800" height="600" alt="${escapeHTML(m.name)}" class="w-full h-full object-cover group-hover:scale-105 transition"></div>
                     <div class="space-y-1 min-w-0">
                         <div class="font-mono text-[10px] font-bold text-emeraldBrand dark:text-emeraldVivid">${escapeHTML(m.role)}</div>
                         <h3 class="font-heading font-bold text-sm sm:text-base text-inkPrimary dark:text-darkText">${escapeHTML(m.name)}</h3>
