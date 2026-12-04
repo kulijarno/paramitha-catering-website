@@ -1,0 +1,24 @@
+name: IndexNow
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    env:
+      HOST: paramithaklaten.company
+      KEY: 0f04c0fd776268b06bcdb93c1188e9a6
+    steps:
+      - name: Submit sitemap URLs to IndexNow
+        run: |
+          set -e
+          curl -fsS "https://$HOST/sitemap.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//' > urls.txt
+          python3 - <<'PY'
+          import json,os
+          h=os.environ['HOST'];k=os.environ['KEY']
+          urls=[l.strip() for l in open('urls.txt') if l.strip()]
+          json.dump({"host":h,"key":k,"keyLocation":"https://%s/%s.txt"%(h,k),"urlList":urls},open('body.json','w'))
+          PY
+          sleep 60
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" -H "Content-Type: application/json; charset=utf-8" --data @body.json
