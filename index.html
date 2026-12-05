@@ -1490,7 +1490,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
         <button type="button" class="dok-lb-btn" style="left:16px;top:50%;transform:translateY(-50%)" onclick="stepDok(-1)" aria-label="Foto sebelumnya">&#x2039;</button>
         <button type="button" class="dok-lb-btn" style="right:16px;top:50%;transform:translateY(-50%)" onclick="stepDok(1)" aria-label="Foto berikutnya">&#x203A;</button>
         <figure class="flex flex-col items-center gap-3 m-0">
-            <img decoding="async" id="dokLbImg" alt="">
+            <img decoding="async" loading="lazy" id="dokLbImg" alt="Foto dokumentasi pelayanan katering">
             <figcaption id="dokLbCap" class="text-xs font-semibold" style="color:#F6EBCB"></figcaption>
         </figure>
     </div>
@@ -1655,7 +1655,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
             </div>
 
             <div class="p-4 sm:p-6 overflow-y-auto flex-1 flex flex-col items-center justify-center bg-mintCanvas dark:bg-darkBg">
-                <img decoding="async" id="lbImage" alt="Pratinjau Resolusi Tinggi" class="max-h-[62vh] w-auto rounded-2xl border border-mintBorder dark:border-darkBorder shadow-md object-contain">
+                <img decoding="async" loading="lazy" id="lbImage" alt="Pratinjau Resolusi Tinggi" class="max-h-[62vh] w-auto rounded-2xl border border-mintBorder dark:border-darkBorder shadow-md object-contain">
                 <div id="lbPagesBar" class="hidden flex-wrap items-center justify-center gap-1.5 mt-3"></div>
                 <p id="lbDesc" class="text-xs text-inkMuted dark:text-darkMuted text-center max-w-2xl mt-3 leading-relaxed"></p>
             </div>
