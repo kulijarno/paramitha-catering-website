@@ -2917,7 +2917,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 const imgSrc = (rec && rec.dataUrl) || renderStudioVisual({
                     theme: idx === 0 ? 'gold' : 'emerald',
                     badge: m.role,
-                    glyph: m.glyph || m.name.split(' ').slice(0, 2).map(w => w[0])
+                    glyph: m.glyph || m.name.split(' ').slice(0, 2).map(w => w[0]).join("").toUpperCase(),
                     title: m.name,
                     sub: m.role,
                     footer: 'CV. PARAMITHA WIJAYA SEJAHTERA'
