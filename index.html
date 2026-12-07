@@ -1883,7 +1883,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                         <h2 id="dokTitle" class="font-heading font-extrabold text-2xl sm:text-4xl mt-2 text-inkPrimary dark:text-darkText">Dokumentasi Pelayanan &amp; Klien</h2>
                         
                     </div>
-                    <span class="font-mono text-[11px] font-bold px-3 py-1.5 rounded-full self-start md:self-auto text-emeraldBrand dark:text-emeraldVivid border border-mintBorder dark:border-darkBorder bg-mintSoft dark:bg-darkCard">KLIK FOTO UNTUK MEMPERBESAR</span>
+
                 </div>
 
                 <div class="dok-grid" id="dokGrid">
@@ -2512,7 +2512,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
             const im = t[dokIdx].querySelector('img');
             const lb = document.getElementById('dokLbImg');
             lb.src = im.src; lb.alt = im.alt;
-            const cp = t[dokIdx].querySelector('.dok-cap'); var dd = DOK[+t[dokIdx].getAttribute('data-i')] || {}; document.getElementById('dokLbCap').innerHTML = '<span style="display:block">' + esc(dd.client || '') + '</span>' + (dd.date ? '<span style="display:block;font-weight:500">' + esc(dd.date) + '</span>' : '') + '<span style="display:block;font-weight:500;opacity:.8">' + (dokIdx + 1) + '/' + t.length + '</span>';
+            const cp = t[dokIdx].querySelector('.dok-cap'); var dd = DOK[+t[dokIdx].getAttribute('data-i')] || {}; document.getElementById('dokLbCap').innerHTML = '<span style="display:block">' + escapeHTML(dd.client || '') + '</span>' + (dd.date ? '<span style="display:block;font-weight:500">' + escapeHTML(dd.date) + '</span>' : '') + '<span style="display:block;font-weight:500;opacity:.8">' + (dokIdx + 1) + '/' + t.length + '</span>';
         }
         function openDok(el) { showDok(typeof el === "number" ? el : dokTiles().indexOf(el)); document.getElementById('dokLightbox').classList.add('open'); document.body.style.overflow = 'hidden'; }
         function closeDok() { document.getElementById('dokLightbox').classList.remove('open'); document.body.style.overflow = ''; }
