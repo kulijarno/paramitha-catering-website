@@ -1491,7 +1491,11 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
               #kalkulator-gramasi .kg-row:hover{background:#F8F4E6}
               #kalkulator-gramasi .kg-in{width:100%;height:44px;border-radius:10px;padding:0 12px;font-size:16px;border:1.5px solid #D9CFA8;background:#fff;color:#1F2A1C}
               #kalkulator-gramasi .kg-btn{min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:14px}
-              #kalkulator-gramasi .kg-chip{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #D9CFA8;background:#fff;color:#3D5A38;font-weight:700;font-size:14px}
+              #kalkulator-gramasi .kg-chips{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:3px 2px;margin:0 -2px;overscroll-behavior-x:contain}
+              #kalkulator-gramasi .kg-chips::-webkit-scrollbar{display:none}
+              #kalkulator-gramasi .kg-chip{position:relative;flex:none;scroll-snap-align:start;height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #D9CFA8;background:#fff;color:#3D5A38;font-weight:700;font-size:13px;line-height:1;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+              #kalkulator-gramasi .kg-chip.kg-act{background:#3D5A38;border-color:#3D5A38;color:#fff}
+              #kalkulator-gramasi .kg-ck{position:absolute;top:2px;right:3px;width:9px;height:9px;border-radius:50%;background:#C9A24B;border:1.5px solid #fff}
               #kalkulator-gramasi .kg-x{flex:none;width:44px;height:44px;border-radius:10px;color:#7A2E14;font-size:16px;background:#FBF3EE}
               #kalkulator-gramasi .kg-det{height:160px;overflow-y:auto;overscroll-behavior:contain}
               #kalkulator-gramasi .kg-w{width:96px;height:44px;border-radius:10px;padding:0 10px;font-size:16px;text-align:right;border:1.5px solid #D9CFA8;background:#fff;color:#1F2A1C}
@@ -1684,7 +1688,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 return h || '<p class="px-4 py-3 text-sm text-inkMuted">Tidak ditemukan.</p>';
               }
               function build(){
-                box.innerHTML = '<div role="navigation" aria-label="Loncat ke kelompok" style="display:flex;flex-wrap:wrap;gap:8px">' + CALC.map(function(g, gi){ return '<button type="button" class="kg-chip" data-chip="' + gi + '"><span class="kg-ck" style="visibility:hidden">&#x2713; </span>' + esc(g.title) + '</button>'; }).join('') + '</div>' + CALC.map(function(g, gi){
+                box.innerHTML = '<div role="navigation" aria-label="Loncat ke kelompok" class="kg-chips" id="kgChips">' + CALC.map(function(g, gi){ return '<button type="button" class="kg-chip" data-chip="' + gi + '"><span class="kg-ck" style="visibility:hidden"></span>' + esc(g.title) + '</button>'; }).join('') + '</div>' + CALC.map(function(g, gi){
                   var search = g.items.length > 6 ? '<div class="px-3 pb-2"><input type="search" class="kg-in" data-q="' + gi + '" autocomplete="off" placeholder="Cari ' + esc(g.title.toLowerCase()) + '" aria-label="Cari di ' + esc(g.title) + '"></div>' : '';
                   return '<div id="kgG' + gi + '" class="emerald-card rounded-2xl overflow-hidden"><div class="flex items-center justify-between px-4 pt-3 pb-2"><h3 class="font-heading font-extrabold text-base text-inkPrimary">' + esc(g.title) + '</h3><span id="kgn' + gi + '" class="font-mono" style="font-size:12px;font-weight:700;color:#5B6B58"></span></div>' + search + '<div id="kgl' + gi + '" style="max-height:' + (g.items.length > 6 ? '264px' : 'none') + ';overflow-y:auto;overscroll-behavior:contain;border-top:1px solid #EFE8CF">' + rows(gi, '') + '</div></div>';
                 }).join('');
@@ -1799,7 +1803,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
               box.addEventListener('input', function(e){ var t = e.target; if (!t.hasAttribute('data-q')) return; var gi = +t.getAttribute('data-q'); document.getElementById('kgl' + gi).innerHTML = rows(gi, t.value.trim().toLowerCase()); });
               document.getElementById('kalkulator-gramasi').addEventListener('click', function(e){
                 var fb = e.target.closest('[data-fix]'); if (fb && lastFix[+fb.getAttribute('data-fix')]) { solveApply(lastFix[+fb.getAttribute('data-fix')]); sync(); calc(); return; }
-                var cj = e.target.closest('[data-chip]'); if (cj) { var ge = document.getElementById('kgG' + cj.getAttribute('data-chip')); window.scrollTo(0, ge.getBoundingClientRect().top + window.pageYOffset - 84); return; }
+                var cj = e.target.closest('[data-chip]'); if (cj) { var ge = document.getElementById('kgG' + cj.getAttribute('data-chip')); var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; window.scrollTo({ top: ge.getBoundingClientRect().top + window.pageYOffset - 84, behavior: rm ? 'auto' : 'smooth' }); return; }
                 var x = e.target.closest('[data-del]'); if (x) { delete sel[x.getAttribute('data-del')]; delete wt[x.getAttribute('data-del')]; sync(); calc(); return; }
                 if (e.target.closest('[data-kg="reset"]')) { sel = {}; wt = {}; sync(); calc(); }
               });
@@ -1813,7 +1817,9 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
               sheet.addEventListener('click', function(e){ if (e.target === sheet) closeS(); });
               document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeS(); });
               var vq = false;
-              function vis(){ vq = false; var r = document.getElementById('kgGroups').getBoundingClientRect(), line = window.innerHeight - 200, on = r.top < line && r.bottom > line; dock.classList.toggle('kg-on', on); document.documentElement.classList.toggle('kg-live', on); if (!on) closeS(); }
+              var actG = -1;
+              function chipAct(){ var a = 0; for (var i = 0; i < CALC.length; i++) { var el = document.getElementById('kgG' + i); if (el && el.getBoundingClientRect().top <= 130) a = i; } if (a === actG) return; actG = a; var row = document.getElementById('kgChips'); if (!row) return; var cs = row.querySelectorAll('.kg-chip'); for (var j = 0; j < cs.length; j++) cs[j].classList.toggle('kg-act', j === a); var c = cs[a]; if (c) { var l = c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2; row.scrollTo({ left: Math.max(0, l), behavior: 'smooth' }); } }
+              function vis(){ vq = false; chipAct(); var r = document.getElementById('kgGroups').getBoundingClientRect(), line = window.innerHeight - 200, on = r.top < line && r.bottom > line; dock.classList.toggle('kg-on', on); document.documentElement.classList.toggle('kg-live', on); if (!on) closeS(); }
               function visQ(){ if (!vq) { vq = true; requestAnimationFrame(vis); } }
               window.addEventListener('scroll', visQ, { passive: true }); window.addEventListener('resize', visQ);
               build(); calc(); vis();
