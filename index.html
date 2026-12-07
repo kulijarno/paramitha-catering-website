@@ -1376,9 +1376,9 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                     <h2 id="gramasiTitle" class="font-heading font-extrabold text-2xl sm:text-3xl text-inkPrimary dark:text-darkText mt-1">Contoh Berat Porsi Nasi Box</h2>
                     <p class="text-xs sm:text-sm text-inkMuted dark:text-darkMuted mt-1">Berat contoh per item hasil penimbangan di dapur kami. Centang atau lepas item untuk melihat total berat bersih. Ketuk foto untuk memperbesar.</p>
                 </div>
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
-                    <div id="gmList" class="lg:col-span-2 emerald-card rounded-2xl divide-y divide-mintBorder dark:divide-darkBorder overflow-y-auto" style="max-height:26rem"></div>
-                    <div class="emerald-card rounded-2xl p-4 space-y-3 lg:sticky lg:top-24">
+                <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+                    <div id="gmList" class="emerald-card rounded-2xl overflow-y-auto" style="flex:2 1 420px;min-width:0;max-height:26rem"></div>
+                    <div class="emerald-card rounded-2xl p-4 space-y-3" style="flex:1 1 280px;min-width:0">
                         <div class="flex items-baseline justify-between"><span class="font-mono text-[10px] font-bold text-inkMuted dark:text-darkMuted">ITEM DIPILIH</span><span id="gmCount" class="font-mono text-xs font-bold text-inkPrimary dark:text-darkText"></span></div>
                         <div><div class="font-mono text-[10px] font-bold text-emeraldBrand dark:text-emeraldVivid">TOTAL BERAT BERSIH (SELURUH ITEM TERPILIH)</div><div id="gmNet" class="font-mono font-extrabold text-3xl text-emeraldBrand dark:text-emeraldVivid mt-0.5">0 g</div></div>
                         <div class="flex items-baseline justify-between border-t border-mintBorder dark:border-darkBorder pt-2"><span class="font-mono text-[10px] font-bold text-inkMuted dark:text-darkMuted">BERAT PIRING (TERPISAH)</span><span id="gmPlate" class="font-mono text-sm font-bold text-inkPrimary dark:text-darkText"></span></div>
@@ -1408,7 +1408,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
               var list = document.getElementById('gmList');
               function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
               function row(it, i, tick){
-                return '<div class="flex items-center gap-3 p-2.5 sm:p-3">' +
+                return '<div class="flex items-center gap-3 p-2.5 sm:p-3" style="border-bottom:1px solid #E4DCC0">' +
                   (tick ? '<input type="checkbox" id="gm' + i + '" ' + (on[i] ? 'checked' : '') + ' class="w-5 h-5 shrink-0" style="accent-color:#3D5A38" aria-label="Pilih ' + esc(it.name) + '">' : '<span class="w-5 shrink-0"></span>') +
                   '<button type="button" data-zoom="' + i + '" class="shrink-0 rounded-lg overflow-hidden" style="width:52px;height:52px" aria-label="Perbesar foto ' + esc(it.name) + '"><img src="' + it.img + '" alt="' + esc(it.alt) + '" loading="lazy" decoding="async" width="52" height="52" class="w-full h-full object-cover"></button>' +
                   '<label ' + (tick ? 'for="gm' + i + '"' : '') + ' class="flex-1 min-w-0"><span class="block font-heading font-bold text-sm text-inkPrimary dark:text-darkText truncate">' + esc(it.name) + '</span>' + (it.range ? '<span class="block text-[11px] text-inkMuted dark:text-darkMuted">Rentang ' + it.range + ' g</span>' : '') + '</label>' +
