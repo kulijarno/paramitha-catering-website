@@ -3617,14 +3617,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
             const shift = document.getElementById('gkShift').value || 'Shift 1 (Siang)';
 
             const text = `Halo Tim Tender CV. Paramitha Wijaya Sejahtera,%0A%0AKami ingin mengajukan penawaran katering korporat %0A• Perusahaan/Instansi: ${encodeURIComponent(company)}%0A• Lokasi Pengiriman: ${encodeURIComponent(loc)}%0A• Estimasi Kebutuhan: ${encodeURIComponent(qty)} porsi/hari (${encodeURIComponent(shift)})%0A• Dokumen: Company Profile & legalitas perusahaan.%0A%0ATerima kasih.`;
-            try {
-                fetch('https://formsubmit.co/ajax/deniwarastuti76@gmail.com', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                    body: JSON.stringify({ _subject: 'Permintaan penawaran katering dari website', _honey: '', Perusahaan: company, Lokasi: loc, 'Porsi per hari': qty, Shift: shift }),
-                    keepalive: true
-                }).catch(function () {});
-            } catch (e) {}
+
             window.open(`https://wa.me/6282221225922?text=${text}`, '_blank', 'noopener');
         }
 
