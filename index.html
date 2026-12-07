@@ -10,7 +10,7 @@
     <meta name="ICBM" content="-7.5881613, 110.6898388">
     <meta name="geo.region" content="ID-JT">
     <meta name="geo.placename" content="Polanharjo, Klaten">
-    <meta name="theme-color" content="#3D5A38">
+    <meta name="theme-color" content="#3D5A38"><link rel="manifest" href="/manifest.webmanifest">
     <link rel="canonical" href="https://paramithaklaten.company/">
     <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="48x48" href="/icons/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/icons/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icons/logo-512.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 
@@ -1464,7 +1464,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
               function total(m){ var n = 0; m.items.forEach(function(it){ n += it.w; }); return n; }
               function render(){
                 Z = [];
-                wrap.innerHTML = MENUS.map(function(m, k){
+                wrap.innerHTML = MENUS.slice(1, 2).map(function(m, k){
                   var o = true, body = '';
                   if (o) { body = card(m.plate, m, k); m.items.forEach(function(it){ body += card(it, m, k); }); if (m.ref) body += card(m.ref, m, k); }
                   return '<div class="gmGrid">' + body + '</div>';
@@ -3790,5 +3790,6 @@ if(!rm){
  var st;addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){if(!cb||document.hidden)return;cb.classList.remove('gm-hop');void cb.offsetWidth;cb.classList.add('gm-hop');setTimeout(function(){cb.classList.remove('gm-hop')},900);},1400);},{passive:true});
 }
 })();</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').then(function(){if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(function(){});}var c=navigator.connection||{};var slow=c.saveData||/^(slow-2g|2g|3g)$/.test(c.effectiveType||'');if(!slow){var go=function(){navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({t:'warm'});});};if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:8000});else setTimeout(go,4000);}}).catch(function(){});});}</script>
 </body>
 </html>
