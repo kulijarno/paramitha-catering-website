@@ -2917,7 +2917,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 const imgSrc = (rec && rec.dataUrl) || renderStudioVisual({
                     theme: idx === 0 ? 'gold' : 'emerald',
                     badge: m.role,
-                    ${m.detail ? `<p class="text-xs text-inkMuted dark:text-darkMuted leading-relaxed">${escapeHTML(m.detail)}</p>` : ''} ${m.qc ? `<p class="text-[11px] font-mono text-inkMuted dark:text-darkMuted">QC: ${escapeHTML(m.qc)}</p>` : ''} ${m.tags ? `<div class="flex flex-wrap gap-1.5 pt-1">${m.tags.map(t => `<span class="px-2 py-0.5 rounded-full bg-mintCanvas dark:bg-darkCard border border-mintBorder dark:border-darkBorder text-inkMuted dark:text-darkMuted font-heading font-bold text-[10px]">${escapeHTML(t)}</span>`).join('')}</div>` : ''}.slice(0, 2).map(w => w[0]).join('').toUpperCase(),
+                    .slice(0, 2).map(w => w[0]).join('').toUpperCase(),
                     title: m.name,
                     sub: m.role,
                     footer: 'CV. PARAMITHA WIJAYA SEJAHTERA'
