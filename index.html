@@ -1499,6 +1499,26 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 if (m.ref) h += row(m.ref, 'r', -1);
                 list.innerHTML = h; list.scrollTop = 0; renderTabs(); calc();
               }
+              var PRIO = ['buah', 'kerupuk', 'pend', 'sayur', 'lauk'];
+              function suggest(a){
+                var picks = [];
+                CALC.forEach(function(g, gi){ if (g.k === 'nasi') return; g.items.forEach(function(it, i){ if (sel[gi + '|' + i]) picks.push({ gi: gi, i: i, it: it, p: PRIO.indexOf(g.k) }); }); });
+                picks.sort(function(x, y){ return x.p - y.p || y.it[1] - x.it[1]; });
+                var ok = function(t){ return t >= LIMIT.min && t <= LIMIT.max; }, out = [];
+                picks.forEach(function(p){
+                  if (out.length >= 3) return;
+                  if (ok(a - p.it[1])) { out.push('Lepas <b>' + esc(p.it[0]) + '</b> (' + p.it[1] + ' g): total jadi <b>' + (a - p.it[1]) + ' g</b>.'); return; }
+                  var best = null;
+                  CALC[p.gi].items.forEach(function(alt, j){ if (sel[p.gi + '|' + j] || alt[1] >= p.it[1]) return; var t = a - p.it[1] + alt[1]; if (ok(t) && (!best || alt[1] > best[0][1])) best = [alt, t]; });
+                  if (best) out.push('Ganti <b>' + esc(p.it[0]) + '</b> (' + p.it[1] + ' g) dengan <b>' + esc(best[0][0]) + '</b> (' + best[0][1] + ' g): total jadi <b>' + best[1] + ' g</b>.');
+                });
+                if (!out.length) {
+                  var t = a, names = [];
+                  for (var k = 0; k < picks.length && t > LIMIT.max; k++) { t -= picks[k].it[1]; names.push('<b>' + esc(picks[k].it[0]) + '</b>'); }
+                  if (names.length && ok(t)) out.push('Lepas ' + names.join(' dan ') + ': total jadi <b>' + t + ' g</b>.');
+                }
+                return out;
+              }
               function calc(){
                 var m = MENUS[cur], net = 0, n = 0;
                 m.items.forEach(function(it, i){ if (on[cur][i]) { net += it.w; n++; } });
@@ -1551,6 +1571,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                             <div style="position:relative;height:16px;font-family:monospace;font-size:10px;color:#5B6B58"><span style="position:absolute;left:0">0</span><span id="kgT1" style="position:absolute;transform:translateX(-50%)"></span><span id="kgT2" style="position:absolute;transform:translateX(-50%)"></span></div>
                         </div>
                         <div id="kgFlag" role="status" aria-live="polite" class="text-xs leading-relaxed mt-3 rounded-lg px-3 py-2" style="background:#F3EEDC;color:#3B4A38">Pilih item untuk mulai menghitung.</div>
+                        <div id="kgTips" style="display:none;background:#fff;border:1px solid #E4DCC0;color:#3B4A38" class="mt-2 rounded-lg px-3 py-2 text-xs"></div>
                         <details class="mt-3"><summary class="text-xs font-heading font-bold text-inkPrimary cursor-pointer">Lihat item terpilih</summary><ul id="kgPicked" class="mt-2 text-xs text-inkMuted" style="display:grid;gap:3px"></ul></details>
                         <button type="button" id="kgReset" class="mt-3 text-xs font-heading font-bold text-emeraldBrand underline">Kosongkan pilihan</button>
                     </div>
@@ -1709,6 +1730,8 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 var z = document.getElementById('kgZone'); z.style.left = pc(LIMIT.min); z.style.width = (LIMIT.max - LIMIT.min) / SCALE * 100 + '%';
                 var fl = document.getElementById('kgFill'); fl.style.width = pc(a); fl.style.background = fill;
                 var t1 = document.getElementById('kgT1'), t2 = document.getElementById('kgT2'); t1.textContent = LIMIT.min; t1.style.left = pc(LIMIT.min); t2.textContent = LIMIT.max; t2.style.left = pc(LIMIT.max);
+                var tp = document.getElementById('kgTips');
+                if (n && a > LIMIT.max) { var sg = suggest(a); tp.innerHTML = '<div style="font-weight:700;margin-bottom:4px">Saran agar masuk batas:</div>' + (sg.length ? '<ul style="display:grid;gap:4px;list-style:disc;padding-left:16px">' + sg.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>' : '<p>Kurangi beberapa item sekaligus, kecuali nasi.</p>'); tp.style.display = 'block'; } else tp.style.display = 'none';
                 f.textContent = msg; f.style.background = bg; f.style.color = fg; f.style.fontWeight = '700';
               }
               box.addEventListener('change', function(e){ var t = e.target; if (t.type !== 'checkbox') return; sel[t.getAttribute('data-g') + '|' + t.getAttribute('data-i')] = t.checked; calc(); });
