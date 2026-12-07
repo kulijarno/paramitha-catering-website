@@ -1374,24 +1374,10 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 <div class="reveal-up">
                     <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-emeraldBrand dark:text-emeraldVivid">STANDAR GRAMASI PORSI</div>
                     <h2 id="gramasiTitle" class="font-heading font-extrabold text-2xl sm:text-3xl text-inkPrimary dark:text-darkText mt-1">Contoh Berat Porsi Nasi Box</h2>
-                    <p class="text-xs sm:text-sm text-inkMuted dark:text-darkMuted mt-1">Berat contoh per item hasil penimbangan di dapur kami. Cari menu, lalu centang atau lepas item untuk melihat total berat bersih. Ketuk foto untuk memperbesar.</p>
+                    <p class="text-sm sm:text-base text-inkMuted dark:text-darkMuted mt-1.5" style="line-height:1.55">Contoh hasil penimbangan di dapur kami: foto timbangan dan berat tiap item. Ketuk judul menu untuk membuka, ketuk foto untuk memperbesar. Untuk menyusun dan menghitung pilihan sendiri, gunakan kalkulator di bawah.</p>
                 </div>
-                <div style="position:relative;max-width:520px">
-                  <label for="gmSearch" class="block font-heading font-bold text-xs text-inkMuted dark:text-darkMuted mb-1.5">Cari menu atau lauk</label>
-                  <input id="gmSearch" type="search" autocomplete="off" placeholder="Contoh: lele, ayam, bandeng" role="combobox" aria-expanded="false" aria-controls="gmTabs" class="w-full rounded-xl px-4 py-3 text-sm" style="border:1.5px solid #D9CFA8;background:#fff;color:#1F2A1C;outline-offset:2px">
-                  <div id="gmTabs" role="listbox" aria-label="Hasil pencarian menu" style="display:none;position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:30;max-height:268px;overflow:auto;background:#fff;border:1px solid #D9CFA8;border-radius:12px;box-shadow:0 10px 24px rgba(31,42,28,.14)"></div>
-                </div>
-                <p id="gmCur" class="text-xs sm:text-sm font-heading font-bold text-emeraldBrand dark:text-emeraldVivid mt-2.5"></p>
-                <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
-                    <div id="gmList" class="emerald-card rounded-2xl overflow-y-auto" style="flex:2 1 420px;min-width:0;max-height:26rem"></div>
-                    <div class="emerald-card rounded-2xl p-4 space-y-3" style="flex:1 1 280px;min-width:0">
-                        <div class="flex items-baseline justify-between"><span class="font-mono text-[10px] font-bold text-inkMuted dark:text-darkMuted">ITEM DIPILIH</span><span id="gmCount" class="font-mono text-xs font-bold text-inkPrimary dark:text-darkText"></span></div>
-                        <div><div class="font-mono text-[10px] font-bold text-emeraldBrand dark:text-emeraldVivid">TOTAL BERAT BERSIH (SELURUH ITEM TERPILIH)</div><div id="gmNet" class="font-mono font-extrabold text-3xl text-emeraldBrand dark:text-emeraldVivid mt-0.5">0 g</div></div>
-                        <div class="flex items-baseline justify-between border-t border-mintBorder dark:border-darkBorder pt-2"><span class="font-mono text-[10px] font-bold text-inkMuted dark:text-darkMuted">BERAT PIRING (TERPISAH)</span><span id="gmPlate" class="font-mono text-sm font-bold text-inkPrimary dark:text-darkText"></span></div>
-                        <div class="flex items-baseline justify-between"><span class="font-mono text-[10px] font-bold text-inkMuted dark:text-darkMuted">DI ATAS TIMBANGAN DENGAN PIRING</span><span id="gmGross" class="font-mono text-sm font-bold text-inkPrimary dark:text-darkText"></span></div>
-                        <p class="text-[11px] leading-relaxed text-inkMuted dark:text-darkMuted">Contoh berat porsi, bukan jaminan berat setiap pesanan. Total dihitung otomatis dari nilai tunggal tiap item; rentang adalah hasil penimbangan kami. Berat tiap menu bisa berbeda.</p>
-                    </div>
-                </div>
+                <div id="gmMenus" style="display:grid;gap:12px"></div>
+                <p class="text-xs leading-relaxed text-inkMuted dark:text-darkMuted">Contoh berat porsi, bukan jaminan berat setiap pesanan. Total dihitung otomatis dari nilai tunggal tiap item. Berat tiap menu bisa berbeda.</p>
             </div>
             <div id="gmLb" role="dialog" aria-modal="true" aria-label="Foto timbangan" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(20,28,20,.88);align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:16px" onclick="if(event.target===this)gmClose()">
                 <button type="button" onclick="gmClose()" aria-label="Tutup" style="position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:999px;background:#F6EBCB;color:#243624;font-size:18px">&#x2715;</button>
@@ -1469,61 +1455,38 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                   ],
                   ref: { name: 'Porsi lengkap di piring', img: 'images/gramasi-k-lengkap.webp', alt: 'Piring berisi nasi, lauk, kerupuk, dan buah di atas timbangan digital' } }
               ];
-              var cur = 0;
-              var on = MENUS.map(function(m){ return m.items.map(function(){ return true; }); });
-              var list = document.getElementById('gmList'), tabs = document.getElementById('gmTabs'), inp = document.getElementById('gmSearch');
+              var open = 0, wrap = document.getElementById('gmMenus'), Z = [];
               function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
-              function row(it, z, i){
-                var thumb = it.img ? '<button type="button" data-zoom="' + z + '" class="shrink-0 rounded-lg overflow-hidden" style="width:52px;height:52px" aria-label="Perbesar foto ' + esc(it.name) + '"><img src="' + esc(it.img) + '" alt="' + esc(it.alt) + '" loading="lazy" decoding="async" width="52" height="52" class="w-full h-full object-cover"></button>' : '<span class="shrink-0 rounded-lg" style="width:52px;height:52px;background:#EFE8CF" aria-hidden="true"></span>';
-                return '<div class="flex items-center gap-3 p-2.5 sm:p-3" style="border-bottom:1px solid #E4DCC0">' +
-                  (i >= 0 ? '<input type="checkbox" id="gm' + i + '" ' + (on[cur][i] ? 'checked' : '') + ' class="w-5 h-5 shrink-0" style="accent-color:#3D5A38" aria-label="Pilih ' + esc(it.name) + '">' : '<span class="w-5 shrink-0"></span>') +
-                  thumb + '<label ' + (i >= 0 ? 'for="gm' + i + '"' : '') + ' class="flex-1 min-w-0"><span class="block font-heading font-bold text-sm text-inkPrimary dark:text-darkText truncate">' + esc(it.name) + '</span>' + (it.range ? '<span class="block text-[11px] text-inkMuted dark:text-darkMuted">Rentang ' + esc(it.range) + ' g</span>' : '') + '</label>' +
-                  (it.w ? '<span class="font-mono font-extrabold text-base text-emeraldBrand dark:text-emeraldVivid">' + it.w + ' g</span>' : '') + '</div>';
+              function card(it, m, k){
+                var z = Z.push(it) - 1;
+                var ph = it.img ? '<button type="button" data-zoom="' + z + '" aria-label="Perbesar foto ' + esc(it.name) + '" style="display:block;width:100%;aspect-ratio:3/4;overflow:hidden;background:#EFE8CF"><img src="' + esc(it.img) + '" alt="' + esc(it.alt) + '" loading="lazy" decoding="async" width="720" height="960" style="width:100%;height:100%;object-fit:cover;display:block"></button>' : '<div style="width:100%;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;background:#EFE8CF;color:#7A7358;font-size:13px;text-align:center;padding:12px">Foto belum tersedia</div>';
+                return '<figure style="margin:0;background:#fff;border:1px solid #E4DCC0;border-radius:16px;overflow:hidden">' + ph + '<figcaption style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:12px 14px"><span class="font-heading font-bold text-inkPrimary" style="font-size:16px;line-height:1.3">' + esc(it.name) + '</span>' + (it.w ? '<span class="font-mono font-extrabold text-emeraldBrand" style="font-size:18px;white-space:nowrap">' + it.w + ' g</span>' : '') + '</figcaption></figure>';
               }
-              function renderTabs(){
-                var m = MENUS[cur]; document.getElementById('gmCur').textContent = m.label; inp.value = ''; closeRes();
-              }
-              function closeRes(){ tabs.style.display = 'none'; inp.setAttribute('aria-expanded', 'false'); }
-              function showRes(){
-                var q = inp.value.trim().toLowerCase(), hit = [];
-                MENUS.forEach(function(m, k){ var t = (m.label + ' ' + m.items.map(function(i){ return i.name; }).join(' ')).toLowerCase(); if (!q || t.indexOf(q) > -1) hit.push(k); });
-                var h = hit.slice(0, 8).map(function(k){ var m = MENUS[k]; return '<button type="button" role="option" data-tab="' + k + '" class="block w-full text-left px-4 py-2.5" style="border-bottom:1px solid #EFE8CF;background:' + (k === cur ? '#F3EEDC' : '#fff') + '"><span class="block font-heading font-bold text-sm text-inkPrimary">' + esc(m.label) + '</span><span class="block text-[11px] text-inkMuted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(m.items.map(function(i){ return i.name; }).join(', ')) + '</span></button>'; }).join('');
-                if (!hit.length) h = '<p class="px-4 py-3 text-sm text-inkMuted">Tidak ditemukan. Coba nama lauk lain.</p>';
-                else if (hit.length > 8) h += '<p class="px-4 py-2 text-[11px] text-inkMuted">' + (hit.length - 8) + ' hasil lain. Ketik lebih spesifik untuk mempersempit.</p>';
-                tabs.innerHTML = h; tabs.style.display = 'block'; inp.setAttribute('aria-expanded', 'true');
-              }
+              function total(m){ var n = 0; m.items.forEach(function(it){ n += it.w; }); return n; }
               function render(){
-                var m = MENUS[cur];
-                var h = row(m.plate, 'p', -1);
-                m.items.forEach(function(it, i){ h += row(it, i, i); });
-                if (m.ref) h += row(m.ref, 'r', -1);
-                list.innerHTML = h; list.scrollTop = 0; renderTabs(); calc();
-              }
-
-              function calc(){
-                var m = MENUS[cur], net = 0, n = 0;
-                m.items.forEach(function(it, i){ if (on[cur][i]) { net += it.w; n++; } });
-                document.getElementById('gmNet').textContent = net + ' g';
-                document.getElementById('gmCount').textContent = n + ' dari ' + m.items.length;
-                document.getElementById('gmPlate').textContent = m.plate.w + ' g';
-                document.getElementById('gmGross').textContent = (net + m.plate.w) + ' g';
+                Z = [];
+                wrap.innerHTML = MENUS.map(function(m, k){
+                  var o = k === open, net = total(m), body = '';
+                  if (o) { body = card(m.plate, m, k); m.items.forEach(function(it){ body += card(it, m, k); }); if (m.ref) body += card(m.ref, m, k); }
+                  return '<div style="background:#fff;border:1px solid ' + (o ? '#C9A24B' : '#E4DCC0') + ';border-radius:18px;overflow:hidden">' +
+                    '<button type="button" data-open="' + k + '" aria-expanded="' + o + '" style="display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 16px;text-align:left;background:' + (o ? '#F8F4E6' : '#fff') + '"><span style="flex:1;min-width:0"><span class="font-heading font-extrabold text-inkPrimary" style="display:block;font-size:17px;line-height:1.3">' + esc(m.label) + '</span><span class="font-mono" style="display:block;font-size:12.5px;color:#3D5A38;font-weight:700;margin-top:3px">Total bersih ' + net + ' g &middot; dengan piring ' + (net + m.plate.w) + ' g</span></span><span aria-hidden="true" style="flex:none;font-size:18px;color:#3D5A38;transform:rotate(' + (o ? 180 : 0) + 'deg)">&#9662;</span></button>' +
+                    (o ? '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;padding:14px">' + body + '</div>' : '') + '</div>';
+                }).join('');
               }
               function lb(it){ var im = document.getElementById('gmLbImg'); im.src = it.img; im.alt = it.alt; document.getElementById('gmLbCap').textContent = it.name + (it.w ? ' - ' + it.w + ' g' : ''); document.getElementById('gmLb').style.display = 'flex'; }
               window.gmClose = function(){ document.getElementById('gmLb').style.display = 'none'; };
-              tabs.addEventListener('click', function(e){ var b = e.target.closest('[data-tab]'); if (!b) return; cur = +b.getAttribute('data-tab'); render(); });
-              inp.addEventListener('input', showRes); inp.addEventListener('focus', showRes);
-              inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); var f = tabs.querySelector('[data-tab]'); if (f) { cur = +f.getAttribute('data-tab'); render(); } } else if (e.key === 'Escape') closeRes(); });
-              document.addEventListener('click', function(e){ if (!e.target.closest('#gmSearch') && !e.target.closest('#gmTabs')) closeRes(); });
-              list.addEventListener('change', function(e){ var t = e.target; if (t.type === 'checkbox') { on[cur][+t.id.slice(2)] = t.checked; calc(); } });
-              list.addEventListener('click', function(e){ var b = e.target.closest('[data-zoom]'); if (!b) return; var z = b.getAttribute('data-zoom'), m = MENUS[cur]; lb(z === 'p' ? m.plate : z === 'r' ? m.ref : m.items[+z]); });
+              wrap.addEventListener('click', function(e){
+                var b = e.target.closest('[data-open]');
+                if (b) { var k = +b.getAttribute('data-open'); open = open === k ? -1 : k; render(); var h = wrap.querySelector('[data-open="' + k + '"]'); if (open === k && h) { var y = h.getBoundingClientRect().top; if (y < 70 || y > window.innerHeight - 100) window.scrollBy(0, y - 90); } return; }
+                var z = e.target.closest('[data-zoom]'); if (z) lb(Z[+z.getAttribute('data-zoom')]);
+              });
               document.addEventListener('keydown', function(e){ if (e.key === 'Escape') window.gmClose(); });
               render();
             })();
             </script>
         </section>
 
-                <!-- ==================== SECTION: DOKUMENTASI PELAYANAN & KLIEN (#dokumentasi) ==================== -->
-        <div class="jv-div" aria-hidden="true"><span class="jv-pr"></span><svg class="jv-med" width="46" height="46" viewBox="0 0 64 64" fill="none" stroke="#3D5A38" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#jv-jog"/></svg><span class="jv-pr"></span></div>
+
         <section id="kalkulator-gramasi" class="py-8 sm:py-10 bg-pureWhite dark:bg-darkBg border-b border-mintBorder dark:border-darkBorder" aria-labelledby="kgTitle">
             <style>
               #kalkulator-gramasi .kg-row{display:flex;align-items:center;gap:12px;padding:6px 12px;min-height:48px;border-bottom:1px solid #EFE8CF;cursor:pointer}
