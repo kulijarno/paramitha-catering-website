@@ -1,5 +1,5 @@
 /* Service worker CV. Paramitha Wijaya Sejahtera. Naikkan VERSION setiap deploy yang mengubah daftar file. */
-var VERSION = 'v1-2026-12-07';
+var VERSION = 'v2-2026-12-08';
 var CORE = 'core-' + VERSION, IMG = 'img-v1';
 var CORE_URLS = [
  "/",
@@ -57,9 +57,9 @@ var CORE_URLS = [
 ];
 var WARM_URLS = ["/images/area-cuci-peralatan-drop-off-dapur.webp", "/images/area-masak-dapur-exhaust-hood-industri.webp", "/images/chiller-freezer-penyimpanan-bahan-dapur.webp", "/images/deretan-piring-nasi-lauk-meja-pelayanan-pt-kias.webp", "/images/gramasi-b-a-kerupuk.webp", "/images/gramasi-b-a-lengkap.webp", "/images/gramasi2-bakwan-timbangan.webp", "/images/gramasi2-lele-timbangan.webp", "/images/gramasi2-nasi-timbangan.webp", "/images/gramasi2-orak-arik-timbangan.webp", "/images/gramasi2-piring-timbangan.webp", "/images/gramasi2-salak-timbangan.webp", "/images/hasil-uji-laboratorium-air-minum-dinkes-klaten.webp", "/images/kamar-mandi-karyawan-wastafel-cuci-tangan.webp", "/images/karyawan-ambil-nasi-lauk-konter-stainless.webp", "/images/karyawan-antre-nasi-lauk-konter-pelayanan.webp", "/images/karyawan-pt-kias-makan-siang-ruang-makan.webp", "/images/karyawan-pt-kias-makan-siang-spanduk-katering.webp", "/images/logo-cv-paramitha-wijaya-sejahtera.webp", "/images/logo-klien-cimory-group-pt-macroprima-panganutama.webp", "/images/maskot-chef-katering-paramitha.webp", "/images/meja-packing-stainless-steel.webp", "/images/menu-acar.jpg", "/images/menu-asem-asem.jpg", "/images/menu-ayam-bakar.jpg", "/images/menu-ayam-balado.jpg", "/images/menu-ayam-cowo-cowo.jpg", "/images/menu-ayam-filet.jpg", "/images/menu-ayam-geprek.jpg", "/images/menu-ayam-gongso.jpg", "/images/menu-ayam-goreng.jpg", "/images/menu-ayam-keap.jpg", "/images/menu-ayam-kremes.jpg", "/images/menu-ayam-pop-2.jpg", "/images/menu-ayam-pop.jpg", "/images/menu-ayam-srundeng.jpg", "/images/menu-ayam-tepung.jpg", "/images/menu-ayam-teriyaki.jpg", "/images/menu-ayam-woku.jpg", "/images/menu-bandeng-presto.jpg", "/images/menu-bestik.jpg", "/images/menu-brongkos.jpg", "/images/menu-cah-kangkung.jpg", "/images/menu-cap-cay.jpg", "/images/menu-cumi-asam-manis.jpg", "/images/menu-cumi-goreng-tepung.jpg", "/images/menu-dawet.jpg", "/images/menu-empal-daging.jpg", "/images/menu-es-buah.jpg", "/images/menu-es-kopi-susu.jpg", "/images/menu-es-kopyor.jpg", "/images/menu-gado-gado.jpg", "/images/menu-galanting-goreng.jpg", "/images/menu-garang-asem.jpg", "/images/menu-gudeg.jpg", "/images/menu-karak-goreng.jpg", "/images/menu-kare.jpg", "/images/menu-karedok.jpg", "/images/menu-kentang-goreng.jpg", "/images/menu-kering-tahu.jpg", "/images/menu-kering-tempe.jpg", "/images/menu-kering-teri-kacang.jpg", "/images/menu-kerupuk.jpg", "/images/menu-kieng-kam.jpg", "/images/menu-krengsengan-ayam.jpg", "/images/menu-lalapan.jpg", "/images/menu-lele-bapar.jpg", "/images/menu-lele-gongso.jpg", "/images/menu-lele-goreng-crispy.jpg", "/images/menu-lele-goreng-ketumbar.jpg", "/images/menu-lele-goreng-kremes.jpg", "/images/menu-lele-mangut.jpg", "/images/menu-lontong-sayur.jpg", "/images/menu-mie-goreng-spesial.jpg", "/images/menu-nasi-goreng-spesial.jpg", "/images/menu-nasi-liwet.jpg", "/images/menu-opor-ayam.jpg", "/images/menu-opor-telur.jpg", "/images/menu-orak-arik-telur-wortel.jpg", "/images/menu-oseng-kikil.jpg", "/images/menu-oseng-sawi-putih.jpg", "/images/menu-oseng-soon.jpg", "/images/menu-oseng-tempe-lombok-ijo.jpg", "/images/menu-paklay.jpg", "/images/menu-pecel.jpg", "/images/menu-peyek-kacang.jpg", "/images/menu-rambak.jpg", "/images/menu-rawon.jpg", "/images/menu-sambal-bawang.jpg", "/images/menu-sambal-jos.jpg", "/images/menu-sambal-terasi.jpg", "/images/menu-sambal-tomat.jpg", "/images/menu-sambel-goreng-kentang-ati.jpg", "/images/menu-sambel-goreng-kentang.jpg", "/images/menu-sambel-goreng-krecek.jpg", "/images/menu-sambel-kecap.jpg", "/images/petugas-dapur-bermasker-deretan-piring-nasi-lauk.webp", "/images/petugas-dapur-menutup-piring-nasi-lauk-plastik.webp", "/images/petugas-katering-melayani-karyawan-konter-makan-siang.webp", "/images/petugas-nampan-karyawan-pt-kias-ruang-makan.webp", "/images/piring-nasi-lauk-kerupuk-buah-potong-meja-pelayanan.webp", "/images/rak-peralatan-bahan-dapur.webp", "/images/ruang-makan-bersih-konter-pelayanan-makanan.webp", "/images/ruang-makan-karyawan-pt-kias-meja-panjang.webp", "/images/sertifikat-halal-bpjph-cv-paramitha-wijaya-sejahtera.webp", "/images/sertifikat-standar-nib-kbli-56210.webp", "/images/surat-rekomendasi-slhs-dinkes-klaten-12-agustus-2024.webp"];
 var NETWORK_ONLY = /^\/(sitemap\.xml|robots\.txt|llms\.txt|google[a-z0-9]+\.html|[a-f0-9]{32}\.txt)$/;
-var simOffline = false;
 
-function net(req, opts){ if (simOffline) return Promise.reject(new TypeError('offline-test')); return fetch(req, opts); }
+
+function net(req, opts){ return fetch(req, opts); }
 
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CORE).then(function(c){
@@ -135,5 +135,5 @@ function warm(){
 self.addEventListener('message', function(e){
   var d = e.data || {};
   if (d.t === 'warm') e.waitUntil(warm());
-  if (d.t === 'sim-offline') simOffline = !!d.on;
+
 });
