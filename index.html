@@ -1543,7 +1543,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                         <div class="flex items-baseline justify-between"><span class="font-mono text-[10px] font-bold text-inkMuted dark:text-darkMuted">ITEM DIPILIH</span><span id="kgCount" class="font-mono text-xs font-bold text-inkPrimary dark:text-darkText">0</span></div>
                         <div class="font-mono text-[10px] font-bold text-emeraldBrand dark:text-emeraldVivid mt-2">TOTAL BERAT BERSIH (RATA-RATA)</div>
                         <div id="kgAvg" class="font-mono font-extrabold text-3xl text-emeraldBrand dark:text-emeraldVivid">0 g</div>
-                        <div class="font-mono text-xs text-inkMuted dark:text-darkMuted mt-1">Rentang min-maks: <span id="kgRange" class="font-bold text-inkPrimary">0 - 0 g</span></div>
+                        <div class="font-mono text-xs text-inkMuted dark:text-darkMuted mt-1">Rentang min-maks: <span id="kgRange" class="font-bold text-inkPrimary">375 - 459 g</span></div>
                         <div style="margin-top:12px" aria-hidden="true">
                             <div style="position:relative;height:14px;border-radius:999px;background:#EFE8CF;overflow:hidden">
                                 <div id="kgZone" style="position:absolute;top:0;bottom:0;background:#BFD9B5"></div>
@@ -1712,13 +1712,13 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 cnt.forEach(function(c, gi){ document.getElementById('kgn' + gi).textContent = c ? c + ' dipilih' : ''; });
                 document.getElementById('kgCount').textContent = n;
                 document.getElementById('kgAvg').textContent = a + ' g';
-                document.getElementById('kgRange').textContent = lo + ' - ' + hi + ' g';
+
                 document.getElementById('kgPicked').innerHTML = pk || '<li>Belum ada item.</li>';
                 var f = document.getElementById('kgFlag'), msg, bg = '#F3EEDC', fg = '#3B4A38', fill = '#C9A24B', lim = LIMIT.min + '-' + LIMIT.max + ' g';
                 if (!n) msg = 'Pilih item untuk mulai menghitung. Targetnya total bersih ' + lim + '.';
                 else if (a < LIMIT.min) { msg = 'KURANG. Masih ' + (LIMIT.min - a) + ' g lagi sampai batas bawah ' + LIMIT.min + ' g.'; bg = '#FBF0D4'; fg = '#6A4B0E'; }
                 else if (a > LIMIT.max) { msg = 'LEWAT. Kelebihan ' + (a - LIMIT.max) + ' g dari batas atas ' + LIMIT.max + ' g.'; bg = '#FBE3D9'; fg = '#7A2E14'; fill = '#C46A3C'; }
-                else { msg = 'MASUK batas ' + lim + '. Masih ada ruang ' + (LIMIT.max - a) + ' g sampai batas atas.'; bg = '#E4F0DF'; fg = '#24421F'; fill = '#3D5A38'; if (lo < LIMIT.min || hi > LIMIT.max) msg += ' Sebagian rentang min-maks keluar dari batas.'; }
+                else { msg = 'MASUK batas ' + lim + '. Masih ada ruang ' + (LIMIT.max - a) + ' g sampai batas atas.'; bg = '#E4F0DF'; fg = '#24421F'; fill = '#3D5A38'; }
                 var pc = function(v){ return Math.min(100, v / SCALE * 100) + '%'; };
                 var z = document.getElementById('kgZone'); z.style.left = pc(LIMIT.min); z.style.width = (LIMIT.max - LIMIT.min) / SCALE * 100 + '%';
                 var fl = document.getElementById('kgFill'); fl.style.width = pc(a); fl.style.background = fill;
