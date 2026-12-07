@@ -1374,9 +1374,14 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 <div class="reveal-up">
                     <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-emeraldBrand dark:text-emeraldVivid">STANDAR GRAMASI PORSI</div>
                     <h2 id="gramasiTitle" class="font-heading font-extrabold text-2xl sm:text-3xl text-inkPrimary dark:text-darkText mt-1">Contoh Berat Porsi Nasi Box</h2>
-                    <p class="text-xs sm:text-sm text-inkMuted dark:text-darkMuted mt-1">Berat contoh per item hasil penimbangan di dapur kami. Pilih menu, lalu centang atau lepas item untuk melihat total berat bersih. Ketuk foto untuk memperbesar.</p>
+                    <p class="text-xs sm:text-sm text-inkMuted dark:text-darkMuted mt-1">Berat contoh per item hasil penimbangan di dapur kami. Cari menu, lalu centang atau lepas item untuk melihat total berat bersih. Ketuk foto untuk memperbesar.</p>
                 </div>
-                <div id="gmTabs" style="display:flex;flex-wrap:wrap;gap:8px" role="tablist" aria-label="Pilih menu contoh"></div>
+                <div style="position:relative;max-width:520px">
+                  <label for="gmSearch" class="block font-heading font-bold text-xs text-inkMuted dark:text-darkMuted mb-1.5">Cari menu atau lauk</label>
+                  <input id="gmSearch" type="search" autocomplete="off" placeholder="Contoh: lele, ayam, bandeng" role="combobox" aria-expanded="false" aria-controls="gmTabs" class="w-full rounded-xl px-4 py-3 text-sm" style="border:1.5px solid #D9CFA8;background:#fff;color:#1F2A1C;outline-offset:2px">
+                  <div id="gmTabs" role="listbox" aria-label="Hasil pencarian menu" style="display:none;position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:30;max-height:268px;overflow:auto;background:#fff;border:1px solid #D9CFA8;border-radius:12px;box-shadow:0 10px 24px rgba(31,42,28,.14)"></div>
+                </div>
+                <p id="gmCur" class="text-xs sm:text-sm font-heading font-bold text-emeraldBrand dark:text-emeraldVivid mt-2.5"></p>
                 <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
                     <div id="gmList" class="emerald-card rounded-2xl overflow-y-auto" style="flex:2 1 420px;min-width:0;max-height:26rem"></div>
                     <div class="emerald-card rounded-2xl p-4 space-y-3" style="flex:1 1 280px;min-width:0">
@@ -1397,7 +1402,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
             (function(){
               /* Tambah menu atau item: cukup tambah satu entri di MENUS. img boleh dikosongkan. */
               var MENUS = [
-                { label: 'Menu 1 (bandeng goreng)',
+                { label: 'Bandeng goreng, oseng sawi tahu',
                   plate: { name: 'Piring kosong', w: 350, img: 'images/gramasi-piring-kosong-timbangan.webp', alt: 'Piring kosong di atas timbangan digital, layar menunjukkan 350 gram' },
                   items: [
                     { name: 'Nasi', w: 218, range: '198-218', img: 'images/gramasi-nasi-timbangan.webp', alt: 'Nasi putih dalam wadah di atas timbangan digital, layar menunjukkan 218 gram' },
@@ -1408,7 +1413,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                     { name: 'Melon', w: 78, range: '75-83', img: 'images/gramasi-melon-timbangan.webp', alt: 'Potongan melon dalam plastik di atas timbangan digital, layar menunjukkan 78 gram' }
                   ],
                   ref: { name: 'Porsi lengkap di piring', img: 'images/gramasi-porsi-lengkap-timbangan.webp', alt: 'Piring berisi nasi, lauk, kerupuk, dan melon di atas timbangan digital' } },
-                { label: 'Menu 2 (lele goreng)',
+                { label: 'Lele goreng, orak arik',
                   plate: { name: 'Piring kosong', w: 335, img: 'images/gramasi2-piring-timbangan.webp', alt: 'Piring kosong di atas timbangan digital, layar menunjukkan 335 gram' },
                   items: [
                     { name: 'Nasi', w: 218, range: '', img: 'images/gramasi2-nasi-timbangan.webp', alt: 'Nasi putih dalam plastik di atas timbangan digital, layar menunjukkan 218 gram' },
@@ -1419,7 +1424,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                     { name: 'Kerupuk', w: 10, range: '', img: 'images/gramasi-b-a-kerupuk.webp', alt: 'Kerupuk di atas timbangan digital, layar menunjukkan 10 gram' }
                   ],
                   ref: { name: 'Porsi lengkap di piring', img: 'images/gramasi-b-a-lengkap.webp', alt: 'Piring berisi nasi, lauk, kerupuk, dan salak di atas timbangan digital' } },
-                { label: 'Menu 3 (ayam goreng)',
+                { label: 'Ayam goreng, oseng',
                   plate: { name: 'Piring kosong', w: 390, img: 'images/gramasi-b-piring.webp', alt: 'Piring kosong di atas timbangan digital, layar menunjukkan 390 gram' },
                   items: [
                     { name: 'Nasi', w: 217, range: '', img: 'images/gramasi-b-nasi.webp', alt: 'Nasi di atas timbangan digital, layar menunjukkan 217 gram' },
@@ -1430,7 +1435,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                     { name: 'Oseng', w: 53, range: '', img: 'images/gramasi-b-oseng.webp', alt: 'Oseng di atas timbangan digital, layar menunjukkan 53 gram' }
                   ],
                   ref: { name: 'Porsi lengkap di piring', img: 'images/gramasi-b-lengkap.webp', alt: 'Piring berisi nasi, lauk, kerupuk, dan buah di atas timbangan digital' } },
-                { label: 'Menu 4 (lele bakar)',
+                { label: 'Lele bakar, cap cay',
                   plate: { name: 'Piring kosong', w: 344, img: 'images/gramasi-c-piring.webp', alt: 'Piring kosong di atas timbangan digital, layar menunjukkan 344 gram' },
                   items: [
                     { name: 'Nasi', w: 218, range: '', img: 'images/gramasi-c-nasi.webp', alt: 'Nasi di atas timbangan digital, layar menunjukkan 218 gram' },
@@ -1441,7 +1446,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                     { name: 'Pisang', w: 65, range: '', img: 'images/gramasi-c-pisang.webp', alt: 'Pisang di atas timbangan digital, layar menunjukkan 65 gram' }
                   ],
                   ref: { name: 'Porsi lengkap di piring', img: 'images/gramasi-c-lengkap.webp', alt: 'Piring berisi nasi, lauk, kerupuk, dan buah di atas timbangan digital' } },
-                { label: 'Menu 5 (ayam sarundeng)',
+                { label: 'Ayam sarundeng, sayur asem',
                   plate: { name: 'Piring kosong', w: 349, img: 'images/gramasi-d-piring.webp', alt: 'Piring kosong di atas timbangan digital, layar menunjukkan 349 gram' },
                   items: [
                     { name: 'Nasi', w: 218, range: '', img: 'images/gramasi-d-nasi.webp', alt: 'Nasi di atas timbangan digital, layar menunjukkan 218 gram' },
@@ -1452,7 +1457,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                     { name: 'Semangka', w: 92, range: '', img: 'images/gramasi-d-semangka.webp', alt: 'Semangka di atas timbangan digital, layar menunjukkan 92 gram' }
                   ],
                   ref: { name: 'Porsi lengkap di piring', img: 'images/gramasi-d-lengkap.webp', alt: 'Piring berisi nasi, lauk, kerupuk, dan buah di atas timbangan digital' } },
-                { label: 'Menu 6 (telur dadar)',
+                { label: 'Telur dadar padang, gulai daun singkong',
                   plate: { name: 'Piring kosong', w: 361, img: 'images/gramasi-k-piring.webp', alt: 'Piring kosong di atas timbangan digital, layar menunjukkan 361 gram' },
                   items: [
                     { name: 'Nasi', w: 218, range: '', img: 'images/gramasi-k-nasi.webp', alt: 'Nasi di atas timbangan digital, layar menunjukkan 218 gram' },
@@ -1466,7 +1471,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
               ];
               var cur = 0;
               var on = MENUS.map(function(m){ return m.items.map(function(){ return true; }); });
-              var list = document.getElementById('gmList'), tabs = document.getElementById('gmTabs');
+              var list = document.getElementById('gmList'), tabs = document.getElementById('gmTabs'), inp = document.getElementById('gmSearch');
               function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
               function row(it, z, i){
                 var thumb = it.img ? '<button type="button" data-zoom="' + z + '" class="shrink-0 rounded-lg overflow-hidden" style="width:52px;height:52px" aria-label="Perbesar foto ' + esc(it.name) + '"><img src="' + esc(it.img) + '" alt="' + esc(it.alt) + '" loading="lazy" decoding="async" width="52" height="52" class="w-full h-full object-cover"></button>' : '<span class="shrink-0 rounded-lg" style="width:52px;height:52px;background:#EFE8CF" aria-hidden="true"></span>';
@@ -1476,7 +1481,16 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                   (it.w ? '<span class="font-mono font-extrabold text-base text-emeraldBrand dark:text-emeraldVivid">' + it.w + ' g</span>' : '') + '</div>';
               }
               function renderTabs(){
-                tabs.innerHTML = MENUS.map(function(m, k){ var a = k === cur; return '<button type="button" role="tab" aria-selected="' + a + '" data-tab="' + k + '" class="px-3.5 py-1.5 rounded-full font-heading font-bold text-xs transition" style="' + (a ? 'background:#3D5A38;color:#fff;border:1px solid #3D5A38' : 'background:#fff;color:#3D5A38;border:1px solid #D9CFA8') + '">' + esc(m.label) + '</button>'; }).join('');
+                var m = MENUS[cur]; document.getElementById('gmCur').textContent = m.label; inp.value = ''; closeRes();
+              }
+              function closeRes(){ tabs.style.display = 'none'; inp.setAttribute('aria-expanded', 'false'); }
+              function showRes(){
+                var q = inp.value.trim().toLowerCase(), hit = [];
+                MENUS.forEach(function(m, k){ var t = (m.label + ' ' + m.items.map(function(i){ return i.name; }).join(' ')).toLowerCase(); if (!q || t.indexOf(q) > -1) hit.push(k); });
+                var h = hit.slice(0, 8).map(function(k){ var m = MENUS[k]; return '<button type="button" role="option" data-tab="' + k + '" class="block w-full text-left px-4 py-2.5" style="border-bottom:1px solid #EFE8CF;background:' + (k === cur ? '#F3EEDC' : '#fff') + '"><span class="block font-heading font-bold text-sm text-inkPrimary">' + esc(m.label) + '</span><span class="block text-[11px] text-inkMuted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(m.items.map(function(i){ return i.name; }).join(', ')) + '</span></button>'; }).join('');
+                if (!hit.length) h = '<p class="px-4 py-3 text-sm text-inkMuted">Tidak ditemukan. Coba nama lauk lain.</p>';
+                else if (hit.length > 8) h += '<p class="px-4 py-2 text-[11px] text-inkMuted">' + (hit.length - 8) + ' hasil lain. Ketik lebih spesifik untuk mempersempit.</p>';
+                tabs.innerHTML = h; tabs.style.display = 'block'; inp.setAttribute('aria-expanded', 'true');
               }
               function render(){
                 var m = MENUS[cur];
@@ -1496,6 +1510,9 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
               function lb(it){ var im = document.getElementById('gmLbImg'); im.src = it.img; im.alt = it.alt; document.getElementById('gmLbCap').textContent = it.name + (it.w ? ' - ' + it.w + ' g' : ''); document.getElementById('gmLb').style.display = 'flex'; }
               window.gmClose = function(){ document.getElementById('gmLb').style.display = 'none'; };
               tabs.addEventListener('click', function(e){ var b = e.target.closest('[data-tab]'); if (!b) return; cur = +b.getAttribute('data-tab'); render(); });
+              inp.addEventListener('input', showRes); inp.addEventListener('focus', showRes);
+              inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); var f = tabs.querySelector('[data-tab]'); if (f) { cur = +f.getAttribute('data-tab'); render(); } } else if (e.key === 'Escape') closeRes(); });
+              document.addEventListener('click', function(e){ if (!e.target.closest('#gmSearch') && !e.target.closest('#gmTabs')) closeRes(); });
               list.addEventListener('change', function(e){ var t = e.target; if (t.type === 'checkbox') { on[cur][+t.id.slice(2)] = t.checked; calc(); } });
               list.addEventListener('click', function(e){ var b = e.target.closest('[data-zoom]'); if (!b) return; var z = b.getAttribute('data-zoom'), m = MENUS[cur]; lb(z === 'p' ? m.plate : z === 'r' ? m.ref : m.items[+z]); });
               document.addEventListener('keydown', function(e){ if (e.key === 'Escape') window.gmClose(); });
