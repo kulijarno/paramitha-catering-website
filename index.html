@@ -1696,23 +1696,15 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
               }
               var PRIO = ['buah', 'kerupuk', 'pend', 'sayur', 'lauk'];
               function suggest(a){
-                var picks = [];
-                CALC.forEach(function(g, gi){ if (g.k === 'nasi') return; g.items.forEach(function(it, i){ if (sel[gi + '|' + i]) picks.push({ gi: gi, i: i, it: it, p: PRIO.indexOf(g.k) }); }); });
+                var E = a - LIMIT.max, picks = [];
+                CALC.forEach(function(g, gi){ if (g.k === 'nasi') return; g.items.forEach(function(it, i){ if (sel[gi + '|' + i]) picks.push({ it: it, p: PRIO.indexOf(g.k) }); }); });
                 picks.sort(function(x, y){ return x.p - y.p || y.it[1] - x.it[1]; });
-                var ok = function(t){ return t >= LIMIT.min && t <= LIMIT.max; }, out = [];
-                picks.forEach(function(p){
-                  if (out.length >= 3) return;
-                  if (ok(a - p.it[1])) { out.push('Lepas <b>' + esc(p.it[0]) + '</b> (' + p.it[1] + ' g): total jadi <b>' + (a - p.it[1]) + ' g</b>.'); return; }
-                  var best = null;
-                  CALC[p.gi].items.forEach(function(alt, j){ if (sel[p.gi + '|' + j] || alt[1] >= p.it[1]) return; var t = a - p.it[1] + alt[1]; if (ok(t) && (!best || alt[1] > best[0][1])) best = [alt, t]; });
-                  if (best) out.push('Ganti <b>' + esc(p.it[0]) + '</b> (' + p.it[1] + ' g) dengan <b>' + esc(best[0][0]) + '</b> (' + best[0][1] + ' g): total jadi <b>' + best[1] + ' g</b>.');
-                });
-                if (!out.length) {
-                  var t = a, names = [];
-                  for (var k = 0; k < picks.length && t > LIMIT.max; k++) { t -= picks[k].it[1]; names.push('<b>' + esc(picks[k].it[0]) + '</b>'); }
-                  if (names.length && ok(t)) out.push('Lepas ' + names.join(' dan ') + ': total jadi <b>' + t + ' g</b>.');
-                }
-                return out;
+                var one = picks.filter(function(p){ return p.it[1] >= E; }).slice(0, 3);
+                if (one.length) return ['Kurangi berat ' + one.map(function(p){ return '<b>' + esc(p.it[0]) + '</b> sebesar <b>' + E + ' g</b>'; }).join(', atau kurangi berat ') + ', supaya total jatuh ke batas atas ' + LIMIT.max + ' g.'];
+                var t = 0, names = [];
+                for (var k = 0; k < picks.length && t < E; k++) { t += picks[k].it[1]; names.push('<b>' + esc(picks[k].it[0]) + '</b>'); }
+                if (t >= E && names.length > 1) return ['Kurangi berat ' + names.slice(0, -1).join(', ') + ' dan ' + names[names.length - 1] + ' total <b>' + E + ' g</b>, supaya total jatuh ke batas atas ' + LIMIT.max + ' g.'];
+                return [];
               }
               function calc(){
                 var n = 0, a = 0, lo = 0, hi = 0, cnt = CALC.map(function(){ return 0; }), pk = '';
@@ -1732,7 +1724,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 var fl = document.getElementById('kgFill'); fl.style.width = pc(a); fl.style.background = fill;
                 var t1 = document.getElementById('kgT1'), t2 = document.getElementById('kgT2'); t1.textContent = LIMIT.min; t1.style.left = pc(LIMIT.min); t2.textContent = LIMIT.max; t2.style.left = pc(LIMIT.max);
                 var tp = document.getElementById('kgTips');
-                if (n && a > LIMIT.max) { var sg = suggest(a); tp.innerHTML = '<div style="font-weight:700;margin-bottom:4px">Saran agar masuk batas:</div>' + (sg.length ? '<ul style="display:grid;gap:4px;list-style:disc;padding-left:16px">' + sg.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>' : '<p>Kurangi beberapa item sekaligus, kecuali nasi.</p>'); tp.style.display = 'block'; } else tp.style.display = 'none';
+                if (n && a > LIMIT.max) { var sg = suggest(a); tp.innerHTML = '<div style="font-weight:700;margin-bottom:4px">Saran untuk mengurangi kelebihan:</div>' + (sg.length ? '<ul style="display:grid;gap:4px;list-style:disc;padding-left:16px">' + sg.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>' : '<p>Kurangi berat beberapa item sekaligus, selain nasi.</p>'); tp.style.display = 'block'; } else tp.style.display = 'none';
                 f.textContent = msg; f.style.background = bg; f.style.color = fg; f.style.fontWeight = '700';
               }
               box.addEventListener('change', function(e){ var t = e.target; if (t.type !== 'checkbox') return; sel[t.getAttribute('data-g') + '|' + t.getAttribute('data-i')] = t.checked; calc(); });
