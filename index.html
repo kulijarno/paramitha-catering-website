@@ -2911,28 +2911,29 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
         function renderOrgSection(slotMap) {
             const grid = document.getElementById('orgGrid');
             if (!grid) return;
-            grid.innerHTML = orgMembers.map((m, idx) => {
-                const rec = slotMap[m.slotKey];
-                const imgSrc = (rec && rec.dataUrl) || renderStudioVisual({
-                    theme: idx === 0 ? 'gold' : 'emerald',
-                    badge: m.role,
-                    glyph: m.glyph || m.name.split(' ').slice(0, 2).map(w => w[0]).join("").toUpperCase(),
-                    title: m.name,
-                    sub: m.role,
-                    footer: 'CV. PARAMITHA WIJAYA SEJAHTERA'
-                });
-                return `
-                <article class="emerald-card emerald-hover rounded-3xl p-5 flex items-start gap-4">
+            if (!document.getElementById('org-style')) {
+                const st = document.createElement('style');
+                st.id = 'org-style';
+                st.textContent = '.org-tree{grid-column:1/-1;position:relative;padding:4px 0}.org-top{max-width:440px;margin:0 auto}.org-trunk{width:2px;height:24px;margin:0 auto;border-radius:2px;background:linear-gradient(#C9A24B,#3D5A38)}.org-trunk.t2{height:20px}.org-row{display:grid;grid-template-columns:1fr;gap:20px;position:relative;padding-top:20px}@media(min-width:640px){.org-row{grid-template-columns:repeat(2,1fr)}.org-row::before{content:"";position:absolute;top:0;left:25%;right:25%;height:2px;border-radius:2px;background:#C9A24B;opacity:.85}}@media(min-width:1024px){.org-row{grid-template-columns:repeat(3,1fr)}.org-row::before{left:16.66%;right:16.66%}}.org-node{position:relative}.org-node::before{content:"";position:absolute;left:50%;top:-20px;height:20px;border-left:2px dashed rgba(201,162,75,.75);transform:translateX(-1px)}.org-node .org-card{height:100%}.org-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease;animation:orgIn .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}.org-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(61,90,56,.35)}.org-lead{border-color:#C9A24B}@keyframes orgIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.org-card{animation:none;transition:none}.org-card:hover{transform:none}}';
+                document.head.appendChild(st);
+            }
+            const card = (m, idx) => `
+                <article class="org-card ${idx < 2 ? 'org-lead ' : ''}emerald-card rounded-3xl p-5 flex items-start gap-4" style="--d:${idx * 70}ms">
                     <div class="w-16 h-16 rounded-full shrink-0 flex items-center justify-center font-heading font-bold text-xl text-white border-2" style="background:linear-gradient(135deg,#3D5A38,#2E4A2B);border-color:#C9A24B" aria-hidden="true">${escapeHTML(m.glyph || m.name.replace(/^((Hj|Dr|H)\.\s+)+/, "").split(" ").slice(0, 2).map(w => w[0]).join("").toUpperCase())}</div>
                     <div class="space-y-1 min-w-0">
                         <div class="font-mono text-[10px] font-bold text-emeraldBrand dark:text-emeraldVivid">${escapeHTML(m.role)}</div>
                         <h3 class="break-words font-heading font-bold text-sm sm:text-base text-inkPrimary dark:text-darkText">${escapeHTML(m.name)}</h3>
                         ${m.detail ? `<p class="text-xs text-inkMuted dark:text-darkMuted leading-relaxed">${escapeHTML(m.detail)}</p>` : ''}
-                        ${m.qc ? `<p class="text-[11px] font-mono text-inkMuted dark:text-darkMuted">QC: ${escapeHTML(m.qc)}</p>` : ''}
                         ${m.tags ? `<div class="flex flex-wrap gap-1.5 pt-1">${m.tags.map(t => `<span class="px-2 py-0.5 rounded-full bg-mintCanvas dark:bg-darkCard border border-mintBorder dark:border-darkBorder text-inkMuted dark:text-darkMuted font-heading font-bold text-[10px]">${escapeHTML(t)}</span>`).join('')}</div>` : ''}
                     </div>
                 </article>`;
-            }).join('');
+            const lead = orgMembers.slice(0, 2);
+            const rest = orgMembers.slice(2);
+            grid.innerHTML = `<div class="org-tree">
+                <div class="org-top">${card(lead[0], 0)}</div><div class="org-trunk"></div>
+                <div class="org-top">${card(lead[1], 1)}</div><div class="org-trunk t2"></div>
+                <div class="org-row">${rest.map((m, i) => `<div class="org-node">${card(m, i + 2)}</div>`).join('')}</div>
+            </div>`;
         }
 
         async function refreshAllVisuals() {
