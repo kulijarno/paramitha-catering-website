@@ -1499,26 +1499,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 if (m.ref) h += row(m.ref, 'r', -1);
                 list.innerHTML = h; list.scrollTop = 0; renderTabs(); calc();
               }
-              var PRIO = ['buah', 'kerupuk', 'pend', 'sayur', 'lauk'];
-              function suggest(a){
-                var picks = [];
-                CALC.forEach(function(g, gi){ if (g.k === 'nasi') return; g.items.forEach(function(it, i){ if (sel[gi + '|' + i]) picks.push({ gi: gi, i: i, it: it, p: PRIO.indexOf(g.k) }); }); });
-                picks.sort(function(x, y){ return x.p - y.p || y.it[1] - x.it[1]; });
-                var ok = function(t){ return t >= LIMIT.min && t <= LIMIT.max; }, out = [];
-                picks.forEach(function(p){
-                  if (out.length >= 3) return;
-                  if (ok(a - p.it[1])) { out.push('Lepas <b>' + esc(p.it[0]) + '</b> (' + p.it[1] + ' g): total jadi <b>' + (a - p.it[1]) + ' g</b>.'); return; }
-                  var best = null;
-                  CALC[p.gi].items.forEach(function(alt, j){ if (sel[p.gi + '|' + j] || alt[1] >= p.it[1]) return; var t = a - p.it[1] + alt[1]; if (ok(t) && (!best || alt[1] > best[0][1])) best = [alt, t]; });
-                  if (best) out.push('Ganti <b>' + esc(p.it[0]) + '</b> (' + p.it[1] + ' g) dengan <b>' + esc(best[0][0]) + '</b> (' + best[0][1] + ' g): total jadi <b>' + best[1] + ' g</b>.');
-                });
-                if (!out.length) {
-                  var t = a, names = [];
-                  for (var k = 0; k < picks.length && t > LIMIT.max; k++) { t -= picks[k].it[1]; names.push('<b>' + esc(picks[k].it[0]) + '</b>'); }
-                  if (names.length && ok(t)) out.push('Lepas ' + names.join(' dan ') + ': total jadi <b>' + t + ' g</b>.');
-                }
-                return out;
-              }
+
               function calc(){
                 var m = MENUS[cur], net = 0, n = 0;
                 m.items.forEach(function(it, i){ if (on[cur][i]) { net += it.w; n++; } });
@@ -1712,6 +1693,26 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                   var search = g.items.length > 6 ? '<input type="search" data-q="' + gi + '" autocomplete="off" placeholder="Cari ' + esc(g.title.toLowerCase()) + '" aria-label="Cari di ' + esc(g.title) + '" class="w-full rounded-lg px-3 py-2 text-sm" style="border:1.5px solid #D9CFA8;background:#fff;color:#1F2A1C">' : '';
                   return '<div class="emerald-card rounded-2xl overflow-hidden"><div class="flex items-center justify-between px-4 pt-3 pb-2"><h3 class="font-heading font-extrabold text-base text-inkPrimary">' + esc(g.title) + '</h3><span id="kgn' + gi + '" class="font-mono text-[11px] font-bold text-inkMuted"></span></div>' + (search ? '<div class="px-4 pb-2">' + search + '</div>' : '') + '<div id="kgl' + gi + '" style="max-height:' + (g.items.length > 6 ? '220px' : 'none') + ';overflow-y:auto;border-top:1px solid #EFE8CF">' + rows(gi, '') + '</div></div>';
                 }).join('');
+              }
+              var PRIO = ['buah', 'kerupuk', 'pend', 'sayur', 'lauk'];
+              function suggest(a){
+                var picks = [];
+                CALC.forEach(function(g, gi){ if (g.k === 'nasi') return; g.items.forEach(function(it, i){ if (sel[gi + '|' + i]) picks.push({ gi: gi, i: i, it: it, p: PRIO.indexOf(g.k) }); }); });
+                picks.sort(function(x, y){ return x.p - y.p || y.it[1] - x.it[1]; });
+                var ok = function(t){ return t >= LIMIT.min && t <= LIMIT.max; }, out = [];
+                picks.forEach(function(p){
+                  if (out.length >= 3) return;
+                  if (ok(a - p.it[1])) { out.push('Lepas <b>' + esc(p.it[0]) + '</b> (' + p.it[1] + ' g): total jadi <b>' + (a - p.it[1]) + ' g</b>.'); return; }
+                  var best = null;
+                  CALC[p.gi].items.forEach(function(alt, j){ if (sel[p.gi + '|' + j] || alt[1] >= p.it[1]) return; var t = a - p.it[1] + alt[1]; if (ok(t) && (!best || alt[1] > best[0][1])) best = [alt, t]; });
+                  if (best) out.push('Ganti <b>' + esc(p.it[0]) + '</b> (' + p.it[1] + ' g) dengan <b>' + esc(best[0][0]) + '</b> (' + best[0][1] + ' g): total jadi <b>' + best[1] + ' g</b>.');
+                });
+                if (!out.length) {
+                  var t = a, names = [];
+                  for (var k = 0; k < picks.length && t > LIMIT.max; k++) { t -= picks[k].it[1]; names.push('<b>' + esc(picks[k].it[0]) + '</b>'); }
+                  if (names.length && ok(t)) out.push('Lepas ' + names.join(' dan ') + ': total jadi <b>' + t + ' g</b>.');
+                }
+                return out;
               }
               function calc(){
                 var n = 0, a = 0, lo = 0, hi = 0, cnt = CALC.map(function(){ return 0; }), pk = '';
