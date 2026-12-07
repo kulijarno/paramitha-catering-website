@@ -1518,7 +1518,29 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 <div class="reveal-up">
                     <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-emeraldBrand dark:text-emeraldVivid">KALKULATOR GRAMASI</div>
                     <h2 id="kgTitle" class="font-heading font-extrabold text-2xl sm:text-3xl text-inkPrimary dark:text-darkText mt-1">Hitung Berat Nasi Box Pilihan Anda</h2>
-                    <p class="text-xs sm:text-sm text-inkMuted dark:text-darkMuted mt-1">Pilih tepat 1 item di tiap kelompok (semua kelompok wajib diisi), lalu lihat total berat bersih (tanpa piring) dan bandingkan dengan batas 375-459 g. Setelah item dicentang, isi berat hasil timbangan Anda di kotak sebelah kanan item (boleh dikosongkan, maka dipakai nilai rata-rata) dan lihat langsung apakah masih di dalam batas berat item tersebut. Hasilnya perkiraan, bukan jaminan berat setiap pesanan.</p>
+                    <p class="text-xs sm:text-sm text-inkMuted dark:text-darkMuted mt-1">Susun menu dan cek beratnya: target total 375-459 g. Perkiraan, bukan jaminan.</p>
+                    <style>
+                      #kgHow{margin-top:10px;border:1.5px solid #D9CFA8;border-radius:14px;background:#FBF8EC}
+                      #kgHow summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 14px;font-weight:800;font-size:14px;color:#3D5A38;cursor:pointer;list-style:none}
+                      #kgHow summary::-webkit-details-marker{display:none}
+                      #kgHow summary:after{content:"Tutup";font-size:12px;font-weight:700;color:#5B6B58}
+                      #kgHow:not([open]) summary:after{content:"Buka"}
+                      #kgHow ol{display:grid;gap:4px;list-style:none;margin:0;padding:0 14px 12px}
+                      #kgHow li{display:flex;align-items:center;gap:10px;min-height:32px;font-size:13px;line-height:1.3;color:#1F2A1C}
+                      #kgHow li b{flex:none;width:24px;height:24px;border-radius:50%;background:#3D5A38;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+                      #kgHow li i{flex:none;font-style:normal;font-size:16px;width:22px;text-align:center}
+                      @media (min-width:760px){#kgHow ol{grid-template-columns:repeat(4,1fr);gap:12px}#kgHow li{align-items:flex-start;padding-top:2px}}
+                    </style>
+                    <details id="kgHow" open>
+                        <summary>Cara pakai</summary>
+                        <ol>
+                            <li><b>1</b><i aria-hidden="true">&#x2611;&#xFE0F;</i><span>Pilih 1 item di tiap kelompok.</span></li>
+                            <li><b>2</b><i aria-hidden="true">&#x2696;&#xFE0F;</i><span>Isi berat timbangan (boleh kosong).</span></li>
+                            <li><b>3</b><i aria-hidden="true">&#x1F6A6;</i><span>Lihat status: hijau berarti masuk batas.</span></li>
+                            <li><b>4</b><i aria-hidden="true">&#x1F4CB;</i><span>Ketuk Rincian untuk detail dan Terapkan saran.</span></li>
+                        </ol>
+                    </details>
+                    <script>(function(){var d=document.getElementById('kgHow');try{if(localStorage.getItem('kgHowClosed')==='1')d.removeAttribute('open');}catch(e){}d.addEventListener('toggle',function(){try{localStorage.setItem('kgHowClosed',d.open?'0':'1');}catch(e){}});})();</script>
                 </div>
                 <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
                     <div id="kgGroups" style="flex:2 1 440px;min-width:0;display:grid;gap:14px"></div>
