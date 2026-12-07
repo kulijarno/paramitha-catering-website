@@ -1723,11 +1723,11 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 var x = e.target.closest('[data-del]'); if (x) { delete sel[x.getAttribute('data-del')]; sync(); calc(); return; }
                 if (e.target.closest('[data-kg="reset"]')) { sel = {}; sync(); calc(); }
               });
-              document.getElementById('kgOpen').addEventListener('click', function(){ sheet.classList.add('kg-open'); });
-              document.getElementById('kgClose').addEventListener('click', function(){ sheet.classList.remove('kg-open'); });
-              sheet.addEventListener('click', function(e){ if (e.target === sheet) sheet.classList.remove('kg-open'); });
-              document.addEventListener('keydown', function(e){ if (e.key === 'Escape') sheet.classList.remove('kg-open'); });
-              if ('IntersectionObserver' in window) new IntersectionObserver(function(en){ var on = en[0].isIntersecting; dock.classList.toggle('kg-on', on); document.documentElement.classList.toggle('kg-live', on); if (!on) sheet.classList.remove('kg-open'); }, { threshold: 0 }).observe(document.getElementById('kalkulator-gramasi'));
+              var hs = false; function openS(){ sheet.classList.add('kg-open'); if (!hs) { history.pushState({ kg: 1 }, ''); hs = true; } } function closeS(){ if (!sheet.classList.contains('kg-open')) return; sheet.classList.remove('kg-open'); if (hs) { hs = false; history.back(); } } window.addEventListener('popstate', function(){ if (hs) { hs = false; sheet.classList.remove('kg-open'); } }); document.getElementById('kgOpen').addEventListener('click', openS);
+              document.getElementById('kgClose').addEventListener('click', closeS);
+              sheet.addEventListener('click', function(e){ if (e.target === sheet) closeS(); });
+              document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeS(); });
+              if ('IntersectionObserver' in window) new IntersectionObserver(function(en){ var on = en[0].isIntersecting; dock.classList.toggle('kg-on', on); document.documentElement.classList.toggle('kg-live', on); if (!on) closeS(); }, { threshold: 0 }).observe(document.getElementById('kalkulator-gramasi'));
               else dock.classList.add('kg-on');
               build(); calc();
             })();
