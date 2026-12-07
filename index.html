@@ -1493,6 +1493,9 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
               #kalkulator-gramasi .kg-btn{min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:14px}
               #kalkulator-gramasi .kg-x{flex:none;width:44px;height:44px;border-radius:10px;color:#7A2E14;font-size:16px;background:#FBF3EE}
               #kalkulator-gramasi .kg-det{height:160px;overflow-y:auto;overscroll-behavior:contain}
+              #kalkulator-gramasi .kg-w{width:96px;height:44px;border-radius:10px;padding:0 10px;font-size:16px;text-align:right;border:1.5px solid #D9CFA8;background:#fff;color:#1F2A1C}
+              #kgSheet .kg-det{height:auto;overflow:visible}
+              @media (min-width:821px){#kgSum .kg-det{height:236px}}
               #kalkulator-gramasi .kg-tips{height:124px;overflow-y:auto}
               #kalkulator-gramasi .kg-flag{min-height:58px}
               #kgDock,#kgSheet{display:none}
@@ -1508,7 +1511,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 <div class="reveal-up">
                     <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-emeraldBrand dark:text-emeraldVivid">KALKULATOR GRAMASI</div>
                     <h2 id="kgTitle" class="font-heading font-extrabold text-2xl sm:text-3xl text-inkPrimary dark:text-darkText mt-1">Hitung Berat Nasi Box Pilihan Anda</h2>
-                    <p class="text-xs sm:text-sm text-inkMuted dark:text-darkMuted mt-1">Pilih tepat 1 item di tiap kelompok (semua kelompok wajib diisi), lalu lihat total berat bersih (tanpa piring) dari nilai rata-rata, lalu bandingkan dengan batas 375-459 g. Hasilnya perkiraan, bukan jaminan berat setiap pesanan.</p>
+                    <p class="text-xs sm:text-sm text-inkMuted dark:text-darkMuted mt-1">Pilih tepat 1 item di tiap kelompok (semua kelompok wajib diisi), lalu lihat total berat bersih (tanpa piring) dan bandingkan dengan batas 375-459 g. Di Rincian, isi berat hasil timbangan Anda untuk tiap item (boleh dikosongkan, maka dipakai nilai rata-rata) dan lihat apakah masih di dalam batas berat item tersebut. Hasilnya perkiraan, bukan jaminan berat setiap pesanan.</p>
                 </div>
                 <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
                     <div id="kgGroups" style="flex:2 1 440px;min-width:0;display:grid;gap:14px"></div>
@@ -1651,9 +1654,14 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                   ['Anggur', 48, 46, 50]
                 ] }
               ];
-              var sel = {}, box = document.getElementById('kgGroups');
+              var sel = {}, wt = {}, box = document.getElementById('kgGroups');
+              function r1(x){ return Math.round(x * 10) / 10; }
+              function cl1(x){ return Math.ceil(x * 10 - 1e-6) / 10; }
+              function pw(key){ var s = wt[key]; if (s == null || s === '') return null; var v = parseFloat(String(s).replace(',', '.')); return isFinite(v) && v > 0 && v < 5000 ? r1(v) : null; }
+              function ew(key, it){ var v = pw(key); return v == null ? it[1] : v; }
+              function stOf(v, it){ return v < it[2] ? 'lo' : (v > it[3] ? 'hi' : 'ok'); }
               var BLK = '<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="font-mono" style="font-size:10px;font-weight:700;color:#5B6B58">ITEM DIPILIH</span><span data-kg="count" class="font-mono" style="font-size:13px;font-weight:700">0</span></div>' +
-                '<div class="font-mono" style="font-size:10px;font-weight:700;color:#3D5A38;margin-top:8px">TOTAL BERAT BERSIH (RATA-RATA)</div>' +
+                '<div class="font-mono" style="font-size:10px;font-weight:700;color:#3D5A38;margin-top:8px">TOTAL BERAT BERSIH</div>' +
                 '<div data-kg="avg" class="font-mono" style="font-size:30px;font-weight:800;color:#3D5A38;line-height:1.15">0 g</div>' +
                 '<div class="font-mono" style="font-size:12px;color:#5B6B58;margin-top:2px">Rentang min-maks: <b style="color:#1F2A1C">375 - 459 g</b></div>' +
                 '<div aria-hidden="true" style="margin-top:12px"><div style="position:relative;height:14px;border-radius:999px;background:#EFE8CF;overflow:hidden"><div data-kg="zone" style="position:absolute;top:0;bottom:0;background:#BFD9B5"></div><div data-kg="fill" style="position:absolute;left:0;top:4px;bottom:4px;border-radius:999px;background:#C9A24B;width:0;transition:width .25s"></div></div><div style="position:relative;height:16px;font-family:monospace;font-size:10px;color:#5B6B58"><span style="position:absolute;left:0">0</span><span data-kg="t1" style="position:absolute;transform:translateX(-50%)"></span><span data-kg="t2" style="position:absolute;transform:translateX(-50%)"></span></div></div>' +
@@ -1681,17 +1689,20 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
               function suggest(a){
                 var dn = a > LIMIT.max, verb = dn ? 'Kurangi' : 'Tambah', cur = {};
                 CALC.forEach(function(g, gi){ g.items.forEach(function(it, i){ if (sel[gi + '|' + i]) cur[gi] = i; }); });
-                function tot(c){ var t = 0; Object.keys(c).forEach(function(gi){ t += CALC[gi].items[c[gi]][1]; }); return t; }
+                var curW = {}; Object.keys(cur).forEach(function(gi){ curW[gi] = ew(gi + '|' + cur[gi], CALC[gi].items[cur[gi]]); });
+                function W(gi, i){ return (cur[gi] === i && curW[gi] != null) ? curW[gi] : CALC[gi].items[i][1]; }
+                function tot(c){ var t = 0; Object.keys(c).forEach(function(gi){ t += W(gi, c[gi]); }); return r1(t); }
                 function pr(gi){ var k = CALC[gi].k; return k === 'nasi' ? 99 : (dn ? PRIO.indexOf(k) : 10 - PRIO.indexOf(k)); }
                 function plan(c){
-                  var t = tot(c), d = t > LIMIT.max, need = d ? t - LIMIT.max : (t < LIMIT.min ? LIMIT.min - t : 0), picks = [];
+                  var t = tot(c), d = t > LIMIT.max, need = d ? cl1(t - LIMIT.max) : (t < LIMIT.min ? cl1(LIMIT.min - t) : 0), picks = [];
                   if (!need) return { verb: '', single: [], combo: [] };
-                  Object.keys(c).forEach(function(gi){ var it = CALC[gi].items[c[gi]], cap = d ? it[1] - it[2] : it[3] - it[1]; if (cap > 0) picks.push({ gi: +gi, it: it, cap: cap, p: pr(gi) }); });
+                  Object.keys(c).forEach(function(gi){ var it = CALC[gi].items[c[gi]], w = W(gi, c[gi]), cap = d ? Math.max(0, r1(w - it[2])) : Math.max(0, r1(it[3] - w)); if (cap > 0) picks.push({ gi: +gi, it: it, w: w, cap: cap, p: pr(gi) }); });
                   picks.sort(function(x, y){ return x.p - y.p || y.cap - x.cap; });
-                  function line(p, x){ return '<b>' + esc(p.it[0]) + '</b> (' + esc(CALC[p.gi].title) + ') jadi <b>' + (d ? p.it[1] - x : p.it[1] + x) + ' g</b>'; }
-                  var single = picks.filter(function(p){ return p.cap >= need && CALC[p.gi].k !== 'nasi'; }).slice(0, 3).map(function(p){ return line(p, need); });
+                  function adj(p, x){ if (d && p.w > p.it[3]) x = Math.max(x, r1(p.w - p.it[3])); else if (!d && p.w < p.it[2]) x = Math.max(x, r1(p.it[2] - p.w)); return Math.min(p.cap, x); }
+                  function line(p, x){ return '<b>' + esc(p.it[0]) + '</b> (' + esc(CALC[p.gi].title) + ') jadi <b>' + (d ? r1(p.w - x) : r1(p.w + x)) + ' g</b>'; }
+                  var single = picks.filter(function(p){ return p.cap >= need && CALC[p.gi].k !== 'nasi'; }).slice(0, 3).map(function(p){ return line(p, adj(p, need)); });
                   var left = need, parts = [];
-                  picks.forEach(function(p){ if (left <= 0) return; var x = Math.min(p.cap, left); left -= x; parts.push(line(p, x)); });
+                  picks.forEach(function(p){ if (left <= 0) return; var x = adj(p, Math.min(p.cap, left)); left = r1(left - x); parts.push(line(p, x)); });
                   if (left > 0) return null;
                   return { verb: d ? 'Kurangi' : 'Tambah', single: single, combo: parts };
                 }
@@ -1702,9 +1713,9 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 for (var n = 0; n < 4 && !res; n++) {
                   var feas = [], best = null;
                   Object.keys(c).forEach(function(gi){ CALC[gi].items.forEach(function(it, i){
-                    var w0 = CALC[gi].items[c[gi]][1]; if (i === c[gi] || (dn ? it[1] >= w0 : it[1] <= w0)) return;
+                    var w0 = W(gi, c[gi]); if (i === c[gi] || (dn ? it[1] >= w0 : it[1] <= w0)) return;
                     var c2 = {}; Object.keys(c).forEach(function(k){ c2[k] = c[k]; }); c2[gi] = i;
-                    var t2 = tot(c2), cand = { gi: gi, i: i, diff: Math.abs(it[1] - w0), p: pr(gi), plan: plan(c2), ok: t2 >= LIMIT.min && t2 <= LIMIT.max, rest: t2 > LIMIT.max ? t2 - LIMIT.max : (t2 < LIMIT.min ? LIMIT.min - t2 : 0) };
+                    var t2 = tot(c2), cand = { gi: gi, i: i, diff: Math.abs(it[1] - w0), p: pr(gi), plan: plan(c2), ok: t2 >= LIMIT.min && t2 <= LIMIT.max, rest: t2 > LIMIT.max ? r1(t2 - LIMIT.max) : (t2 < LIMIT.min ? r1(LIMIT.min - t2) : 0) };
                     if (cand.plan) feas.push(cand);
                     if (!best || (cand.diff > best.diff)) best = cand;
                   }); });
@@ -1732,24 +1743,29 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 if (left <= 0 && parts.length) return { title: title, lines: [verb + ' berat ' + parts.join(', ') + ', supaya total sampai ' + goal + ' g. Tiap item tetap di antara berat minimum dan maksimumnya.'] };
                 return { title: title, lines: [over ? 'Kombinasi item ini tidak bisa masuk batas ' + LIMIT.min + '-' + LIMIT.max + ' g, bahkan saat semua item di berat minimum (total ' + sumLim + ' g). Pilih menu yang lebih ringan.' : 'Kombinasi item ini tidak bisa mencapai batas ' + LIMIT.min + '-' + LIMIT.max + ' g, bahkan saat semua item di berat maksimum (total ' + sumLim + ' g). Pilih menu yang lebih berat atau tambah item.'] };
               }
-              function calc(){
-                var n = 0, a = 0, cnt = CALC.map(function(){ return 0; }), dh = '';
-                CALC.forEach(function(g, gi){ var sub = 0, r = ''; g.items.forEach(function(it, i){ if (sel[gi + '|' + i]) { n++; a += it[1]; sub += it[1]; cnt[gi]++; r += '<div style="display:flex;align-items:center;gap:6px;padding:0 4px 0 12px;min-height:48px;border-bottom:1px solid #EFE8CF"><span style="flex:1;min-width:0;font-size:14px;font-weight:600">' + esc(it[0]) + '</span><span class="font-mono" style="font-size:14px;font-weight:700">' + it[1] + ' g</span><button type="button" class="kg-x" data-del="' + gi + '|' + i + '" aria-label="Hapus ' + esc(it[0]) + '">&#x2715;</button></div>'; } }); if (r) dh += '<div style="display:flex;justify-content:space-between;padding:6px 12px;background:#F8F4E6;font-size:12px;font-weight:800;color:#3D5A38"><span>' + esc(g.title) + '</span><span class="font-mono">' + sub + ' g</span></div>' + r; });
+              function stInfo(v, it){ var k = stOf(v, it); return k === 'ok' ? { t: 'Masuk batas', bg: '#E4F0DF', fg: '#24421F' } : (k === 'lo' ? { t: 'Kurang dari min ' + it[2] + ' g', bg: '#FBF0D4', fg: '#6A4B0E' } : { t: 'Lebih dari maks ' + it[3] + ' g', bg: '#FBE3D9', fg: '#7A2E14' }); }
+              function fillSt(){ Object.keys(sel).forEach(function(key){ var p = key.split('|'), it = CALC[p[0]].items[p[1]], v = pw(key), info = v == null ? { t: 'Belum diisi, pakai rata-rata', bg: 'transparent', fg: '#6B7A68' } : stInfo(v, it); document.querySelectorAll('[data-st="' + key + '"]').forEach(function(e){ e.textContent = info.t; e.style.background = info.bg; e.style.color = info.fg; e.style.padding = v == null ? '0' : '3px 9px'; }); document.querySelectorAll('[data-w="' + key + '"]').forEach(function(e){ e.style.borderColor = v == null ? '#D9CFA8' : (stOf(v, it) === 'ok' ? '#3D5A38' : '#C46A3C'); }); }); }
+              function calc(keep){
+                var n = 0, a = 0, cnt = CALC.map(function(){ return 0; }), dh = '', issues = [];
+                CALC.forEach(function(g, gi){ var r = ''; g.items.forEach(function(it, i){ var key = gi + '|' + i; if (sel[key]) { n++; var v = pw(key); a += v == null ? it[1] : v; cnt[gi]++; if (v != null && stOf(v, it) !== 'ok') { var inf = stInfo(v, it); issues.push('<b>' + esc(it[0]) + '</b> ' + v + ' g: ' + inf.t.charAt(0).toLowerCase() + inf.t.slice(1) + '.'); } if (!keep) r += '<div class="kg-it" style="padding:8px 4px 8px 12px;border-bottom:1px solid #EFE8CF"><div style="display:flex;align-items:center;gap:6px"><span style="flex:1;min-width:0;font-size:14px;font-weight:700">' + esc(it[0]) + '</span><button type="button" class="kg-x" data-del="' + key + '" aria-label="Hapus ' + esc(it[0]) + '">&#x2715;</button></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:-2px;padding-right:8px"><input class="kg-w font-mono" type="text" inputmode="decimal" autocomplete="off" data-w="' + key + '" value="' + esc(wt[key] == null ? '' : wt[key]) + '" placeholder="' + it[1] + '" aria-label="Berat timbangan ' + esc(it[0]) + ' dalam gram"><span class="font-mono" style="font-size:14px;font-weight:700">g</span><span data-st="' + key + '" style="font-size:12px;font-weight:800;border-radius:999px;line-height:1.3"></span></div><div style="font-size:12px;color:#5B6B58;margin-top:4px">Batas ' + it[2] + ' - ' + it[3] + ' g, rata-rata ' + it[1] + ' g</div></div>'; } }); if (!keep && r) dh += '<div style="padding:6px 12px;background:#F8F4E6;font-size:12px;font-weight:800;color:#3D5A38">' + esc(g.title) + '</div>' + r; });
+                a = r1(a);
                 cnt.forEach(function(c, gi){ var kn = document.getElementById('kgn' + gi); kn.textContent = c ? 'Terpilih' : 'Wajib pilih 1'; kn.style.color = c ? '#3D5A38' : '#9A5B12'; });
                 var miss = CALC.filter(function(g, gi){ return !cnt[gi]; }).map(function(g){ return g.title; }), msg, short, bg = '#F3EEDC', fg = '#3B4A38', fill = '#C9A24B', lim = LIMIT.min + '-' + LIMIT.max + ' g';
                 if (!n) { msg = 'Pilih 1 item di tiap kelompok untuk mulai menghitung. Targetnya total bersih ' + lim + '.'; short = 'Pilih 1 per kelompok. Target ' + lim; }
-                else if (miss.length) { msg = 'BELUM LENGKAP. Pilih 1 item di: ' + miss.join(', ') + '.'; short = 'Lengkapi ' + miss.length + ' kelompok'; bg = '#FBF0D4'; fg = '#6A4B0E'; fill = '#C9A24B'; } else if (a < LIMIT.min) { msg = 'KURANG. Masih ' + (LIMIT.min - a) + ' g lagi sampai batas bawah ' + LIMIT.min + ' g.'; short = 'KURANG ' + (LIMIT.min - a) + ' g'; bg = '#FBF0D4'; fg = '#6A4B0E'; }
-                else if (a > LIMIT.max) { msg = 'LEWAT. Kelebihan ' + (a - LIMIT.max) + ' g dari batas atas ' + LIMIT.max + ' g.'; short = 'LEWAT ' + (a - LIMIT.max) + ' g'; bg = '#FBE3D9'; fg = '#7A2E14'; fill = '#C46A3C'; }
-                else { msg = 'MASUK batas ' + lim + '. Masih ada ruang ' + (LIMIT.max - a) + ' g sampai batas atas.'; short = 'MASUK. Ruang ' + (LIMIT.max - a) + ' g'; bg = '#E4F0DF'; fg = '#24421F'; fill = '#3D5A38'; }
-                var tipsHtml = '<span style="color:#6B7A68">Saran muncul di sini bila total di luar batas ' + lim + '.</span>';
-                if (n && !miss.length && (a > LIMIT.max || a < LIMIT.min)) { var sg = suggest(a); tipsHtml = '<div style="font-weight:700;margin-bottom:4px">' + sg.title + '</div><ul style="display:grid;gap:4px;list-style:disc;padding-left:16px">' + sg.lines.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
+                else if (miss.length) { msg = 'BELUM LENGKAP. Pilih 1 item di: ' + miss.join(', ') + '.'; short = 'Lengkapi ' + miss.length + ' kelompok'; bg = '#FBF0D4'; fg = '#6A4B0E'; fill = '#C9A24B'; } else if (a < LIMIT.min) { msg = 'KURANG. Masih ' + r1(LIMIT.min - a) + ' g lagi sampai batas bawah ' + LIMIT.min + ' g.'; short = 'KURANG ' + r1(LIMIT.min - a) + ' g'; bg = '#FBF0D4'; fg = '#6A4B0E'; }
+                else if (a > LIMIT.max) { msg = 'LEWAT. Kelebihan ' + r1(a - LIMIT.max) + ' g dari batas atas ' + LIMIT.max + ' g.'; short = 'LEWAT ' + r1(a - LIMIT.max) + ' g'; bg = '#FBE3D9'; fg = '#7A2E14'; fill = '#C46A3C'; }
+                else { msg = 'MASUK batas ' + lim + '. Masih ada ruang ' + r1(LIMIT.max - a) + ' g sampai batas atas.'; short = 'MASUK. Ruang ' + r1(LIMIT.max - a) + ' g'; bg = '#E4F0DF'; fg = '#24421F'; fill = '#3D5A38'; if (issues.length) { msg += ' Tetapi ' + issues.length + ' item di luar batas beratnya sendiri.'; short = 'MASUK, ' + issues.length + ' item di luar batas'; bg = '#FBF0D4'; fg = '#6A4B0E'; } }
+                var tipsHtml = '<span style="color:#6B7A68">Saran muncul di sini bila total di luar batas ' + lim + ' atau ada berat item di luar batasnya.</span>';
+                var ih = issues.length ? '<div style="font-weight:700;margin-bottom:4px">Item di luar batas berat:</div><ul style="display:grid;gap:4px;list-style:disc;padding-left:16px;margin-bottom:8px">' + issues.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>' : '';
+                if (n && !miss.length && (a > LIMIT.max || a < LIMIT.min)) { var sg = suggest(a); tipsHtml = ih + '<div style="font-weight:700;margin-bottom:4px">' + sg.title + '</div><ul style="display:grid;gap:4px;list-style:disc;padding-left:16px">' + sg.lines.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>'; } else if (ih) tipsHtml = ih;
                 var pc = function(v){ return Math.min(100, v / SCALE * 100) + '%'; };
                 each('avg', function(e){ e.textContent = a + ' g'; });
                 each('count', function(e){ e.textContent = n; });
                 each('short', function(e){ e.textContent = short; e.style.color = fg; });
                 each('flag', function(e){ e.textContent = msg; e.style.background = bg; e.style.color = fg; });
                 each('tips', function(e){ e.innerHTML = tipsHtml; });
-                each('detail', function(e){ e.innerHTML = dh || '<p style="padding:12px;font-size:13px;color:#6B7A68">Belum ada item dipilih.</p>'; });
+                if (!keep) each('detail', function(e){ e.innerHTML = dh || '<p style="padding:12px;font-size:13px;color:#6B7A68">Belum ada item dipilih.</p>'; });
+                fillSt();
                 each('zone', function(e){ e.style.left = pc(LIMIT.min); e.style.width = (LIMIT.max - LIMIT.min) / SCALE * 100 + '%'; });
                 each('fill', function(e){ e.style.width = pc(a); e.style.background = fill; });
                 each('t1', function(e){ e.textContent = LIMIT.min; e.style.left = pc(LIMIT.min); });
@@ -1757,12 +1773,14 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 dock.style.borderTopColor = n && (a > LIMIT.max || a < LIMIT.min) ? (a > LIMIT.max ? '#C46A3C' : '#C9A24B') : '#3D5A38';
               }
               function sync(){ box.querySelectorAll('input[type=checkbox]').forEach(function(c){ c.checked = !!sel[c.getAttribute('data-g') + '|' + c.getAttribute('data-i')]; }); }
-              box.addEventListener('change', function(e){ var t = e.target; if (t.type !== 'checkbox') return; var gi = t.getAttribute('data-g'), key = gi + '|' + t.getAttribute('data-i'); if (t.checked) { Object.keys(sel).forEach(function(k){ if (k.split('|')[0] === gi) delete sel[k]; }); sel[key] = true; } else { delete sel[key]; } sync(); calc(); });
+              box.addEventListener('change', function(e){ var t = e.target; if (t.type !== 'checkbox') return; var gi = t.getAttribute('data-g'), key = gi + '|' + t.getAttribute('data-i'); if (t.checked) { Object.keys(sel).forEach(function(k){ if (k.split('|')[0] === gi) { delete sel[k]; delete wt[k]; } }); sel[key] = true; } else { delete sel[key]; delete wt[key]; } sync(); calc(); });
               box.addEventListener('input', function(e){ var t = e.target; if (!t.hasAttribute('data-q')) return; var gi = +t.getAttribute('data-q'); document.getElementById('kgl' + gi).innerHTML = rows(gi, t.value.trim().toLowerCase()); });
               document.getElementById('kalkulator-gramasi').addEventListener('click', function(e){
-                var x = e.target.closest('[data-del]'); if (x) { delete sel[x.getAttribute('data-del')]; sync(); calc(); return; }
-                if (e.target.closest('[data-kg="reset"]')) { sel = {}; sync(); calc(); }
+                var x = e.target.closest('[data-del]'); if (x) { delete sel[x.getAttribute('data-del')]; delete wt[x.getAttribute('data-del')]; sync(); calc(); return; }
+                if (e.target.closest('[data-kg="reset"]')) { sel = {}; wt = {}; sync(); calc(); }
               });
+              document.getElementById('kalkulator-gramasi').addEventListener('input', function(e){ var t = e.target; if (!t.hasAttribute || !t.hasAttribute('data-w')) return; var k = t.getAttribute('data-w'), v = t.value.replace(/[^0-9.,]/g, ''); if (v !== t.value) t.value = v; wt[k] = v; document.querySelectorAll('[data-w="' + k + '"]').forEach(function(x){ if (x !== t) x.value = v; }); calc(true); });
+              document.getElementById('kalkulator-gramasi').addEventListener('keydown', function(e){ if (e.key === 'Enter' && e.target.hasAttribute && e.target.hasAttribute('data-w')) e.target.blur(); });
               var hs = false; function openS(){ sheet.classList.add('kg-open'); if (!hs) { history.pushState({ kg: 1 }, ''); hs = true; } } function closeS(){ if (!sheet.classList.contains('kg-open')) return; sheet.classList.remove('kg-open'); if (hs) { hs = false; history.back(); } } window.addEventListener('popstate', function(){ if (hs) { hs = false; sheet.classList.remove('kg-open'); } }); document.getElementById('kgOpen').addEventListener('click', openS);
               document.getElementById('kgClose').addEventListener('click', closeS);
               sheet.addEventListener('click', function(e){ if (e.target === sheet) closeS(); });
