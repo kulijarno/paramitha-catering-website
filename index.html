@@ -1696,15 +1696,16 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
               }
               var PRIO = ['buah', 'kerupuk', 'pend', 'sayur', 'lauk'];
               function suggest(a){
-                var E = a - LIMIT.max, picks = [];
-                CALC.forEach(function(g, gi){ if (g.k === 'nasi') return; g.items.forEach(function(it, i){ if (sel[gi + '|' + i]) picks.push({ it: it, p: PRIO.indexOf(g.k) }); }); });
-                picks.sort(function(x, y){ return x.p - y.p || y.it[1] - x.it[1]; });
-                var one = picks.filter(function(p){ return p.it[1] >= E; }).slice(0, 3);
-                if (one.length) return ['Kurangi berat ' + one.map(function(p){ return '<b>' + esc(p.it[0]) + '</b> sebesar <b>' + E + ' g</b>'; }).join(', atau kurangi berat ') + ', supaya total jatuh ke batas atas ' + LIMIT.max + ' g.'];
-                var t = 0, names = [];
-                for (var k = 0; k < picks.length && t < E; k++) { t += picks[k].it[1]; names.push('<b>' + esc(picks[k].it[0]) + '</b>'); }
-                if (t >= E && names.length > 1) return ['Kurangi berat ' + names.slice(0, -1).join(', ') + ' dan ' + names[names.length - 1] + ' total <b>' + E + ' g</b>, supaya total jatuh ke batas atas ' + LIMIT.max + ' g.'];
-                return [];
+                var over = a > LIMIT.max, need = over ? a - LIMIT.max : LIMIT.min - a, picks = [], sumLim = 0;
+                CALC.forEach(function(g, gi){ g.items.forEach(function(it, i){ if (sel[gi + '|' + i]) { var nasi = g.k === 'nasi', p = nasi ? 99 : (over ? PRIO.indexOf(g.k) : 10 - PRIO.indexOf(g.k)); var cap = over ? it[1] - it[2] : it[3] - it[1]; sumLim += over ? it[2] : it[3]; picks.push({ it: it, p: p, cap: cap }); } }); });
+                var use = picks.filter(function(p){ return p.cap > 0; }).sort(function(x, y){ return x.p - y.p || y.cap - x.cap; });
+                var verb = over ? 'Kurangi' : 'Tambah', lim = over ? 'minimum' : 'maksimum', goal = over ? 'batas atas ' + LIMIT.max : 'batas bawah ' + LIMIT.min, title = over ? 'Saran untuk mengurangi kelebihan:' : 'Saran untuk menambah berat:';
+                var one = use.filter(function(p){ return p.cap >= need; }).slice(0, 3);
+                if (one.length) return { title: title, lines: [verb + ' berat ' + one.map(function(p){ return '<b>' + esc(p.it[0]) + '</b> sebesar <b>' + need + ' g</b> (' + lim + ' ' + esc(p.it[0]) + ': ' + (over ? p.it[2] : p.it[3]) + ' g)'; }).join(', atau ' + verb.toLowerCase() + ' berat ') + ', supaya total sampai ' + goal + ' g.'] };
+                var left = need, parts = [];
+                use.forEach(function(p){ if (left <= 0) return; var x = Math.min(p.cap, left); left -= x; parts.push('<b>' + esc(p.it[0]) + '</b> sebesar <b>' + x + ' g</b> (jadi ' + (over ? p.it[1] - x : p.it[1] + x) + ' g)'); });
+                if (left <= 0 && parts.length) return { title: title, lines: [verb + ' berat ' + parts.join(', ') + ', supaya total sampai ' + goal + ' g. Tiap item tetap di antara berat minimum dan maksimumnya.'] };
+                return { title: title, lines: [over ? 'Kombinasi item ini tidak bisa masuk batas ' + LIMIT.min + '-' + LIMIT.max + ' g, bahkan saat semua item di berat minimum (total ' + sumLim + ' g). Pilih menu yang lebih ringan.' : 'Kombinasi item ini tidak bisa mencapai batas ' + LIMIT.min + '-' + LIMIT.max + ' g, bahkan saat semua item di berat maksimum (total ' + sumLim + ' g). Pilih menu yang lebih berat atau tambah item.'] };
               }
               function calc(){
                 var n = 0, a = 0, lo = 0, hi = 0, cnt = CALC.map(function(){ return 0; }), pk = '';
@@ -1724,7 +1725,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 var fl = document.getElementById('kgFill'); fl.style.width = pc(a); fl.style.background = fill;
                 var t1 = document.getElementById('kgT1'), t2 = document.getElementById('kgT2'); t1.textContent = LIMIT.min; t1.style.left = pc(LIMIT.min); t2.textContent = LIMIT.max; t2.style.left = pc(LIMIT.max);
                 var tp = document.getElementById('kgTips');
-                if (n && a > LIMIT.max) { var sg = suggest(a); tp.innerHTML = '<div style="font-weight:700;margin-bottom:4px">Saran untuk mengurangi kelebihan:</div>' + (sg.length ? '<ul style="display:grid;gap:4px;list-style:disc;padding-left:16px">' + sg.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>' : '<p>Kurangi berat beberapa item sekaligus, selain nasi.</p>'); tp.style.display = 'block'; } else tp.style.display = 'none';
+                if (n && (a > LIMIT.max || a < LIMIT.min)) { var sg = suggest(a); tp.innerHTML = '<div style="font-weight:700;margin-bottom:4px">' + sg.title + '</div><ul style="display:grid;gap:4px;list-style:disc;padding-left:16px">' + sg.lines.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>'; tp.style.display = 'block'; } else tp.style.display = 'none';
                 f.textContent = msg; f.style.background = bg; f.style.color = fg; f.style.fontWeight = '700';
               }
               box.addEventListener('change', function(e){ var t = e.target; if (t.type !== 'checkbox') return; sel[t.getAttribute('data-g') + '|' + t.getAttribute('data-i')] = t.checked; calc(); });
