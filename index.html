@@ -1501,7 +1501,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
               @media (min-width:821px){#kgSum{position:sticky;top:88px}}
               @media (max-width:820px){
                 #kgSum{display:none}
-                #kalkulator-gramasi{padding-bottom:204px}html.kg-live #chefMascot{bottom:196px!important}
+                #kalkulator-gramasi{padding-bottom:32px}html.kg-live #chefMascot{bottom:196px!important}
                 #kgDock.kg-on{display:flex}
                 #kgSheet.kg-open{display:block}
               }
@@ -1769,7 +1769,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
               document.getElementById('kgClose').addEventListener('click', closeS);
               sheet.addEventListener('click', function(e){ if (e.target === sheet) closeS(); });
               document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeS(); });
-              if ('IntersectionObserver' in window) new IntersectionObserver(function(en){ var on = en[0].isIntersecting; dock.classList.toggle('kg-on', on); document.documentElement.classList.toggle('kg-live', on); if (!on) closeS(); }, { threshold: 0 }).observe(document.getElementById('kalkulator-gramasi'));
+              if ('IntersectionObserver' in window) new IntersectionObserver(function(en){ var on = en[0].isIntersecting; dock.classList.toggle('kg-on', on); document.documentElement.classList.toggle('kg-live', on); if (!on) closeS(); }, { threshold: 0 }).observe(document.getElementById('kgGroups'));
               else dock.classList.add('kg-on');
               build(); calc();
             })();
