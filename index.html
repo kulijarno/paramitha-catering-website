@@ -1523,6 +1523,201 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
 
                 <!-- ==================== SECTION: DOKUMENTASI PELAYANAN & KLIEN (#dokumentasi) ==================== -->
         <div class="jv-div" aria-hidden="true"><span class="jv-pr"></span><svg class="jv-med" width="46" height="46" viewBox="0 0 64 64" fill="none" stroke="#3D5A38" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#jv-jog"/></svg><span class="jv-pr"></span></div>
+        <section id="kalkulator-gramasi" class="py-8 sm:py-10 bg-pureWhite dark:bg-darkBg border-b border-mintBorder dark:border-darkBorder" aria-labelledby="kgTitle">
+            <style>
+              #kgSum{position:sticky;top:84px;z-index:5}
+              .kg-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #EFE8CF;cursor:pointer}
+              .kg-row:hover{background:#F8F4E6}
+            </style>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+                <div class="reveal-up">
+                    <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-emeraldBrand dark:text-emeraldVivid">KALKULATOR GRAMASI</div>
+                    <h2 id="kgTitle" class="font-heading font-extrabold text-2xl sm:text-3xl text-inkPrimary dark:text-darkText mt-1">Hitung Berat Nasi Box Pilihan Anda</h2>
+                    <p class="text-xs sm:text-sm text-inkMuted dark:text-darkMuted mt-1">Pilih item di tiap kelompok, lalu lihat total berat bersih (tanpa piring) dari nilai rata-rata, lengkap dengan rentang minimum-maksimum. Hasilnya perkiraan, bukan jaminan berat setiap pesanan.</p>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+                    <div id="kgGroups" style="flex:2 1 440px;min-width:0;display:grid;gap:14px"></div>
+                    <div id="kgSum" class="emerald-card rounded-2xl p-4" style="flex:1 1 300px;min-width:0;background:#fff">
+                        <div class="flex items-baseline justify-between"><span class="font-mono text-[10px] font-bold text-inkMuted dark:text-darkMuted">ITEM DIPILIH</span><span id="kgCount" class="font-mono text-xs font-bold text-inkPrimary dark:text-darkText">0</span></div>
+                        <div class="font-mono text-[10px] font-bold text-emeraldBrand dark:text-emeraldVivid mt-2">TOTAL BERAT BERSIH (RATA-RATA)</div>
+                        <div id="kgAvg" class="font-mono font-extrabold text-3xl text-emeraldBrand dark:text-emeraldVivid">0 g</div>
+                        <div class="font-mono text-xs text-inkMuted dark:text-darkMuted mt-1">Rentang min-maks: <span id="kgRange" class="font-bold text-inkPrimary">0 - 0 g</span></div>
+                        <div style="margin-top:12px" aria-hidden="true">
+                            <div style="position:relative;height:14px;border-radius:999px;background:#EFE8CF;overflow:hidden">
+                                <div id="kgZone" style="position:absolute;top:0;bottom:0;background:#BFD9B5"></div>
+                                <div id="kgFill" style="position:absolute;left:0;top:4px;bottom:4px;border-radius:999px;background:#C9A24B;width:0;transition:width .25s"></div>
+                            </div>
+                            <div style="position:relative;height:16px;font-family:monospace;font-size:10px;color:#5B6B58"><span style="position:absolute;left:0">0</span><span id="kgT1" style="position:absolute;transform:translateX(-50%)"></span><span id="kgT2" style="position:absolute;transform:translateX(-50%)"></span></div>
+                        </div>
+                        <div id="kgFlag" role="status" aria-live="polite" class="text-xs leading-relaxed mt-3 rounded-lg px-3 py-2" style="background:#F3EEDC;color:#3B4A38">Pilih item untuk mulai menghitung.</div>
+                        <details class="mt-3"><summary class="text-xs font-heading font-bold text-inkPrimary cursor-pointer">Lihat item terpilih</summary><ul id="kgPicked" class="mt-2 text-xs text-inkMuted" style="display:grid;gap:3px"></ul></details>
+                        <button type="button" id="kgReset" class="mt-3 text-xs font-heading font-bold text-emeraldBrand underline">Kosongkan pilihan</button>
+                    </div>
+                </div>
+            </div>
+            <script>
+            (function(){
+              /* Data: [nama, rata-rata, min, maks] dalam gram. Tambah item cukup satu baris di kelompoknya. */
+              var LIMIT = { min: 375, max: 459 }, SCALE = 600;
+              var CALC = [
+                { k: 'nasi', title: 'Nasi', items: [
+                  ['Nasi putih', 208, 198, 218]
+                ] },
+                { k: 'lauk', title: 'Lauk utama', items: [
+                  ['Ayam asam manis', 40, 38, 42],
+                  ['Ayam bestik', 35, 33, 37],
+                  ['Ayam bumbu kecap', 65, 62, 68],
+                  ['Ayam bumbu pedas', 65, 62, 68],
+                  ['Ayam bumbu rujak', 70, 67, 74],
+                  ['Ayam crispy', 35, 33, 37],
+                  ['Ayam garang asem', 88, 84, 92],
+                  ['Ayam goreng', 53, 50, 56],
+                  ['Ayam goreng lengkuas', 55, 52, 58],
+                  ['Ayam kecap', 60, 57, 63],
+                  ['Ayam opor', 35, 33, 37],
+                  ['Ayam rica', 67, 64, 70],
+                  ['Ayam saus padang', 70, 67, 74],
+                  ['Ayam spice wing', 75, 71, 79],
+                  ['Ayam suwir bumbu pedas manis', 32, 30, 34],
+                  ['Ayam tongseng', 55, 52, 58],
+                  ['Cumi asin cabe ijo', 20, 19, 21],
+                  ['Cumi cabai hijau', 30, 29, 32],
+                  ['Gelantin ayam', 46, 44, 48],
+                  ['Ikan Bandeng', 55, 52, 58],
+                  ['Ikan kembung goreng', 50, 48, 53],
+                  ['Ikan lele goreng', 62, 59, 65],
+                  ['Ikan patin goreng', 40, 38, 42],
+                  ['Ikan pindang goreng', 66, 63, 69],
+                  ['Ikan tongkol goreng', 33, 31, 35],
+                  ['Ikan tongkol sambel kemangi', 45, 43, 47],
+                  ['Ikan salem goreng tepung', 47, 45, 49],
+                  ['Telur ayam bacem', 53, 50, 56],
+                  ['Telur ayam balado', 50, 48, 53],
+                  ['Telur ceplok', 52, 49, 55],
+                  ['Telur ceplok bumbu balado', 55, 52, 58],
+                  ['Telur dadar', 40, 38, 42],
+                  ['Telur puyuh', 25, 24, 26],
+                  ['Terik telur', 50, 48, 53]
+                ] },
+                { k: 'sayur', title: 'Sayur', items: [
+                  ['Acar bumbu kuning', 43, 41, 45],
+                  ['Acar segar', 29, 28, 30],
+                  ['Asam buncis', 75, 71, 79],
+                  ['Capcay', 35, 33, 37],
+                  ['Cha / tumis kangkung', 50, 48, 53],
+                  ['Cumi asin cabe hijau', 30, 29, 32],
+                  ['Gudeg', 48, 46, 50],
+                  ['Gulai nangka', 105, 100, 110],
+                  ['Gulai daun singkong', 59, 56, 62],
+                  ['Kentang balado', 38, 36, 40],
+                  ['Klengkam kentang', 15, 14, 16],
+                  ['Kreni sambal goreng', 35, 33, 37],
+                  ['Kare ayam', 95, 90, 100],
+                  ['Mie goreng jawa', 35, 33, 37],
+                  ['Mie telur', 45, 43, 47],
+                  ['Orek tempe', 32, 30, 34],
+                  ['Plecing kangkung', 40, 38, 42],
+                  ['Paklay', 44, 42, 46],
+                  ['Salad sayur', 32, 30, 34],
+                  ['Sambal goreng labu siam', 69, 66, 72],
+                  ['Sayur nangka', 115, 109, 121],
+                  ['Sayur sop', 120, 114, 126],
+                  ['Sayur asem', 124, 118, 130],
+                  ['Sayur bayam', 110, 105, 116],
+                  ['Sayur lodeh', 125, 119, 131],
+                  ['Sop oyong', 130, 124, 137],
+                  ['Soto ayam', 120, 114, 126],
+                  ['Tumis buncis', 45, 43, 47],
+                  ['Tumis buncis dan tempe', 60, 57, 63],
+                  ['Tumis buncis dan bakso', 45, 43, 47],
+                  ['Tumis sawi putih', 64, 61, 67],
+                  ['Tumis buncis dan telur puyuh', 40, 38, 42],
+                  ['Tumis daun pepaya', 50, 48, 53],
+                  ['Tumis kacang panjang', 33, 31, 35],
+                  ['Tumis kacang panjang dan tempe', 60, 57, 63],
+                  ['Tumis kacang panjang dan telur puyuh', 40, 38, 42],
+                  ['Tumis kacang panjang dan wortel', 50, 48, 53],
+                  ['Tumis mie kuning', 33, 31, 35],
+                  ['Tumis mie soon', 38, 36, 40],
+                  ['Tumis kol', 30, 29, 32],
+                  ['Tumis labu siam', 50, 48, 53],
+                  ['Tumis tahu', 35, 33, 37],
+                  ['Tumis tauge dan tahu', 43, 41, 45],
+                  ['Terong balado', 38, 36, 40],
+                  ['Tumis bihun', 28, 27, 29],
+                  ['Lalapan', 59, 56, 62]
+                ] },
+                { k: 'pend', title: 'Lauk pendamping', items: [
+                  ['Kering tempe', 36, 34, 38],
+                  ['Tempe bacem', 50, 48, 53],
+                  ['Tempe goreng', 35, 33, 37],
+                  ['Tempe mendoan', 43, 41, 45],
+                  ['Tempe orek', 25, 24, 26],
+                  ['Tempe goreng tepung', 43, 41, 45],
+                  ['Tahu perkedel', 33, 31, 35],
+                  ['Tahu bacem', 53, 50, 56],
+                  ['Tahu bakso', 49, 47, 51],
+                  ['Tahu crispy', 34, 32, 36],
+                  ['Tahu goreng', 34, 32, 36],
+                  ['Tahu kukus', 50, 48, 53],
+                  ['Tahu rolade', 33, 31, 35],
+                  ['Bakwan sayur', 44, 42, 46]
+                ] },
+                { k: 'kerupuk', title: 'Kerupuk', items: [
+                  ['Kerupuk', 10, 10, 10]
+                ] },
+                { k: 'buah', title: 'Buah', items: [
+                  ['Semangka', 86, 82, 90],
+                  ['Salak', 70, 67, 74],
+                  ['Pisang', 62, 59, 65],
+                  ['Pepaya', 69, 66, 72],
+                  ['Nanas', 57, 54, 60],
+                  ['Melon', 79, 75, 83],
+                  ['Kelengkeng', 38, 36, 40],
+                  ['Jeruk', 77, 73, 81],
+                  ['Anggur', 48, 46, 50]
+                ] }
+              ];
+              var sel = {}, box = document.getElementById('kgGroups');
+              function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+              function rows(gi, q){
+                var g = CALC[gi], h = '';
+                g.items.forEach(function(it, i){ if (q && it[0].toLowerCase().indexOf(q) < 0) return; var id = 'kg' + gi + '_' + i; h += '<label class="kg-row" for="' + id + '"><input type="checkbox" id="' + id + '" data-g="' + gi + '" data-i="' + i + '" ' + (sel[gi + '|' + i] ? 'checked' : '') + ' class="w-5 h-5 shrink-0" style="accent-color:#3D5A38"><span class="flex-1 min-w-0 font-heading font-bold text-sm text-inkPrimary">' + esc(it[0]) + '</span><span class="font-mono font-extrabold text-sm text-emeraldBrand">' + it[1] + ' g</span></label>'; });
+                return h || '<p class="px-4 py-3 text-sm text-inkMuted">Tidak ditemukan.</p>';
+              }
+              function build(){
+                box.innerHTML = CALC.map(function(g, gi){
+                  var search = g.items.length > 6 ? '<input type="search" data-q="' + gi + '" autocomplete="off" placeholder="Cari ' + esc(g.title.toLowerCase()) + '" aria-label="Cari di ' + esc(g.title) + '" class="w-full rounded-lg px-3 py-2 text-sm" style="border:1.5px solid #D9CFA8;background:#fff;color:#1F2A1C">' : '';
+                  return '<div class="emerald-card rounded-2xl overflow-hidden"><div class="flex items-center justify-between px-4 pt-3 pb-2"><h3 class="font-heading font-extrabold text-base text-inkPrimary">' + esc(g.title) + '</h3><span id="kgn' + gi + '" class="font-mono text-[11px] font-bold text-inkMuted"></span></div>' + (search ? '<div class="px-4 pb-2">' + search + '</div>' : '') + '<div id="kgl' + gi + '" style="max-height:' + (g.items.length > 6 ? '220px' : 'none') + ';overflow-y:auto;border-top:1px solid #EFE8CF">' + rows(gi, '') + '</div></div>';
+                }).join('');
+              }
+              function calc(){
+                var n = 0, a = 0, lo = 0, hi = 0, cnt = CALC.map(function(){ return 0; }), pk = '';
+                CALC.forEach(function(g, gi){ g.items.forEach(function(it, i){ if (sel[gi + '|' + i]) { n++; a += it[1]; lo += it[2]; hi += it[3]; cnt[gi]++; pk += '<li style="display:flex;justify-content:space-between;gap:8px"><span>' + esc(it[0]) + '</span><span class="font-mono">' + it[1] + ' g</span></li>'; } }); });
+                cnt.forEach(function(c, gi){ document.getElementById('kgn' + gi).textContent = c ? c + ' dipilih' : ''; });
+                document.getElementById('kgCount').textContent = n;
+                document.getElementById('kgAvg').textContent = a + ' g';
+                document.getElementById('kgRange').textContent = lo + ' - ' + hi + ' g';
+                document.getElementById('kgPicked').innerHTML = pk || '<li>Belum ada item.</li>';
+                var f = document.getElementById('kgFlag'), msg, bg = '#F3EEDC', fg = '#3B4A38', fill = '#C9A24B', lim = LIMIT.min + '-' + LIMIT.max + ' g';
+                if (!n) msg = 'Pilih item untuk mulai menghitung. Targetnya total bersih ' + lim + '.';
+                else if (a < LIMIT.min) { msg = 'KURANG. Masih ' + (LIMIT.min - a) + ' g lagi sampai batas bawah ' + LIMIT.min + ' g.'; bg = '#FBF0D4'; fg = '#6A4B0E'; }
+                else if (a > LIMIT.max) { msg = 'LEWAT. Kelebihan ' + (a - LIMIT.max) + ' g dari batas atas ' + LIMIT.max + ' g.'; bg = '#FBE3D9'; fg = '#7A2E14'; fill = '#C46A3C'; }
+                else { msg = 'MASUK batas ' + lim + '. Masih ada ruang ' + (LIMIT.max - a) + ' g sampai batas atas.'; bg = '#E4F0DF'; fg = '#24421F'; fill = '#3D5A38'; if (lo < LIMIT.min || hi > LIMIT.max) msg += ' Sebagian rentang min-maks keluar dari batas.'; }
+                var pc = function(v){ return Math.min(100, v / SCALE * 100) + '%'; };
+                var z = document.getElementById('kgZone'); z.style.left = pc(LIMIT.min); z.style.width = (LIMIT.max - LIMIT.min) / SCALE * 100 + '%';
+                var fl = document.getElementById('kgFill'); fl.style.width = pc(a); fl.style.background = fill;
+                var t1 = document.getElementById('kgT1'), t2 = document.getElementById('kgT2'); t1.textContent = LIMIT.min; t1.style.left = pc(LIMIT.min); t2.textContent = LIMIT.max; t2.style.left = pc(LIMIT.max);
+                f.textContent = msg; f.style.background = bg; f.style.color = fg; f.style.fontWeight = '700';
+              }
+              box.addEventListener('change', function(e){ var t = e.target; if (t.type !== 'checkbox') return; sel[t.getAttribute('data-g') + '|' + t.getAttribute('data-i')] = t.checked; calc(); });
+              box.addEventListener('input', function(e){ var t = e.target; if (!t.hasAttribute('data-q')) return; var gi = +t.getAttribute('data-q'); document.getElementById('kgl' + gi).innerHTML = rows(gi, t.value.trim().toLowerCase()); });
+              document.getElementById('kgReset').addEventListener('click', function(){ sel = {}; build(); calc(); });
+              build(); calc();
+            })();
+            </script>
+        </section>
+
         <section id="dokumentasi" class="py-8 sm:py-10 bg-pureWhite dark:bg-darkBg" aria-labelledby="dokTitle">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal-up">
