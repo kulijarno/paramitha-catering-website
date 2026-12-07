@@ -599,8 +599,8 @@
         .dok-tile::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; z-index: 2; background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent); transform: translateX(-140%) skewX(-18deg); pointer-events: none; }
         .dok-tile:hover::after { transform: translateX(340%) skewX(-18deg); transition: transform 1s ease; }
         .dok-tile:focus-visible { outline: 2px solid #D9B766; outline-offset: 3px; }
-        .dok-cap { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 3; display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 600; color: #F6EBCB; letter-spacing: .01em; }
-        .dok-dot { width: 6px; height: 6px; border-radius: 9999px; background: #D9B766; flex: none; box-shadow: 0 0 0 4px rgba(217,183,102,.18); }
+        .dok-cap { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 3; display: flex; align-items: flex-start; gap: 8px; font-size: 11.5px; font-weight: 600; color: #F6EBCB; letter-spacing: .01em; }
+        .dok-dot { margin-top: 4px; width: 6px; height: 6px; border-radius: 9999px; background: #D9B766; flex: none; box-shadow: 0 0 0 4px rgba(217,183,102,.18); }
         .dok-zoom { position: absolute; top: 12px; right: 12px; z-index: 3; width: 32px; height: 32px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(5,20,15,.55); border: 1px solid rgba(217,183,102,.4); color: #F6EBCB; font-size: 15px; opacity: 0; transform: translateY(-4px); transition: opacity .3s ease, transform .3s ease; }
         .dok-tile:hover .dok-zoom, .dok-tile:focus-visible .dok-zoom { opacity: 1; transform: none; }
                 @media (min-width: 768px) {
@@ -2481,7 +2481,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
             const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
             g.innerHTML = DOK.map((d, i) => '<button type="button" data-i="' + i + '" class="dok-tile reveal-up" style="transition-delay:' + Math.min(i, 8) * 60 + 'ms" onclick="openDok(this)" aria-label="Perbesar foto: ' + esc(d.alt) + '">' +
                 '<img src="' + esc(d.img) + '" alt="' + esc(d.alt) + '" loading="lazy" decoding="async" width="800" height="600" style="object-position:' + esc(d.pos || '50% 50%') + '">' +
-                '<span class="dok-cap"><span class="dok-dot"></span>' + esc(d.client) + (d.date ? ' &middot; ' + esc(d.date) : '') + '</span>' +
+                '<span class="dok-cap"><span class="dok-dot"></span><span class="dok-ct"><span style="display:block">' + esc(d.client) + '</span>' + (d.date ? '<span style="display:block;font-weight:500;opacity:.92">' + esc(d.date) + '</span>' : '') + '</span></span>' +
                 '<span class="dok-zoom" aria-hidden="true">&#x2922;</span></button>').join('');
         })();
         let dokIdx = 0;
@@ -2511,7 +2511,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
             const im = t[dokIdx].querySelector('img');
             const lb = document.getElementById('dokLbImg');
             lb.src = im.src; lb.alt = im.alt;
-            const cp = t[dokIdx].querySelector('.dok-cap'); document.getElementById('dokLbCap').textContent = (cp ? cp.textContent : '') + ' (' + (dokIdx + 1) + '/' + t.length + ')';
+            const cp = t[dokIdx].querySelector('.dok-cap'); var dd = DOK[+t[dokIdx].getAttribute('data-i')] || {}; document.getElementById('dokLbCap').innerHTML = '<span style="display:block">' + esc(dd.client || '') + '</span>' + (dd.date ? '<span style="display:block;font-weight:500">' + esc(dd.date) + '</span>' : '') + '<span style="display:block;font-weight:500;opacity:.8">' + (dokIdx + 1) + '/' + t.length + '</span>';
         }
         function openDok(el) { showDok(typeof el === "number" ? el : dokTiles().indexOf(el)); document.getElementById('dokLightbox').classList.add('open'); document.body.style.overflow = 'hidden'; }
         function closeDok() { document.getElementById('dokLightbox').classList.remove('open'); document.body.style.overflow = ''; }
