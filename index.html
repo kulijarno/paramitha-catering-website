@@ -2726,7 +2726,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
             { slotKey: 'org_4', role: 'CONSULTAN HRD & HRM', name: 'Galih Abdi Nugraha, M. Pd', tags: ['Pengembangan SDM'] },
             { slotKey: 'org_5', role: 'ACCOUNTING', name: 'Muhammad Zulfikar Ardhan H W', tags: ['Keuangan & Akuntansi'] },
             { slotKey: 'org_6', role: 'AHLI GIZI', name: 'Nutrisi & Keamanan Pangan', glyph: 'AG', tags: ['Standar Menu & SLHS'] },
-            { slotKey: 'org_7', role: 'PRODUKSI & KUALITAS', name: 'Ikhsan Kurniawan, S. Kom', qc: 'Thomas Yunianta Kurniawan', tags: ['Penyiapan Bahan', 'Produksi', 'Asisten Koki', 'Packing'] },
+            { slotKey: 'org_7', role: 'PRODUKSI & KUALITAS', name: 'Ikhsan Kurniawan, S. Kom', tags: ['Penyiapan Bahan', 'Produksi', 'Asisten Koki', 'Packing'] },
             { slotKey: 'org_8', role: 'PEMELIHARAAN & PENGIRIMAN', name: 'Ardi Nugroho', tags: ['Driver', 'Delivery Order', 'Cleaning', 'Keamanan'] },
             { slotKey: 'org_9', role: 'PENGADAAN BAHAN', name: 'Vilka Nur Aziz', tags: ['Logistik Bahan', 'Kontrol Stok'] },
             { slotKey: 'org_10', role: 'PEMASARAN', name: 'Mutamimul Ulla', tags: ['B2B Catering', 'Tender'] }
@@ -2924,11 +2924,10 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 });
                 return `
                 <article class="emerald-card emerald-hover rounded-3xl p-5 flex items-start gap-4">
-                    <div class="relative w-16 h-16 rounded-2xl overflow-hidden border-2 border-emeraldBrand/30 shrink-0 group">
-                        <img decoding="async" src="${imgSrc}" loading="lazy" width="60" height="60" alt="${escapeHTML(m.name)}" class="w-full h-full object-cover group-hover:scale-105 transition"></div>
+                    <div class="w-16 h-16 rounded-full shrink-0 flex items-center justify-center font-heading font-bold text-xl text-white border-2" style="background:linear-gradient(135deg,#3D5A38,#2E4A2B);border-color:#C9A24B" aria-hidden="true">${escapeHTML(m.glyph || m.name.replace(/^((Hj|Dr|H)\.\s+)+/, "").split(" ").slice(0, 2).map(w => w[0]).join("").toUpperCase())}</div>
                     <div class="space-y-1 min-w-0">
                         <div class="font-mono text-[10px] font-bold text-emeraldBrand dark:text-emeraldVivid">${escapeHTML(m.role)}</div>
-                        <h3 class="font-heading font-bold text-sm sm:text-base text-inkPrimary dark:text-darkText">${escapeHTML(m.name)}</h3>
+                        <h3 class="break-words font-heading font-bold text-sm sm:text-base text-inkPrimary dark:text-darkText">${escapeHTML(m.name)}</h3>
                         ${m.detail ? `<p class="text-xs text-inkMuted dark:text-darkMuted leading-relaxed">${escapeHTML(m.detail)}</p>` : ''}
                         ${m.qc ? `<p class="text-[11px] font-mono text-inkMuted dark:text-darkMuted">QC: ${escapeHTML(m.qc)}</p>` : ''}
                         ${m.tags ? `<div class="flex flex-wrap gap-1.5 pt-1">${m.tags.map(t => `<span class="px-2 py-0.5 rounded-full bg-mintCanvas dark:bg-darkCard border border-mintBorder dark:border-darkBorder text-inkMuted dark:text-darkMuted font-heading font-bold text-[10px]">${escapeHTML(t)}</span>`).join('')}</div>` : ''}
