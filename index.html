@@ -1450,8 +1450,10 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
             </div>
             <div id="gmLb" role="dialog" aria-modal="true" aria-label="Foto timbangan" style="display:none;position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:100000;background:rgba(20,28,20,.88);align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:16px" onclick="if(event.target===this)gmClose()">
                 <button type="button" id="gmLbClose" onclick="gmClose()" aria-label="Tutup" style="position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:999px;background:#F6EBCB;color:#243624;font-size:18px">&#x2715;</button>
-                <img id="gmLbImg" alt="" style="max-height:80vh;max-width:92vw;border-radius:14px">
-                <div id="gmLbCap" style="color:#F6EBCB;font-size:13px;font-weight:600"></div>
+                <button type="button" id="gmLbPrev" aria-label="Foto sebelumnya" style="position:absolute;top:50%;left:8px;width:44px;height:44px;margin-top:-22px;border-radius:999px;background:#F6EBCB;color:#243624;font-size:22px;font-weight:800;border:0">&#x2039;</button>
+                <button type="button" id="gmLbNext" aria-label="Foto berikutnya" style="position:absolute;top:50%;right:8px;width:44px;height:44px;margin-top:-22px;border-radius:999px;background:#F6EBCB;color:#243624;font-size:22px;font-weight:800;border:0">&#x203A;</button>
+                <img id="gmLbImg" alt="" style="max-height:78vh;max-width:92vw;border-radius:14px;touch-action:pan-y">
+                <div id="gmLbCap" aria-live="polite" style="color:#F6EBCB;font-size:13px;font-weight:600"></div>
             </div>
             <script>
             (function(){
@@ -1549,13 +1551,14 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 items.forEach(function(it){ var c = cat(it.name); groups[c] = (groups[c] || 0) + it.w; });
                 var bar = Object.keys(groups).map(function(c){ return '<span style="width:' + pct(groups[c], net) + '%;background:' + COLORS[c] + '" title="' + esc(c) + ' ' + groups[c] + ' g"></span>'; }).join('');
                 var legend = Object.keys(groups).map(function(c){ return '<li><i style="background:' + COLORS[c] + '"></i>' + esc(c) + '<b>' + groups[c] + ' g</b></li>'; }).join('');
-                var slides = ['<figure class="gmSlide"><button type="button" class="gmSlideBtn" data-zoom="' + refIdx + '" aria-label="Perbesar foto ' + esc(ref.name) + '"><img src="' + esc(ref.img) + '" alt="' + esc(ref.alt) + '" loading="lazy" decoding="async" width="720" height="960"></button><figcaption><span>' + esc(ref.name) + '</span><b>' + total + ' g</b></figcaption></figure>'];
+                var NS = items.length + 1;
+                var slides = ['<figure class="gmSlide" role="group" aria-roledescription="slide" aria-label="1 dari ' + NS + '"><button type="button" class="gmSlideBtn" data-zoom="' + refIdx + '" aria-label="Perbesar foto ' + esc(ref.name) + '"><img src="' + esc(ref.img) + '" alt="' + esc(ref.alt) + '" loading="lazy" decoding="async" width="720" height="960"></button><figcaption><span>' + esc(ref.name) + '</span><b>' + total + ' g</b></figcaption></figure>'];
                 var cards = items.map(function(it){
                   var z = Z.push(it) - 1;
-                  slides.push('<figure class="gmSlide"><button type="button" class="gmSlideBtn" data-zoom="' + z + '" aria-label="Perbesar foto ' + esc(it.name) + ', ' + it.w + ' gram"><img src="' + esc(it.img) + '" alt="' + esc(it.alt) + '" loading="lazy" decoding="async" width="720" height="960"></button><figcaption><span>' + esc(it.name) + '</span><b>' + it.w + ' g</b></figcaption></figure>');
+                  slides.push('<figure class="gmSlide" role="group" aria-roledescription="slide" aria-label="' + (z + 1) + ' dari ' + NS + '"><button type="button" class="gmSlideBtn" data-zoom="' + z + '" aria-label="Perbesar foto ' + esc(it.name) + ', ' + it.w + ' gram"><img src="' + esc(it.img) + '" alt="' + esc(it.alt) + '" loading="lazy" decoding="async" width="720" height="960"></button><figcaption><span>' + esc(it.name) + '</span><b>' + it.w + ' g</b></figcaption></figure>');
                   return '<figure class="gmCard"><button type="button" class="gmCardBtn" data-zoom="' + z + '" aria-label="Perbesar foto ' + esc(it.name) + ', ' + it.w + ' gram"><img src="' + esc(it.img) + '" alt="' + esc(it.alt) + '" loading="lazy" decoding="async" width="720" height="960"></button><figcaption><span>' + esc(it.name) + '</span><b>' + it.w + ' g</b></figcaption></figure>';
                 }).join('');
-                wrap.innerHTML = '<div class="gmCar" role="region" aria-label="Foto timbangan, geser kiri kanan"><div class="gmTrack" tabindex="0">' + slides.join('') + '</div><div class="gmCount" aria-live="polite">1 / ' + slides.length + '</div></div><div class="gmSummary"><button type="button" class="gmSummaryMedia" data-zoom="' + refIdx + '" aria-label="Perbesar foto ' + esc(ref.name) + '"><img src="' + esc(ref.img) + '" alt="' + esc(ref.alt) + '" loading="lazy" decoding="async" width="720" height="960"></button><div class="gmSummaryBody"><div class="gmKicker">CONTOH PORSI · ' + esc(m.label) + '</div><div class="gmTotal"><strong>' + net + ' g</strong><span>isi makanan</span><em>+ ' + plate + ' g piring = ' + total + ' g ditimbang</em></div><div class="gmCompo" aria-hidden="true">' + bar + '</div><ul class="gmLegend">' + legend + '</ul><a class="gmCta" href="#kalkulator-gramasi">Hitung kebutuhan porsi Anda <span>&rarr;</span></a></div></div><details class="gmProof"><summary><span class="gmProofSum"><span>Lihat foto timbangan per item</span><em>' + items.length + ' foto</em><span class="gmChev" aria-hidden="true"></span></span></summary><div class="gmGrid">' + cards + '</div></details><p class="gmNote">Ditimbang per item di dapur Polanharjo, tanpa berat piring. Angka contoh; berat bisa berbeda sedikit. Ketuk foto untuk memperbesar.</p>';
+                wrap.innerHTML = '<div class="gmCar" role="region" aria-roledescription="carousel" aria-label="Foto timbangan, geser kiri kanan"><div class="gmTrack" tabindex="0">' + slides.join('') + '</div><div class="gmCount" aria-live="polite">1 / ' + slides.length + '</div></div><div class="gmSummary"><button type="button" class="gmSummaryMedia" data-zoom="' + refIdx + '" aria-label="Perbesar foto ' + esc(ref.name) + '"><img src="' + esc(ref.img) + '" alt="' + esc(ref.alt) + '" loading="lazy" decoding="async" width="720" height="960"></button><div class="gmSummaryBody"><div class="gmKicker">CONTOH PORSI · ' + esc(m.label) + '</div><div class="gmTotal"><strong>' + net + ' g</strong><span>isi makanan</span><em>+ ' + plate + ' g piring = ' + total + ' g ditimbang</em></div><div class="gmCompo" aria-hidden="true">' + bar + '</div><ul class="gmLegend">' + legend + '</ul><a class="gmCta" href="#kalkulator-gramasi">Hitung kebutuhan porsi Anda <span>&rarr;</span></a></div></div><details class="gmProof"><summary><span class="gmProofSum"><span>Lihat foto timbangan per item</span><em>' + items.length + ' foto</em><span class="gmChev" aria-hidden="true"></span></span></summary><div class="gmGrid">' + cards + '</div></details><p class="gmNote">Ditimbang per item di dapur Polanharjo, tanpa berat piring. Angka contoh; berat bisa berbeda sedikit. Ketuk foto untuk memperbesar.</p>';
                 var trk = wrap.querySelector('.gmTrack'), cnt = wrap.querySelector('.gmCount');
                 if (trk && cnt) trk.addEventListener('scroll', function(){
                   var sl = trk.children, w = sl[0] ? sl[0].offsetWidth : 1;
@@ -1569,23 +1572,51 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 if (mqDesk.addEventListener) mqDesk.addEventListener('change', syncProof);
                 else if (mqDesk.addListener) mqDesk.addListener(syncProof);
               }
+              var cur = 0;
+              function show(i){
+                if (!Z.length) return;
+                cur = (i + Z.length) % Z.length;
+                var it = Z[cur], im = document.getElementById('gmLbImg');
+                im.src = it.img; im.alt = it.alt;
+                document.getElementById('gmLbCap').textContent = (cur + 1) + ' / ' + Z.length + ' · ' + it.name + (it.w ? ' - ' + it.w + ' g' : '');
+              }
               function lb(it){
                 lastFocus = document.activeElement;
-                var im = document.getElementById('gmLbImg');
-                im.src = it.img; im.alt = it.alt;
-                document.getElementById('gmLbCap').textContent = it.name + (it.w ? ' - ' + it.w + ' g' : '');
+                show(Z.indexOf(it));
+                document.documentElement.style.overflow = 'hidden';
                 document.getElementById('gmLb').style.display = 'flex';
                 var c = document.getElementById('gmLbClose'); if (c) c.focus();
               }
               window.gmClose = function(){
                 document.getElementById('gmLb').style.display = 'none';
+                document.documentElement.style.overflow = '';
                 if (lastFocus && lastFocus.focus) lastFocus.focus();
               };
               wrap.addEventListener('click', function(e){
                 var z = e.target.closest('[data-zoom]');
                 if (z) lb(Z[+z.getAttribute('data-zoom')]);
               });
-              document.addEventListener('keydown', function(e){ if (e.key === 'Escape') window.gmClose(); });
+              document.getElementById('gmLbPrev').addEventListener('click', function(){ show(cur - 1); });
+              document.getElementById('gmLbNext').addEventListener('click', function(){ show(cur + 1); });
+              var lbEl = document.getElementById('gmLb'), tx = null;
+              lbEl.addEventListener('touchstart', function(e){ tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+              lbEl.addEventListener('touchend', function(e){
+                if (tx === null) return;
+                var dx = e.changedTouches[0].clientX - tx; tx = null;
+                if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+              }, { passive: true });
+              document.addEventListener('keydown', function(e){
+                if (lbEl.style.display !== 'flex') return;
+                if (e.key === 'Escape') window.gmClose();
+                else if (e.key === 'ArrowLeft') show(cur - 1);
+                else if (e.key === 'ArrowRight') show(cur + 1);
+                else if (e.key === 'Tab') {
+                  var f = [document.getElementById('gmLbClose'), document.getElementById('gmLbPrev'), document.getElementById('gmLbNext')];
+                  var i = f.indexOf(document.activeElement);
+                  e.preventDefault();
+                  f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+                }
+              });
               render();
             })();
             </script>
