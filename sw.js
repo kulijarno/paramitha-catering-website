@@ -1,5 +1,5 @@
 /* Service worker CV. Paramitha Wijaya Sejahtera. Naikkan VERSION setiap deploy yang mengubah daftar file. */
-var VERSION = 'v21-2026-12-08';
+var VERSION = 'v22-2026-12-08';
 var CORE = 'core-' + VERSION, IMG = 'img-v1';
 var CORE_URLS = [
  "/",
@@ -17,16 +17,16 @@ var CORE_URLS = [
  "/catering-klaten",
  "/dokumentasi-klien",
  "/favicon.ico",
- "/font-dancingscript-v29.woff2",
+
  "/font-inter-v20.woff2",
  "/font-jetbrainsmono-v24.woff2",
  "/font-playfairdisplay-i-v40.woff2",
  "/font-playfairdisplay-v40.woff2",
  "/font-plusjakartasans-v12.woff2",
  "/harga-nasi-box",
- "/hero-photo.jpg",
+
  "/icons/apple-touch-icon.png",
- "/icons/icon-144.png",
+
  "/icons/icon-192.png",
  "/icons/icon-48.png",
  "/icons/icon-96.png",
@@ -46,7 +46,7 @@ var CORE_URLS = [
  "/katering-sukoharjo",
  "/katering-wonogiri",
  "/layanan",
- "/logo.svg",
+
  "/nasi-box",
  "/panduan-pesan-katering-soloraya",
  "/pertanyaan-umum",
