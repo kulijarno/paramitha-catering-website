@@ -1376,9 +1376,39 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                     <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-emeraldBrand dark:text-emeraldVivid">STANDAR GRAMASI PORSI</div>
                     <h2 id="gramasiTitle" class="font-heading font-extrabold text-2xl sm:text-3xl text-inkPrimary dark:text-darkText mt-1">Contoh Berat Porsi Nasi Box</h2>
 
-                    <p class="text-sm sm:text-base text-inkMuted dark:text-darkMuted mt-1.5" style="line-height:1.6;max-width:62ch;margin-top:12px">Contoh hasil penimbangan di dapur kami: foto timbangan dan berat tiap item. Ketuk foto untuk memperbesar. Untuk menyusun dan menghitung pilihan sendiri, gunakan kalkulator di bawah.</p>
+                    <p class="text-sm sm:text-base text-inkMuted dark:text-darkMuted mt-1.5" style="line-height:1.6;max-width:62ch;margin-top:12px">Contoh porsi nasi box yang kami timbang di dapur. Berat tiap item, total isi, dan komposisinya kami tampilkan apa adanya—ketuk foto untuk melihat bukti timbangan.</p>
                 </div>
-                <style>.gmGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(min-width:700px){.gmGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}.gmC{margin:0;display:flex;flex-direction:column;background:#fff;border:1px solid #E4DCC0;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(61,90,56,.08)}.gmP{position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:hidden;background:#EFE8CF;padding:0;border:0;cursor:zoom-in}.gmP img{width:100%;height:100%;object-fit:cover;display:block}.gmCap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;min-height:54px;border-top:1px solid #EFE8CF}.gmN{font-size:13.5px;line-height:1.25;font-weight:700;color:#1F2A1C}.gmW{flex:none;white-space:nowrap;background:#F6EBCB;color:#3D5A38;border-radius:999px;padding:4px 9px;font-family:"JetBrains Mono",monospace;font-weight:800;font-size:13.5px}@media(min-width:700px){.gmN{font-size:14.5px}}</style><div id="gmMenus" style="display:grid;gap:8px"></div>
+                <style>
+#gramasi .gmHero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;background:#fff;border:1px solid #E4DCC0;border-radius:20px;overflow:hidden;box-shadow:0 10px 26px -20px rgba(61,90,56,.4)}
+#gramasi .gmHeroMedia{position:relative;display:block;padding:0;border:0;background:#EFE8CF;cursor:zoom-in;min-height:320px}
+#gramasi .gmHeroMedia img{width:100%;height:100%;object-fit:cover;display:block}
+#gramasi .gmHeroBadge{position:absolute;left:12px;bottom:12px;background:#F6EBCB;color:#243624;border-radius:999px;padding:6px 11px;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:14px;box-shadow:0 4px 10px rgba(31,42,28,.18)}
+#gramasi .gmHeroBody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px}
+#gramasi .gmKicker{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7A5C1F}
+#gramasi .gmTotal{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;color:#1F2A1C}
+#gramasi .gmTotal strong{font-family:'Playfair Display',serif;font-size:34px;line-height:1}
+#gramasi .gmTotal span{font-weight:700;font-size:15px}
+#gramasi .gmTotal em{font-style:normal;font-size:12.5px;color:#5d6e58;width:100%}
+#gramasi .gmCompo{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#EFE8CF;margin-top:2px}
+#gramasi .gmCompo span{display:block;height:100%}
+#gramasi .gmLegend{display:flex;flex-wrap:wrap;gap:4px 12px;list-style:none;padding:0;margin:0;font-size:11.5px;color:#4d5f48}
+#gramasi .gmLegend li{display:flex;align-items:center}
+#gramasi .gmLegend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+#gramasi .gmLegend b{font-family:'JetBrains Mono',monospace;color:#243624;margin-left:4px}
+#gramasi .gmCta{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:13px;color:#3D5A38;text-decoration:none;border-bottom:1px solid #B08D3C;padding-bottom:2px;width:max-content}
+#gramasi .gmCta:hover{color:#243624}
+#gramasi .gmList{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:1fr;gap:6px}
+#gramasi .gmRow{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #E4DCC0;border-radius:12px;padding:8px 10px}
+#gramasi .gmThumb{flex:none;width:44px;height:44px;border-radius:8px;overflow:hidden;padding:0;border:0;background:#EFE8CF;cursor:zoom-in}
+#gramasi .gmThumb img{width:100%;height:100%;object-fit:cover;display:block}
+#gramasi .gmRowMain{flex:1;min-width:0}
+#gramasi .gmRowTop{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:#1F2A1C}
+#gramasi .gmRowW{font-family:'JetBrains Mono',monospace;font-size:12px;color:#3D5A38;white-space:nowrap}
+#gramasi .gmBar{height:6px;border-radius:999px;background:#EFE8CF;margin-top:4px;overflow:hidden}
+#gramasi .gmBar span{display:block;height:100%;border-radius:999px}
+#gramasi .gmNote{margin:10px 0 0;font-size:11.5px;color:#5d6e58}
+@media(max-width:700px){#gramasi .gmHero{grid-template-columns:1fr}#gramasi .gmHeroMedia{min-height:0;aspect-ratio:16/10}#gramasi .gmHeroBody{padding:14px 16px 16px}#gramasi .gmTotal strong{font-size:30px}}
+</style><div id="gmMenus"></div>
             </div>
             <div id="gmLb" role="dialog" aria-modal="true" aria-label="Foto timbangan" style="display:none;position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:100000;background:rgba(20,28,20,.88);align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:16px" onclick="if(event.target===this)gmClose()">
                 <button type="button" onclick="gmClose()" aria-label="Tutup" style="position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:999px;background:#F6EBCB;color:#243624;font-size:18px">&#x2715;</button>
@@ -1458,19 +1488,34 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
               ];
               var open = 0, wrap = document.getElementById('gmMenus'), Z = [];
               function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
-              function card(it, m, k){
-                var z = Z.push(it) - 1;
-                var ph = '<button type="button" class="gmP" data-zoom="' + z + '" aria-label="Perbesar foto ' + esc(it.name) + '"><img src="' + esc(it.img) + '" alt="' + esc(it.alt) + '" loading="lazy" decoding="async" width="720" height="960"></button>';
-                return '<figure class="gmC">' + ph + '<figcaption class="gmCap"><span class="gmN">' + esc(it.name) + '</span>' + (it.w ? '<span class="gmW">' + it.w + ' g</span>' : '') + '</figcaption></figure>';
+              function pct(w, t){ return t ? Math.round(w / t * 100) : 0; }
+              function cat(name){
+                var n = String(name).toLowerCase();
+                if (n.indexOf('nasi') >= 0) return 'Nasi';
+                if (/lele|bandeng|ayam|ikan|telur|daging|empal|udang|cumi/.test(n)) return 'Lauk';
+                if (/orak|oseng|sayur|gulai|capcay|kangkung|sawi|kare|gudeg|lodeh|tempe|tahu|bakwan/.test(n)) return 'Sayur & pelengkap';
+                if (/salak|melon|pisang|buah|es/.test(n)) return 'Buah';
+                return 'Pelengkap';
               }
-              function total(m){ var n = 0; m.items.forEach(function(it){ n += it.w; }); return n; }
+              var COLORS = { 'Nasi': '#3D5A38', 'Lauk': '#B08D3C', 'Sayur & pelengkap': '#6F8F5E', 'Buah': '#C97B4A', 'Pelengkap': '#A9B79D' };
               function render(){
                 Z = [];
-                wrap.innerHTML = MENUS.slice(1, 2).map(function(m, k){
-                  var o = true, body = '';
-                  if (o) { body = card(m.plate, m, k); m.items.forEach(function(it){ body += card(it, m, k); }); if (m.ref) body += card(m.ref, m, k); }
-                  return '<div class="gmGrid">' + body + '</div>';
+                var m = MENUS[1];
+                var items = m.items || [];
+                var net = items.reduce(function(a, it){ return a + it.w; }, 0);
+                var plate = (m.plate && m.plate.w) || 0;
+                var total = net + plate;
+                var ref = m.ref || { name: 'Porsi lengkap di piring', img: (items[0] || {}).img || '', alt: (items[0] || {}).alt || '' };
+                var refIdx = Z.push(ref) - 1;
+                var groups = {};
+                items.forEach(function(it){ var c = cat(it.name); groups[c] = (groups[c] || 0) + it.w; });
+                var bar = Object.keys(groups).map(function(c){ return '<span style="width:' + pct(groups[c], net) + '%;background:' + COLORS[c] + '" title="' + esc(c) + ' ' + groups[c] + ' g"></span>'; }).join('');
+                var legend = Object.keys(groups).map(function(c){ return '<li><i style="background:' + COLORS[c] + '"></i>' + esc(c) + '<b>' + groups[c] + ' g</b></li>'; }).join('');
+                var rows = items.map(function(it){
+                  var z = Z.push(it) - 1;
+                  return '<li class="gmRow"><button type="button" class="gmThumb" data-zoom="' + z + '" aria-label="Perbesar foto ' + esc(it.name) + '"><img src="' + esc(it.img) + '" alt="' + esc(it.alt) + '" loading="lazy" decoding="async" width="96" height="96"></button><div class="gmRowMain"><div class="gmRowTop"><span class="gmRowName">' + esc(it.name) + '</span><span class="gmRowW">' + it.w + ' g</span></div><div class="gmBar"><span style="width:' + pct(it.w, net) + '%;background:' + COLORS[cat(it.name)] + '"></span></div></div></li>';
                 }).join('');
+                wrap.innerHTML = '<div class="gmHero"><button type="button" class="gmHeroMedia" data-zoom="' + refIdx + '" aria-label="Perbesar foto ' + esc(ref.name) + '"><img src="' + esc(ref.img) + '" alt="' + esc(ref.alt) + '" loading="lazy" decoding="async" width="720" height="960"><span class="gmHeroBadge">' + net + ' g isi</span></button><div class="gmHeroBody"><div class="gmKicker">CONTOH PORSI · ' + esc(m.label) + '</div><div class="gmTotal"><strong>' + net + ' g</strong><span>isi makanan</span><em>+ ' + plate + ' g piring = ' + total + ' g ditimbang</em></div><div class="gmCompo" role="img" aria-label="Komposisi porsi">' + bar + '</div><ul class="gmLegend">' + legend + '</ul><a class="gmCta" href="#kalkulator-gramasi">Hitung kebutuhan porsi Anda <span>&rarr;</span></a></div></div><ul class="gmList">' + rows + '</ul><p class="gmNote">Ditimbang satu per satu di dapur Polanharjo. Ketuk foto untuk melihat bukti timbangan.</p>';
               }
               function lb(it){ var im = document.getElementById('gmLbImg'); im.src = it.img; im.alt = it.alt; document.getElementById('gmLbCap').textContent = it.name + (it.w ? ' - ' + it.w + ' g' : ''); document.getElementById('gmLb').style.display = 'flex'; }
               window.gmClose = function(){ document.getElementById('gmLb').style.display = 'none'; };
