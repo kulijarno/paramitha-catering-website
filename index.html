@@ -1426,6 +1426,19 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
 #gramasi .gmSlideBtn img{width:100%;height:100%;object-fit:contain;display:block}
 #gramasi .gmSlide figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;font-size:13px;font-weight:700;color:#1F2A1C;border-top:1px solid #EFE8CF}
 #gramasi .gmSlide figcaption b{font-family:'JetBrains Mono',monospace;color:#3D5A38}
+@media(min-width:700px){
+#gramasi .gmSummary{gap:0;align-items:stretch}
+#gramasi .gmSummaryMedia{flex:0 0 200px;align-self:stretch;display:block;padding:16px 0 16px 16px;background:transparent}
+#gramasi .gmSummaryMedia img{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;border-radius:12px;border:1px solid #E4DCC0;background:#F3EDDA}
+#gramasi .gmSummaryBody{padding:18px 20px 18px 20px;gap:10px}
+#gramasi .gmProofSum{padding:10px 16px}
+#gramasi .gmGrid{gap:12px;padding:16px}
+#gramasi .gmCard{border-radius:12px}
+#gramasi .gmCardBtn{aspect-ratio:3/4}
+#gramasi .gmCardBtn img{padding:0;object-fit:contain}
+#gramasi .gmCard figcaption{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:9px 11px;font-size:12.5px}
+#gramasi .gmCard figcaption b{display:inline;margin:0;font-size:12.5px;white-space:nowrap}
+}
 #gmLb button{z-index:3}
 #gmLb{overflow:hidden}
 ::view-transition-group(gmpic){animation-duration:.32s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
@@ -1581,7 +1594,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                   cnt.textContent = (i + 1) + ' / ' + sl.length;
                 }, { passive: true });
                 var proofEl = wrap.querySelector('.gmProof');
-                var mqDesk = window.matchMedia('(min-width:900px)');
+                var mqDesk = window.matchMedia('(min-width:700px)');
                 function syncProof(){ if (proofEl && mqDesk.matches) proofEl.open = true; }
                 syncProof();
                 if (mqDesk.addEventListener) mqDesk.addEventListener('change', syncProof);
