@@ -1588,6 +1588,8 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 cur = (i + Z.length) % Z.length;
                 var it = Z[cur], im = document.getElementById('gmLbImg');
                 im.src = it.img; im.alt = it.alt;
+                var hd = it.img.replace(/\.webp$/, '-hd.webp');
+                if (hd !== it.img) { var pre = new Image(); pre.onload = function(){ if (Z[cur] === it) im.src = hd; }; pre.src = hd; }
                 document.getElementById('gmLbCap').textContent = (cur + 1) + ' / ' + Z.length + ' · ' + it.name + (it.w ? ' - ' + it.w + ' g' : '');
               }
               function lb(it){
