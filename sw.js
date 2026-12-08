@@ -1,5 +1,5 @@
 /* Service worker CV. Paramitha Wijaya Sejahtera. Naikkan VERSION setiap deploy yang mengubah daftar file. */
-var VERSION = 'v26-2026-12-08';
+var VERSION = 'v27-2026-12-08';
 var CORE = 'core-' + VERSION, IMG = 'img-v1';
 var CORE_URLS = [
  "/",
@@ -32,6 +32,7 @@ var CORE_URLS = [
  "/icons/icon-96.png",
  "/icons/logo-512.png",
  "/images/logo-cv-paramitha-wijaya-sejahtera.webp",
+ "/images/solo-lettering-padded.webp",
  "/images/maskot-chef-katering-paramitha.webp",
  "/katering-boyolali",
  "/katering-karanganyar",
