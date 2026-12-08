@@ -1450,9 +1450,12 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
 }
 @media(min-width:700px){
 #gramasi .gmSummary{gap:0;align-items:stretch}
-#gramasi .gmSummaryMedia{flex:0 0 200px;align-self:stretch;display:block;padding:16px 0 16px 16px;background:transparent}
+#gramasi .gmSummaryMedia{flex:0 0 150px;align-self:stretch;display:block;padding:16px 0 16px 16px;background:transparent}
 #gramasi .gmSummaryMedia img{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;border-radius:12px;border:1px solid #E4DCC0;background:#F3EDDA}
-#gramasi .gmSummaryBody{padding:18px 20px 18px 20px;gap:10px}
+#gramasi .gmSummaryBody{padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;row-gap:10px;align-content:center;align-items:center}
+#gramasi .gmSummaryBody .gmKicker,#gramasi .gmSummaryBody .gmCompo,#gramasi .gmSummaryBody .gmLegend{grid-column:1/-1}
+#gramasi .gmSummaryBody .gmTotal{grid-column:1;grid-row:2}
+#gramasi .gmSummaryBody .gmCta{grid-column:2;grid-row:2;align-self:center;margin:0}
 #gramasi .gmProofSum{padding:10px 16px}
 #gramasi .gmGrid{gap:12px;padding:16px}
 #gramasi .gmCard{border-radius:12px}
