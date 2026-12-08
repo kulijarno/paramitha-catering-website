@@ -1426,7 +1426,9 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
 #gramasi .gmSlideBtn img{width:100%;height:100%;object-fit:contain;display:block}
 #gramasi .gmSlide figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;font-size:13px;font-weight:700;color:#1F2A1C;border-top:1px solid #EFE8CF}
 #gramasi .gmSlide figcaption b{font-family:'JetBrains Mono',monospace;color:#3D5A38}
-#gramasi .gmCount{position:absolute;top:10px;right:14px;padding:3px 10px;border-radius:999px;background:rgba(31,42,28,.72);color:#fff;font:700 12px/1.4 'JetBrains Mono',monospace;pointer-events:none}
+#gramasi .gmNav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+#gramasi .gmArr{width:44px;height:44px;border-radius:999px;border:1.5px solid #D9CFA8;background:#fff;color:#3D5A38;font-size:24px;font-weight:800;line-height:1;-webkit-tap-highlight-color:transparent}
+#gramasi .gmCount{min-width:64px;text-align:center;font:700 13px/1.4 'JetBrains Mono',monospace;color:#3D5A38}
 #gramasi .gmSummary .gmSummaryMedia{display:none!important}
 #gramasi .gmSummary{display:block!important}
 #gramasi .gmSummary .gmSummaryBody{padding:14px!important}
@@ -1558,8 +1560,16 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                   slides.push('<figure class="gmSlide" role="group" aria-roledescription="slide" aria-label="' + (z + 1) + ' dari ' + NS + '"><button type="button" class="gmSlideBtn" data-zoom="' + z + '" aria-label="Perbesar foto ' + esc(it.name) + ', ' + it.w + ' gram"><img src="' + esc(it.img) + '" alt="' + esc(it.alt) + '" loading="lazy" decoding="async" width="720" height="960"></button><figcaption><span>' + esc(it.name) + '</span><b>' + it.w + ' g</b></figcaption></figure>');
                   return '<figure class="gmCard"><button type="button" class="gmCardBtn" data-zoom="' + z + '" aria-label="Perbesar foto ' + esc(it.name) + ', ' + it.w + ' gram"><img src="' + esc(it.img) + '" alt="' + esc(it.alt) + '" loading="lazy" decoding="async" width="720" height="960"></button><figcaption><span>' + esc(it.name) + '</span><b>' + it.w + ' g</b></figcaption></figure>';
                 }).join('');
-                wrap.innerHTML = '<div class="gmCar" role="region" aria-roledescription="carousel" aria-label="Foto timbangan, geser kiri kanan"><div class="gmTrack" tabindex="0">' + slides.join('') + '</div><div class="gmCount" aria-live="polite">1 / ' + slides.length + '</div></div><div class="gmSummary"><button type="button" class="gmSummaryMedia" data-zoom="' + refIdx + '" aria-label="Perbesar foto ' + esc(ref.name) + '"><img src="' + esc(ref.img) + '" alt="' + esc(ref.alt) + '" loading="lazy" decoding="async" width="720" height="960"></button><div class="gmSummaryBody"><div class="gmKicker">CONTOH PORSI · ' + esc(m.label) + '</div><div class="gmTotal"><strong>' + net + ' g</strong><span>isi makanan</span><em>+ ' + plate + ' g piring = ' + total + ' g ditimbang</em></div><div class="gmCompo" aria-hidden="true">' + bar + '</div><ul class="gmLegend">' + legend + '</ul><a class="gmCta" href="#kalkulator-gramasi">Hitung kebutuhan porsi Anda <span>&rarr;</span></a></div></div><details class="gmProof"><summary><span class="gmProofSum"><span>Lihat foto timbangan per item</span><em>' + items.length + ' foto</em><span class="gmChev" aria-hidden="true"></span></span></summary><div class="gmGrid">' + cards + '</div></details><p class="gmNote">Ditimbang per item di dapur Polanharjo, tanpa berat piring. Angka contoh; berat bisa berbeda sedikit. Ketuk foto untuk memperbesar.</p>';
+                wrap.innerHTML = '<div class="gmCar" role="region" aria-roledescription="carousel" aria-label="Foto timbangan, geser kiri kanan"><div class="gmTrack" tabindex="0">' + slides.join('') + '</div><div class="gmNav"><button type="button" class="gmArr" data-dir="-1" aria-label="Foto sebelumnya">&#x2039;</button><div class="gmCount" aria-live="polite">1 / ' + slides.length + '</div><button type="button" class="gmArr" data-dir="1" aria-label="Foto berikutnya">&#x203A;</button></div></div><div class="gmSummary"><button type="button" class="gmSummaryMedia" data-zoom="' + refIdx + '" aria-label="Perbesar foto ' + esc(ref.name) + '"><img src="' + esc(ref.img) + '" alt="' + esc(ref.alt) + '" loading="lazy" decoding="async" width="720" height="960"></button><div class="gmSummaryBody"><div class="gmKicker">CONTOH PORSI · ' + esc(m.label) + '</div><div class="gmTotal"><strong>' + net + ' g</strong><span>isi makanan</span><em>+ ' + plate + ' g piring = ' + total + ' g ditimbang</em></div><div class="gmCompo" aria-hidden="true">' + bar + '</div><ul class="gmLegend">' + legend + '</ul><a class="gmCta" href="#kalkulator-gramasi">Hitung kebutuhan porsi Anda <span>&rarr;</span></a></div></div><details class="gmProof"><summary><span class="gmProofSum"><span>Lihat foto timbangan per item</span><em>' + items.length + ' foto</em><span class="gmChev" aria-hidden="true"></span></span></summary><div class="gmGrid">' + cards + '</div></details><p class="gmNote">Ditimbang per item di dapur Polanharjo, tanpa berat piring. Angka contoh; berat bisa berbeda sedikit. Ketuk foto untuk memperbesar.</p>';
                 var trk = wrap.querySelector('.gmTrack'), cnt = wrap.querySelector('.gmCount');
+                if (trk) wrap.querySelectorAll('.gmArr').forEach(function(b){
+                  b.addEventListener('click', function(){
+                    var d = +b.getAttribute('data-dir'), w = trk.children[0].offsetWidth + 10;
+                    var i = Math.min(trk.children.length - 1, Math.max(0, Math.round(trk.scrollLeft / w) + d));
+                    var rm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+                    trk.scrollTo({ left: trk.children[i].offsetLeft - trk.children[0].offsetLeft, behavior: rm ? 'auto' : 'smooth' });
+                  });
+                });
                 if (trk && cnt) trk.addEventListener('scroll', function(){
                   var sl = trk.children, w = sl[0] ? sl[0].offsetWidth : 1;
                   var i = Math.min(sl.length - 1, Math.max(0, Math.round(trk.scrollLeft / (w + 10))));
@@ -1584,14 +1594,24 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 lastFocus = document.activeElement;
                 show(Z.indexOf(it));
                 document.documentElement.style.overflow = 'hidden';
+                if (!pushed) { history.pushState({ gm: 1 }, ''); pushed = true; }
                 document.getElementById('gmLb').style.display = 'flex';
                 var c = document.getElementById('gmLbClose'); if (c) c.focus();
               }
-              window.gmClose = function(){
+              var pushed = false;
+              function hideLb(){
                 document.getElementById('gmLb').style.display = 'none';
                 document.documentElement.style.overflow = '';
                 if (lastFocus && lastFocus.focus) lastFocus.focus();
+              }
+              window.gmClose = function(){
+                if (document.getElementById('gmLb').style.display !== 'flex') return;
+                hideLb();
+                if (pushed) { pushed = false; history.back(); }
               };
+              window.addEventListener('popstate', function(){
+                if (pushed) { pushed = false; hideLb(); }
+              });
               wrap.addEventListener('click', function(e){
                 var z = e.target.closest('[data-zoom]');
                 if (z) lb(Z[+z.getAttribute('data-zoom')]);
