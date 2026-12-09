@@ -6,6 +6,7 @@ var CORE_URLS = [
  "/blog/",
  "/blog/alur-produksi-katering-industri",
  "/blog/cara-menghitung-jumlah-nasi-box",
+ "/blog/katering-klaten-hajatan-pengajian-syukuran",
  "/blog/katering-ramadan-puasa-klaten-solo-raya",
  "/blog/katering-kantor-hal-yang-perlu-disepakati",
  "/blog/katering-semarang-pengiriman-klaten-pringapus",
