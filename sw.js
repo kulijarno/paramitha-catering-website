@@ -44,6 +44,8 @@ var CORE_URLS = [
  "/katering-pernikahan-polanharjo",
  "/katering-semarang",
  "/katering-solo",
+ "/galeri",
+ "/kalkulator-gramasi",
  "/katering-solo-raya",
  "/katering-sragen",
  "/katering-sukoharjo",
