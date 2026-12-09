@@ -3511,8 +3511,8 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
             { slotKey: 'org_0', role: 'KOMISARIS', name: 'Hj. Sri Wartini', detail: 'Pengawasan Kebijakan & Tata Kelola' },
             { slotKey: 'org_1', role: 'DIREKTUR', name: 'Hj. Deni Warastuti, SIP., ME., Sy.', detail: 'Pimpinan Eksekutif & Strategi Operasional' },
             { slotKey: 'org_2', role: 'INTERNAL CONTROL', name: 'Arin Tika Siyamingrum, S. Pd', tags: ['Audit & Kepatuhan'] },
-            { slotKey: 'org_3', role: 'CONSULTAN BUSINESS', name: 'Dr. H. Kusuma Wijayanto, SE., MM.', tags: ['Strategi Bisnis'] },
-            { slotKey: 'org_4', role: 'CONSULTAN HRD & HRM', name: 'Galih Abdi Nugraha, M. Pd', tags: ['Pengembangan SDM'] },
+            { slotKey: 'org_3', role: 'CONSULTANT BUSINESS', name: 'Dr. H. Kusuma Wijayanto, SE., MM.', tags: ['Strategi Bisnis'] },
+            { slotKey: 'org_4', role: 'CONSULTANT HRD & HRM', name: 'Galih Abdi Nugraha, M. Pd', tags: ['Pengembangan SDM'] },
             { slotKey: 'org_5', role: 'ACCOUNTING', name: 'Muhammad Zulfikar Ardhan H W', tags: ['Keuangan & Akuntansi'] },
             { slotKey: 'org_7', role: 'PRODUKSI & KUALITAS', name: 'Ikhsan Kurniawan, S. Kom', tags: ['Penyiapan Bahan', 'Produksi', 'Asisten Koki', 'Packing'] },
             { slotKey: 'org_8', role: 'PEMELIHARAAN & PENGIRIMAN', name: 'Winarso', tags: ['Driver', 'Delivery Order', 'Cleaning', 'Keamanan'] },
@@ -3715,7 +3715,7 @@ html.dark .k1-card b{color:#F3EDDA}html.dark .k1-card span{color:#B7C4AB}html.da
                 </article>`;
             const by = r => orgMembers.find(m => m.role === r);
             const pick = list => list.map(by).filter(Boolean);
-            const sideList = pick(['INTERNAL CONTROL', 'CONSULTAN BUSINESS', 'CONSULTAN HRD & HRM']);
+            const sideList = pick(['INTERNAL CONTROL', 'CONSULTANT BUSINESS', 'CONSULTANT HRD & HRM']);
             const rowList = pick(['PEMASARAN', 'PENGADAAN BAHAN', 'PRODUKSI & KUALITAS', 'PEMELIHARAAN & PENGIRIMAN']);
             const kom = by('KOMISARIS'), dir = by('DIREKTUR'), acc = by('ACCOUNTING');
             grid.innerHTML = `<div class="org-tree">
