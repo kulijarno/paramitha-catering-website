@@ -1,11 +1,12 @@
 /* Service worker CV. Paramitha Wijaya Sejahtera. Naikkan VERSION setiap deploy yang mengubah daftar file. */
-var VERSION = 'v45-2026-12-08';
+var VERSION = 'v46-2026-12-09';
 var CORE = 'core-' + VERSION, IMG = 'img-v1';
 var CORE_URLS = [
  "/",
  "/blog/",
  "/blog/alur-produksi-katering-industri",
  "/blog/cara-menghitung-jumlah-nasi-box",
+ "/blog/katering-ramadan-puasa-klaten-solo-raya",
  "/blog/katering-kantor-hal-yang-perlu-disepakati",
  "/blog/katering-semarang-pengiriman-klaten-pringapus",
  "/blog/katering-sukoharjo-pengalaman-pabrik-kartasura",
