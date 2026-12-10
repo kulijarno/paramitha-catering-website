@@ -1,5 +1,5 @@
 /* Service worker CV. Paramitha Wijaya Sejahtera. Naikkan VERSION setiap deploy yang mengubah daftar file. */
-var VERSION = 'v59-2026-12-10';
+var VERSION = 'v60-2026-12-10';
 var CORE = 'core-' + VERSION, IMG = 'img-v1';
 var CORE_URLS = [
  "/",
