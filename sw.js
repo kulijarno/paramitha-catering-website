@@ -39,6 +39,7 @@ var CORE_URLS = [
  "/katering-boyolali",
  "/katering-karanganyar",
  "/katering-karyawan-harian-nasi-box",
+ "/katering-pabrik-klaten-harian",
  "/katering-klaten",
  "/katering-pabrik",
  "/katering-pernikahan-polanharjo",
